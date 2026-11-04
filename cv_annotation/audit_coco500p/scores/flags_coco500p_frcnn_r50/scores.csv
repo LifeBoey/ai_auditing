@@ -1,0 +1,501 @@
+file_name,file_path,s_score,s_max_severity,flagged,reason
+000000000776.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000000776.jpg,0.9859,0.9347,True,wrong_class: annotated bed; model says teddy bear 0.95 at IoU 0.70 (bed 0.02)
+000000002431.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000002431.jpg,0.9989,0.897,False,missing: model sees cup 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.25)
+000000004395.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000004395.jpg,0.0,0.0,False,
+000000007818.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000007818.jpg,0.9622,0.8476,False,missing: model sees potted plant 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.23)
+000000009914.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000009914.jpg,0.972,0.7776,False,missing: model sees carrot 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000012667.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000012667.jpg,0.9926,0.9288,True,missing: model sees remote 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.27)
+000000013004.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000013004.jpg,0.7756,0.7599,False,missing: model sees bowl 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.27)
+000000014439.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000014439.jpg,0.985,0.8146,False,missing: model sees kite 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.14)
+000000015278.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000015278.jpg,1.0,0.945,True,missing: model sees broccoli 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.16)
+000000015751.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000015751.jpg,0.9743,0.8492,False,wrong_class: annotated bird; model says person 0.92 at IoU 0.54 (bird 0.07)
+000000016451.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000016451.jpg,0.9998,0.9296,True,missing: model sees chair 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.28)
+000000017379.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000017379.jpg,0.0,0.0,False,
+000000017436.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000017436.jpg,0.162,0.162,False,unsupported: annotated bench; nothing predicted there (best: bench 0.02 at IoU 0.33)
+000000017436_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000017436_missing.jpg,0.0,0.0,False,
+000000019402.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000019402.jpg,0.8941,0.8488,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.12 (score 0.97)
+000000021167.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000021167.jpg,0.9463,0.9463,True,missing: model sees tie 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000021503.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000021503.jpg,0.9782,0.9019,True,missing: model sees dining table 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.45)
+000000022479.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000022479.jpg,0.9508,0.7951,False,missing: model sees skateboard 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.34)
+000000022705.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000022705.jpg,0.0,0.0,False,
+000000022892.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000022892.jpg,0.9807,0.8767,False,wrong_class: annotated chair; model says cat 0.98 at IoU 0.64 (chair 0.10)
+000000023126.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023126.jpg,0.8452,0.7789,False,missing: model sees suitcase 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.10)
+000000023126_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023126_wrong.jpg,0.9992,0.9948,True,wrong_class: annotated bed; model says horse 0.99 at IoU 0.85 (bed 0.00)
+000000023272.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023272.jpg,0.0,0.0,False,
+000000023359.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023359.jpg,0.1133,0.1133,False,missing: model sees kite 0.91 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000024021.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000024021.jpg,0.9518,0.1941,False,low_confidence: annotated tie; model only gives tie 0.00
+000000025393.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000025393.jpg,0.6611,0.527,False,bad_location: annotated car; best confident car box only overlaps at IoU 0.47 (score 0.99)
+000000025593.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000025593.jpg,0.9853,0.9195,True,missing: model sees bicycle 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000026926.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000026926.jpg,0.0,0.0,False,
+000000027620.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000027620.jpg,0.0,0.0,False,
+000000029596.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000029596.jpg,0.9932,0.986,True,missing: model sees dining table 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.16)
+000000033759.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000033759.jpg,0.7865,0.5822,False,unsupported: annotated truck; nothing predicted there (best: bear 0.02 at IoU 0.74)
+000000034257.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000034257.jpg,1.0,0.808,False,missing: model sees broccoli 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000035326.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000035326.jpg,0.6735,0.232,False,low_confidence: annotated bottle; model only gives bottle 0.00
+000000036539.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000036539.jpg,0.3589,0.3589,False,missing: model sees skis 0.75 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000036861.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000036861.jpg,0.0,0.0,False,
+000000038829.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000038829.jpg,0.7032,0.4938,False,missing: model sees potted plant 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.03)
+000000042102.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000042102.jpg,0.0,0.0,False,
+000000043581.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000043581.jpg,0.977,0.8927,False,missing: model sees bottle 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000044260.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000044260.jpg,0.4438,0.2568,False,missing: model sees apple 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000046463.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000046463.jpg,0.8296,0.7566,False,missing: model sees person 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.48)
+000000046872.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000046872.jpg,0.8723,0.7213,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.27 (score 0.99)
+000000048555.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000048555.jpg,0.9827,0.8065,False,bad_location: annotated horse; best confident horse box only overlaps at IoU 0.19 (score 0.99)
+000000048924.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000048924.jpg,0.964,0.8803,False,missing: model sees umbrella 0.88 where nothing is annotated (best overlap with an annotation: IoU 0.04)
+000000050145.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000050145.jpg,0.594,0.3679,False,bad_location: annotated bicycle; best confident bicycle box only overlaps at IoU 0.39 (score 0.60)
+000000051309.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000051309.jpg,0.4224,0.4224,False,missing: model sees horse 0.84 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000054123.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000054123.jpg,0.1058,0.1058,False,unsupported: annotated zebra; nothing predicted there (best: zebra 0.06 at IoU 0.34)
+000000054164.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000054164.jpg,0.0,0.0,False,
+000000054654.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000054654.jpg,0.8511,0.3075,False,missing: model sees bottle 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000055022.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000055022.jpg,0.9964,0.882,False,bad_location: annotated bicycle; best confident bicycle box only overlaps at IoU 0.11 (score 0.99)
+000000056288.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000056288.jpg,0.9999,0.9754,True,missing: model sees remote 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000056344.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000056344.jpg,0.9477,0.9381,True,missing: model sees tv 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000058636.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000058636.jpg,0.0,0.0,False,
+000000060102.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000060102.jpg,0.4933,0.4933,False,missing: model sees sports ball 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.12)
+000000060507.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000060507.jpg,0.9819,0.7075,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.10 (score 0.79)
+000000065350.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000065350.jpg,0.9947,0.8845,False,bad_location: annotated skateboard; best confident skateboard box only overlaps at IoU 0.11 (score 0.99)
+000000069356.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000069356.jpg,0.9994,0.8401,False,missing: model sees apple 0.84 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000073118.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000073118.jpg,0.0,0.0,False,
+000000073118_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000073118_missing.jpg,0.9922,0.9922,True,missing: model sees teddy bear 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.24)
+000000076547.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000076547.jpg,0.9989,0.809,False,wrong_class: annotated chair; model says bench 0.81 at IoU 0.59 (chair 0.00)
+000000078565.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000078565.jpg,0.9649,0.5794,False,bad_location: annotated boat; best confident boat box only overlaps at IoU 0.36 (score 0.91)
+000000078748.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000078748.jpg,0.9751,0.4165,False,bad_location: annotated backpack; best confident backpack box only overlaps at IoU 0.26 (score 0.57)
+000000078748_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000078748_wrong.jpg,1.0,0.9896,True,wrong_class: annotated airplane; model says motorcycle 0.99 at IoU 0.88 (airplane 0.00)
+000000079565.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000079565.jpg,0.0,0.0,False,
+000000080274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000080274.jpg,0.9493,0.9493,True,missing: model sees elephant 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.33)
+000000080949.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000080949.jpg,0.9999,0.9269,True,missing: model sees laptop 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.49)
+000000084170.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000084170.jpg,0.6919,0.5695,False,missing: model sees bench 0.79 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000085157.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000085157.jpg,0.9935,0.8576,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.14 (score 0.99)
+000000086483.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000086483.jpg,0.9843,0.959,True,missing: model sees bench 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000087038.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000087038.jpg,0.9514,0.7574,False,missing: model sees bench 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000088250.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000088250.jpg,0.0,0.0,False,
+000000091619.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000091619.jpg,0.0,0.0,False,
+000000091779.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000091779.jpg,1.0,0.9808,True,missing: model sees bowl 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000092839.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000092839.jpg,0.0,0.0,False,
+000000095786.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000095786.jpg,0.8746,0.6978,False,wrong_class: annotated vase; model says cup 0.97 at IoU 0.79 (vase 0.27)
+000000097679.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000097679.jpg,0.5634,0.5152,False,missing: model sees person 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.08)
+000000097988.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000097988.jpg,0.8354,0.2021,False,low_confidence: annotated person; model only gives person 0.00
+000000098018.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000098018.jpg,0.9965,0.8264,False,missing: model sees apple 0.83 where nothing is annotated (best overlap with an annotation: IoU 0.10)
+000000100274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000100274.jpg,0.9505,0.6617,False,missing: model sees bench 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000102356.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000102356.jpg,0.0,0.0,False,
+000000104803.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000104803.jpg,0.7047,0.7047,False,missing: model sees toilet 0.70 where nothing is annotated (best overlap with an annotation: IoU 0.44)
+000000105014.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000105014.jpg,0.4077,0.2345,False,missing: model sees carrot 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000105264.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000105264.jpg,0.3837,0.3837,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.44 (score 0.69)
+000000107087.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000107087.jpg,0.813,0.813,False,wrong_class: annotated chair; model says car 0.83 at IoU 0.56 (chair 0.02)
+000000109827.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000109827.jpg,0.0,0.0,False,
+000000110359.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000110359.jpg,0.0,0.0,False,
+000000110884.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000110884.jpg,0.897,0.897,False,missing: model sees person 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000110884_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000110884_missing.jpg,0.9996,0.9816,True,missing: model sees sink 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.06)
+000000115118.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000115118.jpg,0.8069,0.8069,False,missing: model sees train 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.49)
+000000117525.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000117525.jpg,0.0,0.0,False,
+000000117525_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000117525_wrong.jpg,0.9547,0.9547,True,wrong_class: annotated vase; model says person 0.95 at IoU 0.79 (vase 0.00)
+000000119365.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000119365.jpg,0.0,0.0,False,
+000000122046.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000122046.jpg,0.8876,0.8489,False,missing: model sees umbrella 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.44)
+000000122046_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000122046_missing.jpg,0.9956,0.9616,True,missing: model sees umbrella 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.14)
+000000122166.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000122166.jpg,0.9995,0.8574,False,wrong_class: annotated truck; model says car 0.96 at IoU 0.91 (truck 0.10)
+000000123213.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000123213.jpg,0.9951,0.8952,False,missing: model sees person 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.38)
+000000123480.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000123480.jpg,0.8077,0.7595,False,missing: model sees toothbrush 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.09)
+000000125211.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000125211.jpg,0.3498,0.1995,False,missing: model sees car 0.83 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000125936.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000125936.jpg,0.9249,0.7212,False,bad_location: annotated apple; best confident apple box only overlaps at IoU 0.12 (score 0.82)
+000000126107.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000126107.jpg,0.6571,0.5797,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.41 (score 0.98)
+000000127987.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000127987.jpg,0.9997,0.9937,True,missing: model sees person 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.19)
+000000127987_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000127987_missing.jpg,1.0,0.9965,True,missing: model sees person 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.19)
+000000130386.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130386.jpg,0.4755,0.1762,False,missing: model sees person 0.87 where nothing is annotated (best overlap with an annotation: IoU 0.38)
+000000130386_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130386_missing.jpg,0.9566,0.6087,False,missing: model sees car 0.91 where nothing is annotated (best overlap with an annotation: IoU 0.03)
+000000130465.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130465.jpg,0.5683,0.5683,False,bad_location: annotated clock; best confident clock box only overlaps at IoU 0.42 (score 0.98)
+000000130579.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130579.jpg,0.0,0.0,False,
+000000131556.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000131556.jpg,0.9653,0.6189,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.38 (score 1.00)
+000000133244.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000133244.jpg,0.9878,0.798,False,bad_location: annotated chair; best confident chair box only overlaps at IoU 0.18 (score 0.98)
+000000133778.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000133778.jpg,0.0,0.0,False,
+000000134886.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000134886.jpg,0.7966,0.6951,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.29 (score 0.99)
+000000135410.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135410.jpg,0.9757,0.7362,False,missing: model sees car 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.25)
+000000135410_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135410_wrong.jpg,0.9999,0.9507,True,wrong_class: annotated broccoli; model says car 0.95 at IoU 0.76 (broccoli 0.00)
+000000135670.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135670.jpg,0.8619,0.81,False,missing: model sees train 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.12)
+000000135673.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135673.jpg,0.0,0.0,False,
+000000135872.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135872.jpg,0.9829,0.8607,False,missing: model sees umbrella 0.86 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000139260.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000139260.jpg,0.3833,0.0,False,low_confidence: annotated bowl; model only gives bowl 0.07
+000000139260_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000139260_wrong.jpg,0.6691,0.436,False,bad_location: annotated cake; best confident cake box only overlaps at IoU 0.47 (score 0.82)
+000000140556.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000140556.jpg,0.0,0.0,False,
+000000145620.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000145620.jpg,0.5898,0.5898,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.40 (score 0.99)
+000000147729.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000147729.jpg,0.9416,0.8251,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.17 (score 0.99)
+000000148707.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000148707.jpg,0.1052,0.0,False,low_confidence: annotated orange; model only gives orange 0.19
+000000148739.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000148739.jpg,0.0,0.0,False,
+000000149622.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000149622.jpg,0.0,0.0,False,
+000000150638.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000150638.jpg,0.8648,0.438,False,missing: model sees book 0.70 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000150649.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000150649.jpg,0.8355,0.5439,False,bad_location: annotated skateboard; best confident skateboard box only overlaps at IoU 0.40 (score 0.91)
+000000151000.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000151000.jpg,0.9939,0.8634,False,wrong_class: annotated cell phone; model says remote 0.89 at IoU 0.75 (cell phone 0.03)
+000000151938.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000151938.jpg,0.2431,0.1258,False,low_confidence: annotated dining table; model only gives dining table 0.17
+000000153299.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153299.jpg,0.0,0.0,False,
+000000153299_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153299_wrong.jpg,0.9994,0.9994,True,wrong_class: annotated couch; model says giraffe 1.00 at IoU 0.90 (couch 0.00)
+000000153568.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153568.jpg,0.0,0.0,False,
+000000153568_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153568_wrong.jpg,0.3,0.0,False,low_confidence: annotated donut; model only gives donut 0.00
+000000156643.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000156643.jpg,0.9995,0.9164,True,missing: model sees cup 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.42)
+000000157601.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000157601.jpg,0.6716,0.6107,False,bad_location: annotated dining table; best confident dining table box only overlaps at IoU 0.28 (score 0.84)
+000000157601_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000157601_wrong.jpg,0.9999,0.9711,True,wrong_class: annotated boat; model says person 0.97 at IoU 0.93 (boat 0.00)
+000000161008.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000161008.jpg,0.7186,0.7186,False,missing: model sees knife 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.13)
+000000161609.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000161609.jpg,0.6329,0.6013,False,wrong_class: annotated backpack; model says person 0.67 at IoU 0.87 (backpack 0.07)
+000000162581.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000162581.jpg,0.0,0.0,False,
+000000162858.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000162858.jpg,0.7043,0.6669,False,bad_location: annotated car; best confident car box only overlaps at IoU 0.28 (score 0.93)
+000000163117.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000163117.jpg,0.9114,0.6545,False,wrong_class: annotated backpack; model says handbag 0.90 at IoU 0.88 (backpack 0.25)
+000000163117_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000163117_missing.jpg,1.0,0.9962,True,missing: model sees person 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000164637.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000164637.jpg,0.0,0.0,False,
+000000166768.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000166768.jpg,0.0,0.0,False,
+000000168337.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000168337.jpg,0.9988,0.9776,True,missing: model sees bench 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000171757.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000171757.jpg,0.6729,0.2386,False,low_confidence: annotated bed; model only gives bed 0.03
+000000174482.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000174482.jpg,0.9973,0.9191,True,wrong_class: annotated truck; model says car 0.98 at IoU 0.94 (truck 0.06)
+000000175438.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000175438.jpg,0.9618,0.8496,False,bad_location: annotated car; best confident car box only overlaps at IoU 0.14 (score 0.99)
+000000175438_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000175438_missing.jpg,0.981,0.7581,False,missing: model sees traffic light 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000176901.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000176901.jpg,0.9905,0.7801,False,missing: model sees backpack 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.42)
+000000177357.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177357.jpg,0.0,0.0,False,
+000000177714.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177714.jpg,0.9909,0.8105,False,missing: model sees dining table 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.03)
+000000177861.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177861.jpg,0.9795,0.6834,False,wrong_class: annotated umbrella; model says person 0.68 at IoU 0.82 (umbrella 0.00)
+000000177893.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177893.jpg,0.8283,0.5159,False,bad_location: annotated car; best confident car box only overlaps at IoU 0.15 (score 0.61)
+000000180487.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000180487.jpg,0.0,0.0,False,
+000000180792.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000180792.jpg,0.0,0.0,False,
+000000180878.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000180878.jpg,0.5975,0.5975,False,wrong_class: annotated cake; model says car 0.61 at IoU 0.88 (cake 0.01)
+000000182021.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000182021.jpg,0.8797,0.7,False,unsupported: annotated baseball bat; nothing predicted there
+000000182021_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000182021_wrong.jpg,0.9995,0.9957,True,wrong_class: annotated tie; model says person 1.00 at IoU 0.91 (tie 0.00)
+000000182923.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000182923.jpg,0.997,0.6349,False,missing: model sees bench 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000184384.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000184384.jpg,0.9802,0.9464,True,missing: model sees cup 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000185250.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000185250.jpg,0.0,0.0,False,
+000000187362.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000187362.jpg,0.0,0.0,False,
+000000187585.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000187585.jpg,0.0,0.0,False,
+000000188439.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000188439.jpg,0.4526,0.3462,False,missing: model sees person 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000188439_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000188439_wrong.jpg,0.9964,0.9935,True,wrong_class: annotated stop sign; model says truck 0.99 at IoU 0.88 (stop sign 0.00)
+000000189752.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000189752.jpg,1.0,0.9361,True,missing: model sees knife 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.24)
+000000191672.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000191672.jpg,0.0,0.0,False,
+000000198510.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000198510.jpg,0.0,0.0,False,
+000000198805.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000198805.jpg,0.8994,0.739,False,bad_location: annotated car; best confident car box only overlaps at IoU 0.21 (score 0.94)
+000000200839.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000200839.jpg,0.6957,0.2836,False,unsupported: annotated book; nothing predicted there
+000000206135.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000206135.jpg,0.4406,0.4406,False,missing: model sees clock 0.83 where nothing is annotated (best overlap with an annotation: IoU 0.38)
+000000210032.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210032.jpg,0.8458,0.7179,False,missing: model sees person 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.18)
+000000210388.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210388.jpg,0.2577,0.0,False,low_confidence: annotated suitcase; model only gives suitcase 0.04
+000000210520.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210520.jpg,0.9995,0.9846,True,wrong_class: annotated vase; model says wine glass 0.98 at IoU 0.59 (vase 0.00)
+000000210915.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210915.jpg,0.0,0.0,False,
+000000211674.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000211674.jpg,1.0,0.8439,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.13 (score 0.97)
+000000216419.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000216419.jpg,0.0,0.0,False,
+000000218362.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000218362.jpg,0.9186,0.5987,False,missing: model sees cup 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.13)
+000000221708.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000221708.jpg,0.9775,0.7975,False,missing: model sees dining table 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.49)
+000000221708_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000221708_wrong.jpg,1.0,0.9982,True,wrong_class: annotated orange; model says chair 1.00 at IoU 0.92 (orange 0.00)
+000000222825.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000222825.jpg,0.7866,0.7866,False,missing: model sees oven 0.79 where nothing is annotated (best overlap with an annotation: IoU 0.21)
+000000223747.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000223747.jpg,0.1277,0.0,False,low_confidence: annotated bed; model only gives bed 0.17
+000000223955.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000223955.jpg,0.0,0.0,False,
+000000224093.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000224093.jpg,0.0,0.0,False,
+000000224807.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000224807.jpg,1.0,0.8511,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.14 (score 0.99)
+000000225946.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000225946.jpg,0.2498,0.2498,False,missing: model sees stop sign 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.23)
+000000226883.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000226883.jpg,0.0,0.0,False,
+000000226984.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000226984.jpg,1.0,0.8235,False,bad_location: annotated knife; best confident knife box only overlaps at IoU 0.11 (score 0.92)
+000000228771.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000228771.jpg,0.0,0.0,False,
+000000230450.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000230450.jpg,0.7412,0.5773,False,bad_location: annotated parking meter; best confident parking meter box only overlaps at IoU 0.39 (score 0.95)
+000000231097.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000231097.jpg,0.9745,0.8392,False,bad_location: annotated broccoli; best confident broccoli box only overlaps at IoU 0.13 (score 0.96)
+000000234366.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000234366.jpg,0.3133,0.3133,False,missing: model sees clock 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000234526.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000234526.jpg,0.9518,0.7974,False,missing: model sees knife 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000234526_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000234526_wrong.jpg,0.9989,0.9218,True,wrong_class: annotated carrot; model says person 0.92 at IoU 0.80 (carrot 0.00)
+000000235778.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000235778.jpg,0.9849,0.8616,False,missing: model sees person 0.86 where nothing is annotated (best overlap with an annotation: IoU 0.47)
+000000236599.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000236599.jpg,0.9998,0.8874,False,missing: model sees kite 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.43)
+000000236599_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000236599_missing.jpg,1.0,0.9754,True,missing: model sees kite 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000239274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239274.jpg,0.9984,0.7616,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.12 (score 0.86)
+000000239318.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239318.jpg,0.6612,0.5931,False,bad_location: annotated chair; best confident chair box only overlaps at IoU 0.22 (score 0.76)
+000000239347.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239347.jpg,0.9926,0.9048,True,missing: model sees bed 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.43)
+000000239627.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239627.jpg,0.956,0.7689,False,missing: model sees clock 0.88 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000240250.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000240250.jpg,0.9999,0.9558,True,missing: model sees pizza 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.43)
+000000242946.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000242946.jpg,0.9993,0.6654,False,bad_location: annotated carrot; best confident carrot box only overlaps at IoU 0.30 (score 0.95)
+000000244592.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000244592.jpg,0.9433,0.7705,False,missing: model sees zebra 0.77 where nothing is annotated (best overlap with an annotation: IoU 0.47)
+000000245173.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000245173.jpg,0.633,0.633,False,bad_location: annotated bicycle; best confident bicycle box only overlaps at IoU 0.35 (score 0.97)
+000000246968.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000246968.jpg,1.0,0.9125,True,missing: model sees potted plant 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.40)
+000000246968_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000246968_wrong.jpg,1.0,0.9958,True,wrong_class: annotated knife; model says person 1.00 at IoU 0.93 (knife 0.00)
+000000248400.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000248400.jpg,0.8333,0.8333,False,missing: model sees person 0.83 where nothing is annotated (best overlap with an annotation: IoU 0.48)
+000000249219.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000249219.jpg,0.5364,0.3801,False,missing: model sees person 0.71 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000249219_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000249219_missing.jpg,0.9997,0.9994,True,missing: model sees bus 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000250205.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000250205.jpg,0.0,0.0,False,
+000000250766.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000250766.jpg,0.9936,0.8959,False,missing: model sees fork 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.08)
+000000257370.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000257370.jpg,0.9905,0.8226,False,missing: model sees potted plant 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.33)
+000000258388.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000258388.jpg,0.0,0.0,False,
+000000259597.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000259597.jpg,0.9865,0.73,False,wrong_class: annotated bench; model says dining table 0.73 at IoU 0.51 (bench 0.00)
+000000260106.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000260106.jpg,0.936,0.8043,False,missing: model sees person 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.31)
+000000260470.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000260470.jpg,0.9997,0.9288,True,missing: model sees dining table 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.21)
+000000261982.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000261982.jpg,0.9187,0.7182,False,missing: model sees car 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.17)
+000000262440.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000262440.jpg,0.878,0.8505,False,missing: model sees sink 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000263463.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000263463.jpg,0.9996,0.9697,True,missing: model sees dog 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.49)
+000000263474.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000263474.jpg,0.8733,0.8733,False,missing: model sees toilet 0.87 where nothing is annotated (best overlap with an annotation: IoU 0.33)
+000000264441.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000264441.jpg,0.0,0.0,False,
+000000265518.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000265518.jpg,0.9969,0.961,True,missing: model sees dining table 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.12)
+000000267191.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000267191.jpg,0.0,0.0,False,
+000000267191_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000267191_wrong.jpg,0.9999,0.9936,True,wrong_class: annotated toothbrush; model says person 0.99 at IoU 0.77 (toothbrush 0.00)
+000000270402.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000270402.jpg,0.7415,0.7415,False,missing: model sees bird 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000273198.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000273198.jpg,0.0,0.0,False,
+000000273712.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000273712.jpg,0.0,0.0,False,
+000000273760.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000273760.jpg,0.0,0.0,False,
+000000274708.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000274708.jpg,0.2052,0.2052,False,missing: model sees skis 0.84 where nothing is annotated (best overlap with an annotation: IoU 0.15)
+000000275791.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000275791.jpg,0.9479,0.7254,False,bad_location: annotated boat; best confident boat box only overlaps at IoU 0.13 (score 0.83)
+000000276434.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000276434.jpg,0.876,0.6143,False,missing: model sees spoon 0.86 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000279730.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000279730.jpg,1.0,0.9896,True,missing: model sees bottle 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.09)
+000000280710.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000280710.jpg,0.9372,0.6641,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.32 (score 0.98)
+000000280710_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000280710_wrong.jpg,1.0,0.9979,True,wrong_class: annotated broccoli; model says person 1.00 at IoU 0.87 (broccoli 0.00)
+000000284445.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000284445.jpg,0.9952,0.8234,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.17 (score 1.00)
+000000284743.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000284743.jpg,0.9998,0.9805,True,missing: model sees person 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.48)
+000000285047.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000285047.jpg,0.9976,0.9749,True,missing: model sees car 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000286523.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000286523.jpg,0.9101,0.9101,True,missing: model sees person 0.91 where nothing is annotated (best overlap with an annotation: IoU 0.35)
+000000286523_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000286523_missing.jpg,0.9989,0.9882,True,missing: model sees person 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.04)
+000000286553.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000286553.jpg,0.9424,0.5924,False,wrong_class: annotated chair; model says backpack 0.69 at IoU 0.87 (chair 0.10)
+000000287545.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000287545.jpg,0.0,0.0,False,
+000000287545_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000287545_missing.jpg,0.9859,0.9859,True,missing: model sees giraffe 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.09)
+000000288685.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000288685.jpg,0.9937,0.6896,False,bad_location: annotated sheep; best confident sheep box only overlaps at IoU 0.31 (score 1.00)
+000000288685_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000288685_missing.jpg,1.0,0.998,True,missing: model sees sheep 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.49)
+000000289417.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000289417.jpg,0.9134,0.6741,False,missing: model sees backpack 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.13)
+000000289516.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000289516.jpg,0.0,0.0,False,
+000000289702.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000289702.jpg,0.7581,0.7581,False,missing: model sees bowl 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.18)
+000000293300.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000293300.jpg,0.7221,0.7221,False,missing: model sees elephant 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.37)
+000000296222.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000296222.jpg,0.9253,0.7914,False,missing: model sees sink 0.79 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000300341.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000300341.jpg,0.9963,0.9822,True,missing: model sees remote 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.29)
+000000300659.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000300659.jpg,0.0,0.0,False,
+000000301061.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000301061.jpg,0.2437,0.0,False,low_confidence: annotated elephant; model only gives elephant 0.06
+000000301421.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000301421.jpg,0.4844,0.0,False,low_confidence: annotated remote; model only gives remote 0.01
+000000302165.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000302165.jpg,0.9909,0.8047,False,bad_location: annotated cow; best confident cow box only overlaps at IoU 0.17 (score 0.97)
+000000302882.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000302882.jpg,0.0,0.0,False,
+000000303499.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000303499.jpg,0.8118,0.7051,False,missing: model sees horse 0.71 where nothing is annotated (best overlap with an annotation: IoU 0.32)
+000000303653.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000303653.jpg,0.6951,0.4721,False,missing: model sees person 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000304560.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000304560.jpg,0.0,0.0,False,
+000000307074.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000307074.jpg,1.0,0.9889,True,missing: model sees traffic light 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000308165.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000308165.jpg,0.3834,0.3834,False,missing: model sees umbrella 0.73 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000309452.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309452.jpg,0.0,0.0,False,
+000000309495.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309495.jpg,0.0,0.0,False,
+000000309655.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309655.jpg,1.0,1.0,True,invalid_box: annotated skis; box 2.0px on its short side or outside the image
+000000309964.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309964.jpg,0.999,0.9742,True,missing: model sees cup 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.17)
+000000311392.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000311392.jpg,0.775,0.7303,False,missing: model sees cow 0.73 where nothing is annotated (best overlap with an annotation: IoU 0.29)
+000000312213.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000312213.jpg,0.0,0.0,False,
+000000313034.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000313034.jpg,0.7998,0.628,False,wrong_class: annotated bottle; model says vase 0.89 at IoU 0.79 (bottle 0.26)
+000000314264.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000314264.jpg,0.9056,0.8517,False,missing: model sees potted plant 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000314264_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000314264_wrong.jpg,0.9244,0.8517,False,missing: model sees potted plant 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000318138.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000318138.jpg,0.9949,0.9157,True,missing: model sees remote 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.43)
+000000319369.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000319369.jpg,0.9999,0.9959,True,wrong_class: annotated chair; model says person 1.00 at IoU 0.55 (chair 0.00)
+000000319721.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000319721.jpg,0.0,0.0,False,
+000000319935.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000319935.jpg,0.9998,0.9821,True,wrong_class: annotated bed; model says couch 0.98 at IoU 0.90 (bed 0.00)
+000000320706.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000320706.jpg,0.9948,0.8426,False,missing: model sees cup 0.84 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000322163.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322163.jpg,0.9975,0.8535,False,missing: model sees dining table 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.16)
+000000322163_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322163_wrong.jpg,1.0,0.9969,True,wrong_class: annotated refrigerator; model says person 1.00 at IoU 0.90 (refrigerator 0.00)
+000000322724.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322724.jpg,0.2137,0.2137,False,missing: model sees bench 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000322844.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322844.jpg,0.9524,0.8018,False,missing: model sees teddy bear 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.34)
+000000323151.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323151.jpg,0.9678,0.8235,False,bad_location: annotated chair; best confident chair box only overlaps at IoU 0.13 (score 0.95)
+000000323202.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323202.jpg,0.9927,0.98,True,missing: model sees toilet 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.45)
+000000323496.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323496.jpg,0.8345,0.4631,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.48 (score 0.89)
+000000323799.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323799.jpg,0.2226,0.2226,False,unsupported: annotated frisbee; nothing predicted there
+000000325306.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000325306.jpg,0.3,0.0,False,low_confidence: annotated zebra; model only gives zebra 0.00
+000000326128.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000326128.jpg,0.9703,0.9703,True,missing: model sees backpack 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.25)
+000000328430.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000328430.jpg,0.8551,0.7977,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.15 (score 0.94)
+000000329041.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000329041.jpg,0.9935,0.9295,True,missing: model sees suitcase 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.35)
+000000332570.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000332570.jpg,0.0,0.0,False,
+000000334483.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000334483.jpg,0.9999,0.957,True,missing: model sees dining table 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.18)
+000000335450.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000335450.jpg,0.0,0.0,False,
+000000336628.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000336628.jpg,0.8688,0.78,False,missing: model sees person 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.33)
+000000338304.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000338304.jpg,1.0,0.8178,False,bad_location: annotated sheep; best confident sheep box only overlaps at IoU 0.11 (score 0.92)
+000000338325.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000338325.jpg,0.0,0.0,False,
+000000338718.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000338718.jpg,0.0,0.0,False,
+000000344816.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000344816.jpg,0.0,0.0,False,
+000000348216.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000348216.jpg,0.9865,0.8517,False,bad_location: annotated toilet; best confident toilet box only overlaps at IoU 0.13 (score 0.98)
+000000348243.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000348243.jpg,0.8892,0.8892,False,bad_location: annotated horse; best confident horse box only overlaps at IoU 0.11 (score 1.00)
+000000353970.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000353970.jpg,0.0,0.0,False,
+000000357501.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000357501.jpg,0.8751,0.8109,False,missing: model sees scissors 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.40)
+000000357888.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000357888.jpg,0.9995,0.7438,False,missing: model sees potted plant 0.74 where nothing is annotated (best overlap with an annotation: IoU 0.12)
+000000357941.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000357941.jpg,0.8887,0.7387,False,missing: model sees cat 0.74 where nothing is annotated (best overlap with an annotation: IoU 0.23)
+000000359833.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000359833.jpg,0.9998,0.9218,True,missing: model sees apple 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.23)
+000000359855.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000359855.jpg,0.0,0.0,False,
+000000361919.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000361919.jpg,1.0,1.0,True,invalid_box: annotated skis; box 2.0px on its short side or outside the image
+000000362682.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000362682.jpg,0.0,0.0,False,
+000000363188.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000363188.jpg,0.781,0.3443,False,bad_location: annotated cell phone; best confident cell phone box only overlaps at IoU 0.35 (score 0.53)
+000000363207.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000363207.jpg,0.9943,0.7312,False,missing: model sees cake 0.73 where nothing is annotated (best overlap with an annotation: IoU 0.32)
+000000365521.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000365521.jpg,0.8321,0.542,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.43 (score 0.95)
+000000365642.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000365642.jpg,0.5487,0.378,False,missing: model sees car 0.95 where nothing is annotated (best overlap with an annotation: IoU 0.09)
+000000367228.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000367228.jpg,0.8786,0.8786,False,missing: model sees kite 0.88 where nothing is annotated (best overlap with an annotation: IoU 0.47)
+000000368038.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000368038.jpg,0.0,0.0,False,
+000000368752.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000368752.jpg,0.9973,0.7781,False,missing: model sees person 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.19)
+000000369812.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000369812.jpg,0.9742,0.606,False,wrong_class: annotated truck; model says car 0.90 at IoU 0.89 (truck 0.30)
+000000370375.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000370375.jpg,0.5391,0.5391,False,unsupported: annotated sports ball; nothing predicted there (best: handbag 0.02 at IoU 0.88)
+000000370478.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000370478.jpg,0.5923,0.4042,False,bad_location: annotated book; best confident book box only overlaps at IoU 0.19 (score 0.50)
+000000370677.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000370677.jpg,0.87,0.5985,False,missing: model sees pizza 0.74 where nothing is annotated (best overlap with an annotation: IoU 0.15)
+000000371699.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000371699.jpg,0.9599,0.8427,False,wrong_class: annotated dog; model says person 0.84 at IoU 0.82 (dog 0.00)
+000000373353.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000373353.jpg,0.9838,0.5867,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.41 (score 1.00)
+000000374551.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000374551.jpg,0.8867,0.8867,False,missing: model sees bird 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.44)
+000000374727.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000374727.jpg,0.0,0.0,False,
+000000375430.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000375430.jpg,0.0,0.0,False,
+000000377882.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000377882.jpg,0.9994,0.8921,False,wrong_class: annotated surfboard; model says car 0.89 at IoU 0.53 (surfboard 0.00)
+000000382030.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000382030.jpg,0.9947,0.8905,False,missing: model sees book 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.27)
+000000384350.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384350.jpg,0.5456,0.5456,False,bad_location: annotated airplane; best confident airplane box only overlaps at IoU 0.45 (score 1.00)
+000000384350_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384350_missing.jpg,0.9957,0.9957,True,missing: model sees airplane 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.48)
+000000384527.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384527.jpg,0.9996,0.9421,True,missing: model sees dining table 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.40)
+000000384651.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384651.jpg,0.9768,0.9768,True,wrong_class: annotated cup; model says chair 0.98 at IoU 0.77 (cup 0.00)
+000000384670.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384670.jpg,0.0276,0.0276,False,unsupported: annotated sports ball; nothing predicted there (best: sports ball 0.07 at IoU 0.60)
+000000389109.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000389109.jpg,0.9992,0.9362,True,missing: model sees cell phone 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.15)
+000000393115.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000393115.jpg,0.981,0.8984,False,missing: model sees skateboard 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000393282.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000393282.jpg,0.0,0.0,False,
+000000394275.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000394275.jpg,0.9029,0.6967,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.21 (score 0.88)
+000000396274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000396274.jpg,0.9377,0.7315,False,missing: model sees potted plant 0.73 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000397279.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000397279.jpg,0.1289,0.1289,False,unsupported: annotated tennis racket; nothing predicted there
+000000400044.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000400044.jpg,0.9558,0.8212,False,wrong_class: annotated snowboard; model says skis 0.93 at IoU 0.96 (snowboard 0.11)
+000000400367.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000400367.jpg,0.9627,0.8153,False,bad_location: annotated car; best confident car box only overlaps at IoU 0.17 (score 0.98)
+000000402473.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000402473.jpg,0.0,0.0,False,
+000000404191.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000404191.jpg,0.6364,0.4742,False,missing: model sees book 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000404839.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000404839.jpg,0.9083,0.8574,False,missing: model sees potted plant 0.86 where nothing is annotated (best overlap with an annotation: IoU 0.06)
+000000404923.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000404923.jpg,0.9704,0.7962,False,missing: model sees person 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.47)
+000000405691.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000405691.jpg,0.9999,0.9137,True,missing: model sees bowl 0.91 where nothing is annotated (best overlap with an annotation: IoU 0.20)
+000000406129.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000406129.jpg,0.0,0.0,False,
+000000406417.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000406417.jpg,0.3523,0.2167,False,unsupported: annotated tie; nothing predicted there (best: kite 0.05 at IoU 0.80)
+000000408112.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000408112.jpg,0.33,0.0405,False,low_confidence: annotated person; model only gives person 0.03
+000000409424.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000409424.jpg,0.9239,0.9239,True,missing: model sees chair 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.12)
+000000409867.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000409867.jpg,0.0,0.0,False,
+000000410735.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000410735.jpg,0.9993,0.9555,True,missing: model sees bowl 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000410934.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000410934.jpg,0.0,0.0,False,
+000000411530.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000411530.jpg,0.995,0.6411,False,missing: model sees person 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000411665.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000411665.jpg,0.0,0.0,False,
+000000415194.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000415194.jpg,1.0,0.9776,True,missing: model sees dining table 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.22)
+000000417911.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000417911.jpg,0.0,0.0,False,
+000000419096.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000419096.jpg,0.0,0.0,False,
+000000421455.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000421455.jpg,0.8953,0.8953,False,wrong_class: annotated truck; model says car 0.98 at IoU 0.92 (truck 0.09)
+000000423123.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423123.jpg,0.0,0.0,False,
+000000423944.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423944.jpg,0.9999,0.9987,True,missing: model sees person 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000423944_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423944_missing.jpg,1.0,0.9987,True,missing: model sees person 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000423971.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423971.jpg,0.9999,0.9757,True,missing: model sees bottle 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000424521.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000424521.jpg,0.0,0.0,False,
+000000425226.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425226.jpg,0.9938,0.8498,False,missing: model sees scissors 0.85 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000425227.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425227.jpg,0.6629,0.6042,False,missing: model sees kite 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000425390.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425390.jpg,0.0,0.0,False,
+000000425925.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425925.jpg,0.9915,0.7,False,unsupported: annotated bottle; nothing predicted there
+000000429623.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000429623.jpg,0.1763,0.0,False,low_confidence: annotated chair; model only gives chair 0.12
+000000429761.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000429761.jpg,0.8254,0.8254,False,missing: model sees tennis racket 0.83 where nothing is annotated (best overlap with an annotation: IoU 0.33)
+000000430961.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000430961.jpg,0.9512,0.8749,False,missing: model sees person 0.87 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000432468.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000432468.jpg,0.0,0.0,False,
+000000433774.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000433774.jpg,0.8695,0.5845,False,bad_location: annotated traffic light; best confident traffic light box only overlaps at IoU 0.21 (score 0.74)
+000000435003.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000435003.jpg,0.984,0.9661,True,missing: model sees chair 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.39)
+000000435081.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000435081.jpg,1.0,0.755,False,missing: model sees dining table 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.06)
+000000437239.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000437239.jpg,0.9917,0.7912,False,missing: model sees bench 0.79 where nothing is annotated (best overlap with an annotation: IoU 0.36)
+000000438269.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000438269.jpg,0.0,0.0,False,
+000000440171.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000440171.jpg,0.7881,0.7881,False,missing: model sees surfboard 0.79 where nothing is annotated (best overlap with an annotation: IoU 0.09)
+000000440507.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000440507.jpg,0.7449,0.495,False,unsupported: annotated umbrella; nothing predicted there
+000000446574.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000446574.jpg,0.0,0.0,False,
+000000447522.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000447522.jpg,0.999,0.8191,False,missing: model sees carrot 0.82 where nothing is annotated (best overlap with an annotation: IoU 0.04)
+000000450758.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000450758.jpg,0.6828,0.6828,False,missing: model sees giraffe 0.92 where nothing is annotated (best overlap with an annotation: IoU 0.46)
+000000450758_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000450758_wrong.jpg,1.0,0.9959,True,wrong_class: annotated car; model says giraffe 1.00 at IoU 0.95 (car 0.00)
+000000452122.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000452122.jpg,0.0,0.0,False,
+000000453302.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000453302.jpg,0.9507,0.434,False,missing: model sees bottle 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.15)
+000000454661.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000454661.jpg,0.9795,0.8683,False,missing: model sees car 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000454978.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000454978.jpg,0.0,0.0,False,
+000000454978_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000454978_missing.jpg,0.9961,0.9961,True,missing: model sees motorcycle 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000456292.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000456292.jpg,0.8971,0.8738,False,missing: model sees kite 0.87 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000456292_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000456292_missing.jpg,0.8738,0.8738,False,missing: model sees kite 0.87 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000458410.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000458410.jpg,0.9993,0.7617,False,missing: model sees chair 0.76 where nothing is annotated (best overlap with an annotation: IoU 0.07)
+000000459272.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000459272.jpg,0.974,0.7372,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.15 (score 0.87)
+000000459500.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000459500.jpg,0.7639,0.7639,False,bad_location: annotated bird; best confident bird box only overlaps at IoU 0.21 (score 0.97)
+000000460841.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000460841.jpg,0.7,0.7,False,unsupported: annotated toilet; nothing predicted there
+000000460929.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000460929.jpg,0.8581,0.8581,False,missing: model sees dining table 0.86 where nothing is annotated (best overlap with an annotation: IoU 0.19)
+000000461036.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000461036.jpg,0.0,0.0,False,
+000000462371.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000462371.jpg,0.9632,0.8633,False,missing: model sees person 0.86 where nothing is annotated (best overlap with an annotation: IoU 0.28)
+000000462643.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000462643.jpg,0.9939,0.8039,False,missing: model sees laptop 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.44)
+000000462728.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000462728.jpg,0.0,0.0,False,
+000000463527.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000463527.jpg,0.9373,0.9079,True,missing: model sees dining table 0.91 where nothing is annotated (best overlap with an annotation: IoU 0.11)
+000000463802.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000463802.jpg,0.6327,0.5014,False,wrong_class: annotated teddy bear; model says person 0.67 at IoU 0.70 (teddy bear 0.17)
+000000464824.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000464824.jpg,0.82,0.7429,False,missing: model sees skateboard 0.74 where nothing is annotated (best overlap with an annotation: IoU 0.26)
+000000465675.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000465675.jpg,0.7288,0.7288,False,bad_location: annotated boat; best confident boat box only overlaps at IoU 0.25 (score 0.97)
+000000465836.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000465836.jpg,0.0,0.0,False,
+000000466339.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000466339.jpg,0.0,0.0,False,
+000000466567.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000466567.jpg,0.8607,0.8607,False,wrong_class: annotated donut; model says orange 0.96 at IoU 0.91 (donut 0.09)
+000000468632.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000468632.jpg,0.0,0.0,False,
+000000468632_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000468632_wrong.jpg,1.0,0.9998,True,wrong_class: annotated keyboard; model says person 1.00 at IoU 0.90 (keyboard 0.00)
+000000468965.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000468965.jpg,0.4544,0.2803,False,unsupported: annotated tie; nothing predicted there (best: book 0.01 at IoU 0.37)
+000000472298.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000472298.jpg,0.7049,0.7049,False,missing: model sees boat 0.70 where nothing is annotated (best overlap with an annotation: IoU 0.44)
+000000472375.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000472375.jpg,0.9601,0.9577,True,missing: model sees motorcycle 0.96 where nothing is annotated (best overlap with an annotation: IoU 0.26)
+000000473219.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000473219.jpg,0.9998,0.7378,False,missing: model sees potted plant 0.74 where nothing is annotated (best overlap with an annotation: IoU 0.39)
+000000475064.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000475064.jpg,0.4727,0.4727,False,missing: model sees cake 0.70 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000476491.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000476491.jpg,0.3203,0.1997,False,missing: model sees person 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000476787.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000476787.jpg,0.9998,0.9406,True,missing: model sees bottle 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.33)
+000000478862.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000478862.jpg,0.9887,0.7832,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.21 (score 0.99)
+000000483050.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000483050.jpg,0.3,0.0,False,low_confidence: annotated cup; model only gives cup 0.00
+000000484978.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000484978.jpg,0.998,0.8708,False,bad_location: annotated cup; best confident cup box only overlaps at IoU 0.13 (score 1.00)
+000000489842.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000489842.jpg,0.9778,0.5498,False,bad_location: annotated tie; best confident tie box only overlaps at IoU 0.27 (score 0.75)
+000000491090.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000491090.jpg,0.4585,0.4585,False,bad_location: annotated motorcycle; best confident motorcycle box only overlaps at IoU 0.38 (score 0.74)
+000000491497.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000491497.jpg,1.0,0.9882,True,wrong_class: annotated chair; model says bed 0.99 at IoU 0.89 (chair 0.00)
+000000493019.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000493019.jpg,0.9729,0.7969,False,missing: model sees zebra 0.80 where nothing is annotated (best overlap with an annotation: IoU 0.32)
+000000493905.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000493905.jpg,0.9864,0.6457,False,bad_location: annotated chair; best confident chair box only overlaps at IoU 0.17 (score 0.78)
+000000494188.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000494188.jpg,0.8753,0.5481,False,bad_location: annotated person; best confident person box only overlaps at IoU 0.31 (score 0.79)
+000000497628.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000497628.jpg,0.9672,0.9378,True,missing: model sees cat 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.09)
+000000499031.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000499031.jpg,0.0,0.0,False,
+000000499031_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000499031_wrong.jpg,0.9986,0.9986,True,wrong_class: annotated sink; model says person 1.00 at IoU 0.89 (sink 0.00)
+000000500270.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000500270.jpg,0.5458,0.0692,False,low_confidence: annotated person; model only gives person 0.00
+000000500270_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000500270_missing.jpg,0.6741,0.5044,False,missing: model sees person 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.04)
+000000500478.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000500478.jpg,0.9919,0.6502,False,missing: model sees chair 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.10)
+000000502737.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000502737.jpg,0.9172,0.824,False,missing: model sees person 0.82 where nothing is annotated (best overlap with an annotation: IoU 0.13)
+000000504000.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000504000.jpg,0.8958,0.7512,False,missing: model sees airplane 0.75 where nothing is annotated (best overlap with an annotation: IoU 0.08)
+000000505451.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000505451.jpg,0.2028,0.2028,False,unsupported: annotated surfboard; nothing predicted there (best: surfboard 0.04 at IoU 0.56)
+000000506178.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000506178.jpg,0.9973,0.9825,True,missing: model sees person 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.37)
+000000507667.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000507667.jpg,0.9671,0.587,False,wrong_class: annotated backpack; model says handbag 0.88 at IoU 0.68 (backpack 0.30)
+000000507667_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000507667_missing.jpg,1.0,0.9978,True,missing: model sees person 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000507797.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000507797.jpg,0.9299,0.89,False,missing: model sees person 0.90 where nothing is annotated (best overlap with an annotation: IoU 0.50)
+000000508370.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000508370.jpg,0.8866,0.7706,False,missing: model sees teddy bear 0.77 where nothing is annotated (best overlap with an annotation: IoU 0.05)
+000000509008.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000509008.jpg,0.5042,0.5042,False,missing: model sees car 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000512330.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000512330.jpg,0.9587,0.7343,False,missing: model sees bottle 0.73 where nothing is annotated (best overlap with an annotation: IoU 0.08)
+000000513688.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000513688.jpg,0.9557,0.8143,False,missing: model sees chair 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.42)
+000000514376.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000514376.jpg,0.7007,0.3548,False,missing: model sees bench 0.84 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000515266.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000515266.jpg,0.0,0.0,False,
+000000516677.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000516677.jpg,0.9998,0.7791,False,wrong_class: annotated handbag; model says backpack 0.78 at IoU 0.81 (handbag 0.00)
+000000516916.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000516916.jpg,0.9982,0.8948,False,missing: model sees keyboard 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.23)
+000000518326.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000518326.jpg,0.9862,0.7684,False,missing: model sees person 0.77 where nothing is annotated (best overlap with an annotation: IoU 0.03)
+000000521231.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000521231.jpg,0.0,0.0,False,
+000000521717.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000521717.jpg,0.974,0.9387,True,missing: model sees umbrella 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000522713.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000522713.jpg,0.9971,0.8435,False,bad_location: annotated boat; best confident boat box only overlaps at IoU 0.13 (score 0.97)
+000000523241.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000523241.jpg,0.1484,0.0831,False,missing: model sees car 0.77 where nothing is annotated (best overlap with an annotation: IoU 0.37)
+000000524850.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000524850.jpg,0.9997,0.9295,True,missing: model sees airplane 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.35)
+000000525286.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000525286.jpg,0.0,0.0,False,
+000000525286_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000525286_missing.jpg,0.9981,0.9981,True,missing: model sees clock 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000528705.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000528705.jpg,0.0,0.0,False,
+000000528705_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000528705_missing.jpg,0.9947,0.9811,True,missing: model sees teddy bear 0.98 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000529122.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000529122.jpg,0.9836,0.7193,False,missing: model sees handbag 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.47)
+000000530061.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530061.jpg,0.0711,0.0,False,low_confidence: annotated couch; model only gives couch 0.23
+000000530146.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530146.jpg,1.0,0.9889,True,missing: model sees bowl 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.06)
+000000530146_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530146_wrong.jpg,1.0,0.9889,True,missing: model sees bowl 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.06)
+000000530457.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530457.jpg,0.7446,0.7446,False,missing: model sees potted plant 0.74 where nothing is annotated (best overlap with an annotation: IoU 0.25)
+000000530836.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530836.jpg,0.9526,0.4998,False,bad_location: annotated oven; best confident oven box only overlaps at IoU 0.37 (score 0.79)
+000000530854.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530854.jpg,0.9191,0.7311,False,bad_location: annotated umbrella; best confident umbrella box only overlaps at IoU 0.12 (score 0.83)
+000000531771.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000531771.jpg,0.4822,0.4822,False,missing: model sees car 0.84 where nothing is annotated (best overlap with an annotation: IoU 0.01)
+000000531771_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000531771_wrong.jpg,0.8994,0.8057,False,wrong_class: annotated hot dog; model says oven 0.81 at IoU 0.86 (hot dog 0.00)
+000000535156.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000535156.jpg,0.9464,0.7843,False,missing: model sees elephant 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.12)
+000000537964.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000537964.jpg,0.0,0.0,False,
+000000537964_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000537964_missing.jpg,0.998,0.998,True,missing: model sees fire hydrant 1.00 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000539962.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000539962.jpg,0.9885,0.7518,False,missing: model sees chair 0.75 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000539962_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000539962_missing.jpg,0.9909,0.7518,False,missing: model sees chair 0.75 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000540932.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000540932.jpg,0.6449,0.25,False,low_confidence: annotated surfboard; model only gives surfboard 0.00
+000000541291.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000541291.jpg,0.9642,0.815,False,missing: model sees toilet 0.82 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000542089.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000542089.jpg,0.9807,0.9424,True,missing: model sees sink 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000545007.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000545007.jpg,0.0,0.0,False,
+000000549220.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000549220.jpg,0.2323,0.0,False,low_confidence: annotated bench; model only gives bench 0.07
+000000549220_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000549220_missing.jpg,0.9988,0.9874,True,missing: model sees dog 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.27)
+000000549674.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000549674.jpg,1.0,0.9882,True,missing: model sees tv 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.19)
+000000550714.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000550714.jpg,0.9982,0.936,True,missing: model sees person 0.94 where nothing is annotated (best overlap with an annotation: IoU 0.25)
+000000552883.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000552883.jpg,0.9352,0.7245,False,missing: model sees oven 0.72 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000552883_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000552883_wrong.jpg,0.995,0.9235,True,wrong_class: annotated elephant; model says sink 0.92 at IoU 0.78 (elephant 0.00)
+000000554266.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000554266.jpg,0.9607,0.7816,False,missing: model sees bed 0.78 where nothing is annotated (best overlap with an annotation: IoU 0.29)
+000000554595.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000554595.jpg,0.0,0.0,False,
+000000554595_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000554595_wrong.jpg,0.9676,0.9676,True,wrong_class: annotated traffic light; model says person 0.97 at IoU 0.95 (traffic light 0.00)
+000000555005.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000555005.jpg,0.9531,0.6869,False,wrong_class: annotated dog; model says person 0.69 at IoU 0.67 (dog 0.00)
+000000555412.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000555412.jpg,1.0,0.9708,True,missing: model sees carrot 0.97 where nothing is annotated (best overlap with an annotation: IoU 0.02)
+000000558213.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000558213.jpg,0.3333,0.3333,False,bad_location: annotated bicycle; best confident bicycle box only overlaps at IoU 0.36 (score 0.52)
+000000560011.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000560011.jpg,0.3569,0.2812,False,unsupported: annotated bowl; nothing predicted there (best: mouse 0.04 at IoU 0.40)
+000000562229.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000562229.jpg,0.0,0.0,False,
+000000562561.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000562561.jpg,0.3357,0.3357,False,unsupported: annotated umbrella; nothing predicted there (best: giraffe 0.05 at IoU 0.32)
+000000564133.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000564133.jpg,0.8628,0.804,False,bad_location: annotated elephant; best confident elephant box only overlaps at IoU 0.14 (score 0.94)
+000000565012.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000565012.jpg,0.9099,0.8943,False,wrong_class: annotated truck; model says car 0.94 at IoU 0.92 (truck 0.05)
+000000565962.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000565962.jpg,0.9339,0.9339,True,wrong_class: annotated person; model says teddy bear 0.96 at IoU 0.86 (person 0.02)
+000000565989.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000565989.jpg,0.7324,0.7324,False,wrong_class: annotated elephant; model says teddy bear 0.73 at IoU 0.63 (elephant 0.00)
+000000567011.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000567011.jpg,0.0,0.0,False,
+000000570448.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000570448.jpg,0.7208,0.4081,False,bad_location: annotated boat; best confident boat box only overlaps at IoU 0.31 (score 0.59)
+000000571857.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000571857.jpg,0.9973,0.9309,True,missing: model sees airplane 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.43)
+000000573943.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000573943.jpg,0.9999,0.8921,False,missing: model sees truck 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.35)
+000000574297.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000574297.jpg,0.0,0.0,False,
+000000575081.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000575081.jpg,0.9787,0.7119,False,missing: model sees book 0.93 where nothing is annotated (best overlap with an annotation: IoU 0.00)
+000000576052.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000576052.jpg,0.0,0.0,False,
+000000577149.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577149.jpg,0.0,0.0,False,
+000000577932.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577932.jpg,0.9857,0.7847,False,missing: model sees umbrella 0.88 where nothing is annotated (best overlap with an annotation: IoU 0.38)
+000000577932_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577932_wrong.jpg,1.0,0.9945,True,wrong_class: annotated bicycle; model says person 0.99 at IoU 0.92 (bicycle 0.00)
+000000577976.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577976.jpg,0.0,0.0,False,
+000000578792.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000578792.jpg,0.9115,0.8089,False,missing: model sees person 0.81 where nothing is annotated (best overlap with an annotation: IoU 0.50)
+000000579902.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000579902.jpg,0.9251,0.893,False,missing: model sees backpack 0.89 where nothing is annotated (best overlap with an annotation: IoU 0.14)
+000000579902_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000579902_missing.jpg,0.9992,0.9893,True,missing: model sees person 0.99 where nothing is annotated (best overlap with an annotation: IoU 0.29)
+000000581206.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000581206.jpg,0.9344,0.7599,False,wrong_class: annotated hot dog; model says sandwich 0.92 at IoU 0.82 (hot dog 0.16)

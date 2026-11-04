@@ -1,0 +1,11 @@
+what,wrong_top100,wrong_auc,missing_top100,missing_auc,any_top100,any_auc
+method flags_coco500p_frcnn_r50,20,0.887,19,0.8564,39,0.8717
+method fiftyone_coco500p_yolo11x,22,0.8989,8,0.6535,30,0.7762
+method flags_coco500p_yolo11x,23,0.9432,16,0.794,39,0.8686
+rule rrf (final),22,0.9476,19,0.8503,41,0.899
+rule mean,21,0.9363,17,0.8304,38,0.8833
+rule max,20,0.9323,19,0.8606,39,0.8965
+rule vote,23,0.9533,16,0.85,39,0.9016
+rrf without flags_coco500p_frcnn_r50,22,0.9358,16,0.7865,38,0.8612
+rrf without fiftyone_coco500p_yolo11x,22,0.9458,17,0.8546,39,0.9002
+rrf without flags_coco500p_yolo11x,21,0.9301,19,0.8466,40,0.8884

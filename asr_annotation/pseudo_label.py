@@ -5,11 +5,17 @@ models agree on, and the rest go to a human through a CSV queue.
     build   transcripts/*.csv (from transcribe.py) ->
                 <output-dir>/auto_labels.csv    file_name,annotation   (no human needed)
                 <output-dir>/review_queue.csv   rows for a human to fill in
-    merge   auto_labels.csv + filled review_queue.csv ->
+                <output-dir>/utterances.csv     every row with its tier and model
+                                                transcripts (read by annotate_queue.py)
+    merge   auto_labels.csv + human_labels.csv (exported from annotate_queue.py's
+            page) and/or the filled review_queue.csv ->
                 <output-dir>/final_labels.csv   file_name,annotation
+            with --autocomplete, queue rows nobody annotated get their ROVER
+            label (listed in <output-dir>/autocompleted.csv)
 
 Each utterance is put in a tier by its number of contested words (ROVER words
-the models did not vote for unanimously):
+whose share of the model votes is below --min-agreement; the default 1.0 means
+any word the models did not vote for unanimously):
 
     auto        0 contested words           ROVER output is the label
     review      1-2 contested words         human checks the [A|B] words only
@@ -40,6 +46,8 @@ from detect_label_errors import (
 )
 
 TIERS = ["auto", "review", "transcribe"]
+# Tolerance when comparing vote shares to --min-agreement, so 0.67 accepts 2 of 3
+AGREEMENT_EPS = 0.01
 
 
 def librispeech_style(text):
@@ -87,13 +95,19 @@ def assign_tier(contested, forced, auto_max, review_max):
     return "transcribe"
 
 
-def label_utterances(models, compare, auto_max=0, review_max=2):
+def is_contested(share, min_agreement):
+    """A word is contested when its share of the model votes is below min_agreement."""
+    return share < min_agreement - AGREEMENT_EPS
+
+
+def label_utterances(models, compare, auto_max=0, review_max=2, min_agreement=1.0):
     """
     Label every file transcribed by all models.
 
     Args:
         models: {model_name: {file_name: raw transcript}}.
         compare: normalizer for the compare view (str -> str).
+        min_agreement: share of the model votes a word needs to be uncontested.
 
     Returns:
         list[dict] with file_name, tier, num_contested, label (plain ROVER
@@ -112,7 +126,7 @@ def label_utterances(models, compare, auto_max=0, review_max=2):
 
         label, draft = draft_with_markup(rover_slots(out_hyps))
         _, cmp_conf = rover(cmp_hyps)
-        contested = sum(c < 1.0 for c in cmp_conf)
+        contested = sum(is_contested(c, min_agreement) for c in cmp_conf)
         forced = needs_transcription(label, out_hyps)
 
         rows.append({
@@ -182,10 +196,12 @@ def calibration_report(rows, true_csv, compare, auto_max, review_max):
 
 
 def build(transcript_csvs, output_dir, true_labels=None, auto_max=0, review_max=2,
-          normalizer="whisper"):
-    """Write auto_labels.csv and review_queue.csv into output_dir (see module doc)."""
+          normalizer="whisper", min_agreement=1.0):
+    """Write auto_labels.csv, review_queue.csv and utterances.csv into output_dir."""
     if review_max < auto_max:
         raise ValueError("review_max must be >= auto_max")
+    if not 0 < min_agreement <= 1:
+        raise ValueError("min_agreement must be in (0, 1]")
     models = {Path(p).stem: read_annotations(p) for p in transcript_csvs}
     if len(models) != len(transcript_csvs):
         raise ValueError("Transcript CSVs must have distinct file names (model names).")
@@ -193,7 +209,7 @@ def build(transcript_csvs, output_dir, true_labels=None, auto_max=0, review_max=
         print("WARNING: with fewer than 3 models, votes cannot break disagreements.")
     compare = NORMALIZERS[normalizer]()
 
-    rows = label_utterances(models, compare, auto_max, review_max)
+    rows = label_utterances(models, compare, auto_max, review_max, min_agreement)
 
     auto = [{"file_name": r["file_name"], "annotation": r["label"]}
             for r in rows if r["tier"] == "auto"]
@@ -207,46 +223,107 @@ def build(transcript_csvs, output_dir, true_labels=None, auto_max=0, review_max=
               + [f"model_{name}" for name in models] + ["human_annotation"])
     write_csv(Path(output_dir) / "review_queue.csv", queue, fields)
 
+    # Every row, queue order first, for annotate_queue.py
+    everything = queue + [r for r in rows if r["tier"] == "auto"]
+    for r in everything:
+        r["min_agreement"] = min_agreement
+    write_csv(Path(output_dir) / "utterances.csv", everything,
+              ["file_name", "tier", "num_contested", "min_agreement", "label"]
+              + [f"model_{name}" for name in models])
+
     print(f"Labelled {len(rows)} utterances with {len(models)} models "
-          f"(auto <= {auto_max} contested words, review <= {review_max}).")
+          f"(auto <= {auto_max} contested words, review <= {review_max}; "
+          f"a word is contested below {min_agreement:g} agreement).")
     print_summary(rows)
     print(f"\nWrote {len(auto)} rows to {Path(output_dir) / 'auto_labels.csv'}")
-    print(f"Wrote {len(queue)} rows to {Path(output_dir) / 'review_queue.csv'} "
-          f"(fill in human_annotation, then run merge)")
+    print(f"Wrote {len(queue)} rows to {Path(output_dir) / 'review_queue.csv'}")
+    print(f"Wrote {len(everything)} rows to {Path(output_dir) / 'utterances.csv'} "
+          f"(build the annotation page with annotate_queue.py, then run merge)")
 
     if true_labels:
         calibration_report(rows, true_labels, compare, auto_max, review_max)
     return rows
 
 
-def merge(output_dir, allow_incomplete=False):
-    """Combine auto labels and the filled review queue into final_labels.csv."""
+def merge(output_dir, allow_incomplete=False, human_labels=None, autocomplete=False):
+    """
+    Combine the auto labels with the human ones into final_labels.csv.
+
+    Human labels come from human_labels.csv (exported from annotate_queue.py's
+    page; default <output_dir>/human_labels.csv, used if it exists) and from the
+    human_annotation column of review_queue.csv. The page's export wins over the
+    queue CSV, and either wins over an auto label (a spot-check correction).
+
+    autocomplete: queue rows that no human annotated get their ROVER label
+    instead (listed in <output_dir>/autocompleted.csv); human labels still win.
+    """
     out = Path(output_dir)
     labels = read_annotations(out / "auto_labels.csv")
+    auto_files = set(labels)
     with open(out / "review_queue.csv", newline="", encoding="utf-8") as fh:
         queue = list(csv.DictReader(fh))
 
-    unfilled = []
-    for r in queue:
-        text = librispeech_style(r.get("human_annotation") or "")
-        if not text:
-            unfilled.append(r["file_name"])
-            continue
-        if r["file_name"] in labels:
-            raise ValueError(f"{r['file_name']} is in both auto_labels.csv and review_queue.csv")
-        labels[r["file_name"]] = text
+    page = {}
+    page_csv = Path(human_labels) if human_labels else out / "human_labels.csv"
+    if page_csv.exists():
+        page = {f: librispeech_style(a) for f, a in read_annotations(page_csv).items()}
+        page = {f: a for f, a in page.items() if a}
+    elif human_labels:
+        raise SystemExit(f"{page_csv} not found")
 
-    if unfilled and not allow_incomplete:
+    from_queue_csv, unfilled, filled = 0, [], []
+    for r in queue:
+        f = r["file_name"]
+        if f in auto_files:
+            raise ValueError(f"{f} is in both auto_labels.csv and review_queue.csv")
+        text = librispeech_style(r.get("human_annotation") or "")
+        if f in page:
+            continue
+        if text:
+            labels[f] = text
+            from_queue_csv += 1
+        elif autocomplete and librispeech_style(r["label"]):
+            labels[f] = librispeech_style(r["label"])
+            filled.append({"file_name": f, "tier": r["tier"], "annotation": labels[f]})
+        else:
+            unfilled.append(f)
+
+    known = auto_files | {r["file_name"] for r in queue}
+    unknown = set(page) - known
+    if unknown:
+        print(f"WARNING: {len(unknown)} files in {page_csv} are not in this build "
+              f"and are ignored, e.g. {', '.join(sorted(unknown)[:3])}")
+    corrected = sum(f in auto_files and labels[f] != page[f] for f in page)
+    for f in set(page) - unknown:
+        labels[f] = page[f]
+
+    if unfilled and not allow_incomplete and not autocomplete:
         raise SystemExit(
-            f"{len(unfilled)} review_queue.csv rows have no human_annotation, e.g. "
-            f"{', '.join(unfilled[:5])}. Fill them in, or pass --allow-incomplete "
+            f"{len(unfilled)} queue rows have no human label (in {page_csv.name} or "
+            f"review_queue.csv), e.g. {', '.join(unfilled[:5])}. Annotate them, pass "
+            f"--autocomplete to give them the ROVER label, or pass --allow-incomplete "
             f"to write only the finished rows."
         )
 
     rows = [{"file_name": f, "annotation": a} for f, a in sorted(labels.items())]
     write_csv(out / "final_labels.csv", rows, ["file_name", "annotation"])
+    # Which rows have a machine label from the queue (read by evaluate_pseudo_labels.py)
+    filled_csv = out / "autocompleted.csv"
+    if filled:
+        write_csv(filled_csv, filled, ["file_name", "tier", "annotation"])
+    elif filled_csv.exists():
+        filled_csv.unlink()
+    from_page = len(set(page) - unknown - auto_files)
     print(f"Wrote {len(rows)} rows to {out / 'final_labels.csv'}"
           + (f" ({len(unfilled)} unfilled queue rows left out)" if unfilled else ""))
+    print(f"  auto: {len(auto_files)} ({corrected} corrected on the page), "
+          f"page: {from_page}, review_queue.csv: {from_queue_csv}"
+          + (f", autocompleted with the ROVER label: {len(filled)}" if autocomplete else ""))
+    if filled:
+        print(f"Wrote {len(filled)} rows to {filled_csv} (the autocompleted ones)")
+    if autocomplete and unfilled:
+        print(f"  {len(unfilled)} queue rows have no ROVER label to use and were left out, "
+              f"e.g. {', '.join(unfilled[:5])}")
     return rows
 
 
@@ -265,10 +342,19 @@ def parse_args():
     b.add_argument("--auto-max-contested", type=int, default=0)
     b.add_argument("--review-max-contested", type=int, default=2)
     b.add_argument("--normalizer", default="whisper", choices=sorted(NORMALIZERS))
+    b.add_argument("--min-agreement", type=float, default=1.0,
+                   help="Share of the model votes a word needs to count as agreed "
+                        "(default 1.0: unanimous; 0.6 accepts 2 of 3 models).")
 
-    m = sub.add_parser("merge", help="Combine auto labels and the filled queue.")
+    m = sub.add_parser("merge", help="Combine auto labels and the human labels.")
     m.add_argument("--output-dir", default="pseudo_labels")
+    m.add_argument("--human-labels", default=None,
+                   help="CSV exported from annotate_queue.py's page "
+                        "(default: <output-dir>/human_labels.csv, if it exists).")
     m.add_argument("--allow-incomplete", action="store_true")
+    m.add_argument("--autocomplete", action="store_true",
+                   help="Give every queue row no human annotated its ROVER label "
+                        "(human labels still win).")
     return parser.parse_args()
 
 
@@ -276,6 +362,7 @@ if __name__ == "__main__":
     args = parse_args()
     if args.command == "build":
         build(args.transcripts, args.output_dir, args.true_labels,
-              args.auto_max_contested, args.review_max_contested, args.normalizer)
+              args.auto_max_contested, args.review_max_contested, args.normalizer,
+              args.min_agreement)
     else:
-        merge(args.output_dir, args.allow_incomplete)
+        merge(args.output_dir, args.allow_incomplete, args.human_labels, args.autocomplete)

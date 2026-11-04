@@ -8,7 +8,7 @@ Inputs:
     transcript CSVs        optional, file_name,annotation per model, to show
                            every model's own transcript next to the ROVER one
 
-The page lists every utterance, most suspicious first (by confident_errors, then
+The page lists every utterance, most suspicious first (by confident_error_rate, then
 rover_wer; changeable in the page). Each card has an audio player, the ground
 truth and the ROVER (predicted) transcript with differing words highlighted,
 the suspect words, and the scores of every model. The reviewer can mark each
@@ -39,6 +39,7 @@ from pathlib import Path
 AUDIO_EXTS = {".flac", ".wav", ".mp3", ".ogg", ".m4a", ".opus"}
 # Score columns shown on every card, in this order, with a short description.
 METRIC_COLUMNS = [
+    ("confident_error_rate", "confident_errors / annotation words"),
     ("confident_errors", "max(unsupported, missing): words the models agree are wrong"),
     ("unsupported_words", "annotation words no model produced"),
     ("missing_words", "words every model produced that the annotation lacks"),
@@ -49,7 +50,7 @@ METRIC_COLUMNS = [
     ("median_model_wer", "WER vs the typical model"),
     ("model_disagreement", "mean WER of models vs ROVER (audio difficulty)"),
 ]
-SORT_KEYS = ["confident_errors", "rover_wer", "rover_cer", "weighted_wer",
+SORT_KEYS = ["confident_error_rate", "confident_errors", "rover_wer", "rover_cer", "weighted_wer",
              "min_model_wer", "median_model_wer", "model_disagreement"]
 
 
@@ -314,7 +315,7 @@ function card(it, rank) {
   const r = reviews[it.file] || {};
   const m = it.metrics;
   const metricRows = DATA.metricInfo.filter(([k]) => k in m).map(([k, d]) =>
-    `<tr title="${esc(d)}"><td>${k}</td><td class="num ${k === "confident_errors" && it.flagged ? "hi" : ""}">${fmt(m[k])}</td></tr>`).join("");
+    `<tr title="${esc(d)}"><td>${k}</td><td class="num ${k === "confident_error_rate" && it.flagged ? "hi" : ""}">${fmt(m[k])}</td></tr>`).join("");
   const modelRows = it.models.map(md => {
     const w = md.wer == null ? 0 : Math.min(md.wer, 1);
     return `<tr><td>${esc(md.name)}</td><td style="width:40%"><div class="wbar"><span class="${w >= 0.25 ? "hi" : ""}" style="width:${w * 100}%"></span></div></td><td class="num">${fmt(md.wer)}</td></tr>`;
@@ -419,11 +420,11 @@ document.addEventListener("keydown", e => {
 
 $("#export").addEventListener("click", () => {
   const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
-  const lines = [["file_name", "verdict", "ground_truth", "predicted", "correction", "confident_errors", "flagged"].join(",")];
+  const lines = [["file_name", "verdict", "ground_truth", "predicted", "correction", "confident_error_rate", "confident_errors", "flagged"].join(",")];
   DATA.items.forEach(it => {
     const r = reviews[it.file] || {};
     lines.push([it.file, r.verdict || "", plain(it.gt), plain(it.pred), r.correction || "",
-      it.metrics.confident_errors ?? "", it.flagged].map(q).join(","));
+      it.metrics.confident_error_rate ?? "", it.metrics.confident_errors ?? "", it.flagged].map(q).join(","));
   });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type: "text/csv"}));

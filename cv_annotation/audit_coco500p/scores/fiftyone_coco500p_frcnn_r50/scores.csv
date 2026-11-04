@@ -1,0 +1,501 @@
+file_name,file_path,s_mistakenness,s_possible_missing,s_possible_spurious,flagged,reason
+000000000776.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000000776.jpg,0.5268,0,0,True,annotated bed: mistakenness 0.53
+000000002431.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000002431.jpg,0.9127,3,1,True,annotated cup: mistakenness 0.91; possible missing: person 0.95 (+2 more); 1 possible spurious annotation(s)
+000000004395.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000004395.jpg,0.0012,0,0,False,
+000000007818.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000007818.jpg,0.579,2,3,True,annotated fork: mistakenness 0.58; possible missing: dining table 0.90 (+1 more); 3 possible spurious annotation(s)
+000000009914.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000009914.jpg,0.7425,1,0,True,annotated hot dog: mistakenness 0.74; possible missing: dining table 0.86
+000000012667.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000012667.jpg,0.0148,2,0,True,possible missing: remote 0.93 (+1 more)
+000000013004.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000013004.jpg,0.8314,0,0,True,annotated banana: mistakenness 0.83
+000000014439.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000014439.jpg,0.4306,1,0,True,possible missing: kite 0.81
+000000015278.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000015278.jpg,0.1159,9,0,True,possible missing: broccoli 0.97 (+8 more)
+000000015751.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000015751.jpg,0.9585,0,0,True,annotated bird: mistakenness 0.96
+000000016451.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000016451.jpg,0.9315,2,0,True,annotated handbag: mistakenness 0.93; possible missing: chair 0.95 (+1 more)
+000000017379.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000017379.jpg,0.0836,0,0,False,
+000000017436.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000017436.jpg,0.4941,0,0,False,
+000000017436_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000017436_missing.jpg,0.0363,0,0,False,
+000000019402.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000019402.jpg,0.6772,0,0,True,annotated person: mistakenness 0.68
+000000021167.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000021167.jpg,0.1296,1,0,True,possible missing: tie 0.95
+000000021503.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000021503.jpg,0.8028,1,0,True,annotated sandwich: mistakenness 0.80; possible missing: dining table 0.90
+000000022479.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000022479.jpg,0.5088,1,0,True,annotated bench: mistakenness 0.51; possible missing: umbrella 0.87
+000000022705.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000022705.jpg,0.049,0,0,False,
+000000022892.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000022892.jpg,0.5904,1,0,True,annotated chair: mistakenness 0.59; possible missing: bird 0.82
+000000023126.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023126.jpg,0.5109,0,0,True,annotated horse: mistakenness 0.51
+000000023126_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023126_wrong.jpg,0.9974,0,0,True,annotated bed: mistakenness 1.00
+000000023272.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023272.jpg,0.1177,0,0,False,
+000000023359.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000023359.jpg,0.0096,1,0,True,possible missing: kite 0.91
+000000024021.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000024021.jpg,0.3217,0,13,True,13 possible spurious annotation(s)
+000000025393.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000025393.jpg,0.4917,0,1,True,1 possible spurious annotation(s)
+000000025593.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000025593.jpg,-1.0,2,0,True,possible missing: bicycle 0.92 (+1 more)
+000000026926.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000026926.jpg,0.0248,0,0,False,
+000000027620.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000027620.jpg,0.066,0,0,False,
+000000029596.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000029596.jpg,0.6746,1,0,True,annotated cup: mistakenness 0.67; possible missing: dining table 0.99
+000000033759.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000033759.jpg,0.5084,0,1,True,annotated truck: mistakenness 0.51; 1 possible spurious annotation(s)
+000000034257.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000034257.jpg,0.1459,9,5,True,possible missing: carrot 0.93 (+8 more); 5 possible spurious annotation(s)
+000000035326.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000035326.jpg,0.5097,0,3,True,annotated bottle: mistakenness 0.51; 3 possible spurious annotation(s)
+000000036539.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000036539.jpg,0.0246,0,0,False,
+000000036861.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000036861.jpg,0.0018,0,0,False,
+000000038829.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000038829.jpg,0.5158,0,0,True,annotated backpack: mistakenness 0.52
+000000042102.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000042102.jpg,0.8151,0,0,True,annotated handbag: mistakenness 0.82
+000000043581.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000043581.jpg,0.6003,1,1,True,annotated fork: mistakenness 0.60; possible missing: bottle 0.89; 1 possible spurious annotation(s)
+000000044260.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000044260.jpg,0.4739,0,1,True,1 possible spurious annotation(s)
+000000046463.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000046463.jpg,0.8824,0,0,True,annotated sandwich: mistakenness 0.88
+000000046872.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000046872.jpg,0.3368,2,0,True,possible missing: person 0.99 (+1 more)
+000000048555.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000048555.jpg,0.5834,1,1,True,annotated person: mistakenness 0.58; possible missing: dog 0.85; 1 possible spurious annotation(s)
+000000048924.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000048924.jpg,0.2057,1,1,True,possible missing: umbrella 0.88; 1 possible spurious annotation(s)
+000000050145.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000050145.jpg,0.7594,0,1,True,annotated bicycle: mistakenness 0.76; 1 possible spurious annotation(s)
+000000051309.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000051309.jpg,0.0563,1,0,True,possible missing: horse 0.84
+000000054123.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000054123.jpg,0.4896,0,0,False,
+000000054164.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000054164.jpg,0.0024,0,0,False,
+000000054654.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000054654.jpg,0.0906,4,0,True,possible missing: bottle 0.98 (+3 more)
+000000055022.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000055022.jpg,0.591,2,0,True,annotated bicycle: mistakenness 0.59; possible missing: bicycle 0.94 (+1 more)
+000000056288.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000056288.jpg,0.4129,3,0,True,possible missing: remote 0.98 (+2 more)
+000000056344.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000056344.jpg,0.5297,1,0,True,annotated remote: mistakenness 0.53; possible missing: tv 0.94
+000000058636.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000058636.jpg,-1.0,0,0,False,
+000000060102.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000060102.jpg,0.0032,1,0,True,possible missing: sports ball 0.81
+000000060507.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000060507.jpg,0.5301,0,3,True,annotated chair: mistakenness 0.53; 3 possible spurious annotation(s)
+000000065350.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000065350.jpg,0.7896,0,1,True,annotated bicycle: mistakenness 0.79; 1 possible spurious annotation(s)
+000000069356.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000069356.jpg,0.6163,2,8,True,annotated apple: mistakenness 0.62; possible missing: truck 0.86 (+1 more); 8 possible spurious annotation(s)
+000000073118.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000073118.jpg,0.0295,0,0,False,
+000000073118_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000073118_missing.jpg,0.0295,1,0,True,possible missing: teddy bear 0.99
+000000076547.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000076547.jpg,0.9045,1,0,True,annotated chair: mistakenness 0.90; possible missing: backpack 0.80
+000000078565.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000078565.jpg,0.5196,3,3,True,annotated person: mistakenness 0.52; possible missing: boat 0.97 (+2 more); 3 possible spurious annotation(s)
+000000078748.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000078748.jpg,0.5952,0,0,True,annotated backpack: mistakenness 0.60
+000000078748_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000078748_wrong.jpg,0.9968,0,0,True,annotated snowboard: mistakenness 1.00
+000000079565.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000079565.jpg,0.0003,0,0,False,
+000000080274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000080274.jpg,0.0109,1,0,True,possible missing: elephant 0.95
+000000080949.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000080949.jpg,0.0804,4,1,True,possible missing: laptop 0.93 (+3 more); 1 possible spurious annotation(s)
+000000084170.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000084170.jpg,0.463,0,1,True,1 possible spurious annotation(s)
+000000085157.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000085157.jpg,0.5305,0,1,True,annotated cup: mistakenness 0.53; 1 possible spurious annotation(s)
+000000086483.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000086483.jpg,0.448,2,0,True,possible missing: car 0.97 (+1 more)
+000000087038.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000087038.jpg,0.6837,1,2,True,annotated bicycle: mistakenness 0.68; possible missing: skateboard 0.86; 2 possible spurious annotation(s)
+000000088250.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000088250.jpg,0.0019,0,0,False,
+000000091619.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000091619.jpg,0.0026,0,0,False,
+000000091779.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000091779.jpg,0.987,2,0,True,annotated sandwich: mistakenness 0.99; possible missing: bowl 0.98 (+1 more)
+000000092839.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000092839.jpg,0.0032,0,0,False,
+000000095786.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000095786.jpg,0.983,0,0,True,annotated vase: mistakenness 0.98
+000000097679.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000097679.jpg,0.755,1,0,True,annotated snowboard: mistakenness 0.76; possible missing: person 0.96
+000000097988.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000097988.jpg,0.2118,0,1,True,1 possible spurious annotation(s)
+000000098018.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000098018.jpg,0.9115,2,0,True,annotated vase: mistakenness 0.91; possible missing: apple 0.83 (+1 more)
+000000100274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000100274.jpg,0.8995,2,2,True,annotated truck: mistakenness 0.90; possible missing: bench 0.89 (+1 more); 2 possible spurious annotation(s)
+000000102356.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000102356.jpg,0.1325,0,0,False,
+000000104803.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000104803.jpg,0.05,0,0,False,
+000000105014.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000105014.jpg,0.5387,0,0,True,annotated broccoli: mistakenness 0.54
+000000105264.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000105264.jpg,0.3604,0,0,False,
+000000107087.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000107087.jpg,0.6263,0,0,True,annotated chair: mistakenness 0.63
+000000109827.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000109827.jpg,0.0063,0,0,False,
+000000110359.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000110359.jpg,0.0012,0,0,False,
+000000110884.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000110884.jpg,0.2227,1,0,True,possible missing: person 0.90
+000000110884_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000110884_missing.jpg,0.2227,2,0,True,possible missing: sink 0.98 (+1 more)
+000000115118.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000115118.jpg,0.0012,1,0,True,possible missing: train 0.81
+000000117525.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000117525.jpg,0.0226,0,0,False,
+000000117525_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000117525_wrong.jpg,0.9774,0,0,True,annotated vase: mistakenness 0.98
+000000119365.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000119365.jpg,0.0695,2,0,True,possible missing: person 0.93 (+1 more)
+000000122046.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000122046.jpg,0.4781,1,0,True,possible missing: umbrella 0.85
+000000122046_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000122046_missing.jpg,0.4781,2,0,True,possible missing: umbrella 0.96 (+1 more)
+000000122166.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000122166.jpg,0.9122,5,8,True,annotated truck: mistakenness 0.91; possible missing: person 0.96 (+4 more); 8 possible spurious annotation(s)
+000000123213.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000123213.jpg,0.3916,3,2,True,possible missing: person 0.90 (+2 more); 2 possible spurious annotation(s)
+000000123480.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000123480.jpg,0.3988,0,1,True,1 possible spurious annotation(s)
+000000125211.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000125211.jpg,0.0002,1,0,True,possible missing: car 0.83
+000000125936.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000125936.jpg,0.4599,0,1,True,1 possible spurious annotation(s)
+000000126107.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000126107.jpg,0.4359,0,1,True,1 possible spurious annotation(s)
+000000127987.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000127987.jpg,0.1431,2,0,True,possible missing: person 0.99 (+1 more)
+000000127987_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000127987_missing.jpg,0.0897,2,0,True,possible missing: person 1.00 (+1 more)
+000000130386.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130386.jpg,0.4686,1,1,True,possible missing: person 0.87; 1 possible spurious annotation(s)
+000000130386_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130386_missing.jpg,0.4686,4,1,True,possible missing: bench 0.99 (+3 more); 1 possible spurious annotation(s)
+000000130465.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130465.jpg,0.012,1,1,True,possible missing: clock 0.98; 1 possible spurious annotation(s)
+000000130579.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000130579.jpg,0.0006,0,0,False,
+000000131556.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000131556.jpg,0.3183,4,3,True,possible missing: person 1.00 (+3 more); 3 possible spurious annotation(s)
+000000133244.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000133244.jpg,0.4312,1,0,True,possible missing: backpack 0.89
+000000133778.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000133778.jpg,0.0292,0,0,False,
+000000134886.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000134886.jpg,0.6065,1,3,True,annotated person: mistakenness 0.61; possible missing: person 0.99; 3 possible spurious annotation(s)
+000000135410.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135410.jpg,0.372,1,2,True,possible missing: car 0.85; 2 possible spurious annotation(s)
+000000135410_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135410_wrong.jpg,0.9754,1,2,True,annotated broccoli: mistakenness 0.98; possible missing: car 0.85; 2 possible spurious annotation(s)
+000000135670.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135670.jpg,0.0246,1,0,True,possible missing: train 0.81
+000000135673.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135673.jpg,0.0019,0,0,False,
+000000135872.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000135872.jpg,0.5857,2,1,True,annotated tv: mistakenness 0.59; possible missing: umbrella 0.86 (+1 more); 1 possible spurious annotation(s)
+000000139260.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000139260.jpg,0.9118,0,0,True,annotated banana: mistakenness 0.91
+000000139260_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000139260_wrong.jpg,0.9118,0,0,True,annotated banana: mistakenness 0.91
+000000140556.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000140556.jpg,0.0746,0,0,False,
+000000145620.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000145620.jpg,0.359,0,0,False,
+000000147729.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000147729.jpg,0.4426,0,0,False,
+000000148707.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000148707.jpg,0.7825,0,0,True,annotated orange: mistakenness 0.78
+000000148739.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000148739.jpg,0.0043,0,0,False,
+000000149622.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000149622.jpg,0.0599,0,0,False,
+000000150638.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000150638.jpg,0.5717,0,1,True,annotated cup: mistakenness 0.57; 1 possible spurious annotation(s)
+000000150649.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000150649.jpg,0.4848,1,0,True,possible missing: skateboard 0.91
+000000151000.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000151000.jpg,0.9473,2,1,True,annotated cell phone: mistakenness 0.95; possible missing: cell phone 0.95 (+1 more); 1 possible spurious annotation(s)
+000000151938.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000151938.jpg,0.5056,0,0,True,annotated wine glass: mistakenness 0.51
+000000153299.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153299.jpg,0.0409,0,0,False,
+000000153299_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153299_wrong.jpg,0.9997,0,0,True,annotated couch: mistakenness 1.00
+000000153568.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153568.jpg,0.2858,0,0,False,
+000000153568_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000153568_wrong.jpg,0.7142,0,0,True,annotated donut: mistakenness 0.71
+000000156643.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000156643.jpg,0.8966,2,3,True,annotated teddy bear: mistakenness 0.90; possible missing: chair 0.93 (+1 more); 3 possible spurious annotation(s)
+000000157601.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000157601.jpg,0.6099,1,0,True,annotated hot dog: mistakenness 0.61; possible missing: dining table 0.84
+000000157601_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000157601_wrong.jpg,0.9856,1,0,True,annotated boat: mistakenness 0.99; possible missing: dining table 0.91
+000000161008.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000161008.jpg,0.0147,0,0,False,
+000000161609.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000161609.jpg,0.8361,0,0,True,annotated backpack: mistakenness 0.84
+000000162581.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000162581.jpg,0.003,0,0,False,
+000000162858.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000162858.jpg,0.43,2,0,True,possible missing: car 0.95 (+1 more)
+000000163117.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000163117.jpg,0.9501,0,1,True,annotated backpack: mistakenness 0.95; 1 possible spurious annotation(s)
+000000163117_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000163117_missing.jpg,0.9501,4,1,True,annotated backpack: mistakenness 0.95; possible missing: person 1.00 (+3 more); 1 possible spurious annotation(s)
+000000164637.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000164637.jpg,0.0145,0,0,False,
+000000166768.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000166768.jpg,0.0428,0,0,False,
+000000168337.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000168337.jpg,0.2174,3,0,True,possible missing: bench 0.98 (+2 more)
+000000171757.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000171757.jpg,0.522,0,3,True,annotated bed: mistakenness 0.52; 3 possible spurious annotation(s)
+000000174482.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000174482.jpg,0.992,3,1,True,annotated truck: mistakenness 0.99; possible missing: car 0.95 (+2 more); 1 possible spurious annotation(s)
+000000175438.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000175438.jpg,0.5101,0,1,True,annotated car: mistakenness 0.51; 1 possible spurious annotation(s)
+000000175438_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000175438_missing.jpg,0.1122,4,1,True,possible missing: traffic light 0.99 (+3 more); 1 possible spurious annotation(s)
+000000176901.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000176901.jpg,0.0834,2,1,True,possible missing: skis 0.94 (+1 more); 1 possible spurious annotation(s)
+000000177357.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177357.jpg,0.0034,0,0,False,
+000000177714.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177714.jpg,0.3027,2,1,True,possible missing: dining table 0.81 (+1 more); 1 possible spurious annotation(s)
+000000177861.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177861.jpg,0.9282,0,2,True,annotated dining table: mistakenness 0.93; 2 possible spurious annotation(s)
+000000177893.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000177893.jpg,0.3223,1,0,True,possible missing: car 0.93
+000000180487.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000180487.jpg,0.312,0,0,False,
+000000180792.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000180792.jpg,0.0005,0,0,False,
+000000180878.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000180878.jpg,0.8626,0,0,True,annotated cell phone: mistakenness 0.86
+000000182021.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000182021.jpg,0.0022,0,3,True,3 possible spurious annotation(s)
+000000182021_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000182021_wrong.jpg,0.9978,0,3,True,annotated tie: mistakenness 1.00; 3 possible spurious annotation(s)
+000000182923.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000182923.jpg,0.1926,1,1,True,possible missing: bench 0.92; 1 possible spurious annotation(s)
+000000184384.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000184384.jpg,0.0833,2,1,True,possible missing: cup 0.95 (+1 more); 1 possible spurious annotation(s)
+000000185250.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000185250.jpg,0.2331,1,0,True,possible missing: horse 0.87
+000000187362.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000187362.jpg,0.003,0,0,False,
+000000187585.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000187585.jpg,0.0899,0,0,False,
+000000188439.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000188439.jpg,0.0482,1,0,True,possible missing: person 0.97
+000000188439_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000188439_wrong.jpg,0.9967,1,0,True,annotated stop sign: mistakenness 1.00; possible missing: person 0.97
+000000189752.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000189752.jpg,0.9819,4,2,True,annotated wine glass: mistakenness 0.98; possible missing: person 0.95 (+3 more); 2 possible spurious annotation(s)
+000000191672.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000191672.jpg,0.0097,0,0,False,
+000000198510.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000198510.jpg,0.0258,0,0,False,
+000000198805.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000198805.jpg,0.853,1,0,True,annotated truck: mistakenness 0.85; possible missing: car 0.94
+000000200839.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000200839.jpg,0.9266,0,4,True,annotated bus: mistakenness 0.93; 4 possible spurious annotation(s)
+000000206135.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000206135.jpg,0.0035,1,0,True,possible missing: clock 0.83
+000000210032.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210032.jpg,0.7996,0,2,True,annotated chair: mistakenness 0.80; 2 possible spurious annotation(s)
+000000210388.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210388.jpg,0.4788,0,0,False,
+000000210520.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210520.jpg,0.9923,1,3,True,annotated vase: mistakenness 0.99; possible missing: fork 0.89; 3 possible spurious annotation(s)
+000000210915.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000210915.jpg,0.0698,0,0,False,
+000000211674.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000211674.jpg,0.4529,5,4,True,possible missing: person 0.98 (+4 more); 4 possible spurious annotation(s)
+000000216419.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000216419.jpg,0.0168,0,0,False,
+000000218362.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000218362.jpg,0.657,1,0,True,annotated clock: mistakenness 0.66; possible missing: cup 0.89
+000000221708.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000221708.jpg,0.784,1,1,True,annotated tv: mistakenness 0.78; possible missing: dining table 0.89; 1 possible spurious annotation(s)
+000000221708_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000221708_wrong.jpg,0.9991,1,1,True,annotated orange: mistakenness 1.00; possible missing: dining table 0.89; 1 possible spurious annotation(s)
+000000222825.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000222825.jpg,0.0147,0,0,False,
+000000223747.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000223747.jpg,0.7159,0,0,True,annotated bed: mistakenness 0.72
+000000223955.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000223955.jpg,0.0004,0,0,False,
+000000224093.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000224093.jpg,0.8708,0,0,True,annotated cow: mistakenness 0.87
+000000224807.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000224807.jpg,0.9133,0,13,True,annotated bowl: mistakenness 0.91; 13 possible spurious annotation(s)
+000000225946.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000225946.jpg,0.1283,1,0,True,possible missing: stop sign 0.80
+000000226883.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000226883.jpg,0.0017,0,0,False,
+000000226984.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000226984.jpg,0.8841,4,9,True,annotated wine glass: mistakenness 0.88; possible missing: knife 0.92 (+3 more); 9 possible spurious annotation(s)
+000000228771.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000228771.jpg,-1.0,0,0,False,
+000000230450.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000230450.jpg,0.5091,0,1,True,annotated motorcycle: mistakenness 0.51; 1 possible spurious annotation(s)
+000000231097.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000231097.jpg,0.4931,1,0,True,possible missing: carrot 0.87
+000000234366.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000234366.jpg,0.0044,0,0,False,
+000000234526.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000234526.jpg,0.4566,2,3,True,possible missing: knife 0.85 (+1 more); 3 possible spurious annotation(s)
+000000234526_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000234526_wrong.jpg,0.9609,2,3,True,annotated carrot: mistakenness 0.96; possible missing: knife 0.85 (+1 more); 3 possible spurious annotation(s)
+000000235778.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000235778.jpg,0.7408,1,4,True,annotated kite: mistakenness 0.74; possible missing: person 0.86; 4 possible spurious annotation(s)
+000000236599.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000236599.jpg,0.955,3,2,True,annotated kite: mistakenness 0.96; possible missing: kite 0.98 (+2 more); 2 possible spurious annotation(s)
+000000236599_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000236599_missing.jpg,0.955,5,1,True,annotated kite: mistakenness 0.96; possible missing: kite 0.98 (+4 more); 1 possible spurious annotation(s)
+000000239274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239274.jpg,0.4406,2,3,True,possible missing: person 0.96 (+1 more); 3 possible spurious annotation(s)
+000000239318.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239318.jpg,0.4337,0,0,False,
+000000239347.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239347.jpg,0.3976,2,1,True,possible missing: person 0.97 (+1 more); 1 possible spurious annotation(s)
+000000239627.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000239627.jpg,0.7598,1,0,True,annotated bowl: mistakenness 0.76; possible missing: clock 0.88
+000000240250.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000240250.jpg,0.6588,1,5,True,annotated knife: mistakenness 0.66; possible missing: pizza 0.96; 5 possible spurious annotation(s)
+000000242946.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000242946.jpg,0.4418,2,9,True,possible missing: carrot 0.95 (+1 more); 9 possible spurious annotation(s)
+000000244592.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000244592.jpg,0.0251,0,0,False,
+000000245173.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000245173.jpg,0.3725,1,0,True,possible missing: bicycle 0.97
+000000246968.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000246968.jpg,0.6309,6,4,True,annotated remote: mistakenness 0.63; possible missing: potted plant 0.95 (+5 more); 4 possible spurious annotation(s)
+000000246968_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000246968_wrong.jpg,0.9979,7,4,True,annotated knife: mistakenness 1.00; possible missing: toilet 0.97 (+6 more); 4 possible spurious annotation(s)
+000000248400.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000248400.jpg,0.1036,1,0,True,possible missing: person 0.83
+000000249219.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000249219.jpg,0.0003,0,0,False,
+000000249219_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000249219_missing.jpg,-1.0,1,0,True,possible missing: bus 1.00
+000000250205.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000250205.jpg,0.0005,0,0,False,
+000000250766.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000250766.jpg,0.9291,1,0,True,annotated knife: mistakenness 0.93; possible missing: fork 0.90
+000000257370.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000257370.jpg,0.1568,3,0,True,possible missing: potted plant 0.93 (+2 more)
+000000258388.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000258388.jpg,0.0015,0,0,False,
+000000259597.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000259597.jpg,0.865,1,0,True,annotated bench: mistakenness 0.86; possible missing: cell phone 0.87
+000000260106.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000260106.jpg,0.4754,3,0,True,possible missing: car 0.97 (+2 more)
+000000260470.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000260470.jpg,0.8485,1,3,True,annotated donut: mistakenness 0.85; possible missing: dining table 0.93; 3 possible spurious annotation(s)
+000000261982.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000261982.jpg,0.0349,0,0,False,
+000000262440.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000262440.jpg,0.0252,2,0,True,possible missing: sink 0.85 (+1 more)
+000000263463.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000263463.jpg,0.8934,1,0,True,annotated bus: mistakenness 0.89; possible missing: dog 0.97
+000000263474.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000263474.jpg,0.0068,2,0,True,possible missing: toilet 0.97 (+1 more)
+000000264441.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000264441.jpg,0.8453,0,0,True,annotated chair: mistakenness 0.85
+000000265518.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000265518.jpg,0.98,1,1,True,annotated sandwich: mistakenness 0.98; possible missing: dining table 0.96; 1 possible spurious annotation(s)
+000000267191.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000267191.jpg,0.2787,0,0,False,
+000000267191_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000267191_wrong.jpg,0.9968,0,0,True,annotated toothbrush: mistakenness 1.00
+000000270402.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000270402.jpg,0.0106,1,0,True,possible missing: bird 0.95
+000000273198.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000273198.jpg,0.0499,0,0,False,
+000000273712.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000273712.jpg,0.0012,0,0,False,
+000000273760.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000273760.jpg,0.001,0,0,False,
+000000274708.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000274708.jpg,0.1115,1,0,True,possible missing: skis 0.84
+000000275791.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000275791.jpg,0.8564,1,0,True,annotated boat: mistakenness 0.86; possible missing: person 0.97
+000000276434.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000276434.jpg,0.5485,2,1,True,annotated orange: mistakenness 0.55; possible missing: knife 0.93 (+1 more); 1 possible spurious annotation(s)
+000000279730.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000279730.jpg,0.9104,4,0,True,annotated sandwich: mistakenness 0.91; possible missing: bottle 0.99 (+3 more)
+000000280710.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000280710.jpg,0.5856,2,5,True,annotated suitcase: mistakenness 0.59; possible missing: person 0.98 (+1 more); 5 possible spurious annotation(s)
+000000280710_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000280710_wrong.jpg,0.9989,1,6,True,annotated broccoli: mistakenness 1.00; possible missing: person 0.98; 6 possible spurious annotation(s)
+000000284445.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000284445.jpg,0.38,1,5,True,possible missing: traffic light 0.85; 5 possible spurious annotation(s)
+000000284743.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000284743.jpg,0.4893,2,0,True,possible missing: person 0.98 (+1 more)
+000000285047.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000285047.jpg,0.003,2,0,True,possible missing: car 0.97 (+1 more)
+000000286523.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000286523.jpg,0.0059,1,0,True,possible missing: person 0.91
+000000286523_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000286523_missing.jpg,0.0042,2,0,True,possible missing: person 0.99 (+1 more)
+000000286553.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000286553.jpg,0.8466,0,3,True,annotated chair: mistakenness 0.85; 3 possible spurious annotation(s)
+000000287545.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000287545.jpg,0.0071,0,0,False,
+000000287545_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000287545_missing.jpg,0.0003,1,0,True,possible missing: giraffe 0.99
+000000288685.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000288685.jpg,0.4204,1,4,True,possible missing: sheep 0.80; 4 possible spurious annotation(s)
+000000288685_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000288685_missing.jpg,0.4204,11,2,True,possible missing: sheep 1.00 (+10 more); 2 possible spurious annotation(s)
+000000289417.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000289417.jpg,0.491,2,0,True,possible missing: skis 0.93 (+1 more)
+000000289516.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000289516.jpg,0.1283,0,0,False,
+000000289702.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000289702.jpg,0.0034,0,0,False,
+000000293300.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000293300.jpg,0.0234,0,0,False,
+000000296222.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000296222.jpg,0.7578,1,0,True,annotated handbag: mistakenness 0.76; possible missing: fork 0.95
+000000300341.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000300341.jpg,0.1583,3,0,True,possible missing: remote 0.99 (+2 more)
+000000300659.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000300659.jpg,0.0016,0,0,False,
+000000301061.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000301061.jpg,0.7449,0,0,True,annotated elephant: mistakenness 0.74
+000000301421.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000301421.jpg,0.5917,0,0,True,annotated remote: mistakenness 0.59
+000000302165.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000302165.jpg,0.3837,0,3,True,3 possible spurious annotation(s)
+000000302882.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000302882.jpg,0.1084,0,0,False,
+000000303499.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000303499.jpg,0.7058,1,2,True,annotated horse: mistakenness 0.71; possible missing: cow 0.82; 2 possible spurious annotation(s)
+000000303653.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000303653.jpg,0.0429,1,0,True,possible missing: person 0.92
+000000304560.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000304560.jpg,0.0019,0,0,False,
+000000307074.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000307074.jpg,0.4935,5,8,True,possible missing: traffic light 1.00 (+4 more); 8 possible spurious annotation(s)
+000000308165.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000308165.jpg,0.0003,0,0,False,
+000000309452.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309452.jpg,0.0008,0,0,False,
+000000309495.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309495.jpg,0.0093,0,0,False,
+000000309655.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309655.jpg,0.4794,1,5,True,possible missing: person 0.92; 5 possible spurious annotation(s)
+000000309964.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000309964.jpg,0.1972,3,0,True,possible missing: cup 0.97 (+2 more)
+000000311392.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000311392.jpg,0.4328,0,0,False,
+000000312213.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000312213.jpg,0.0055,1,0,True,possible missing: tv 0.81
+000000313034.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000313034.jpg,0.4801,0,2,True,2 possible spurious annotation(s)
+000000314264.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000314264.jpg,0.4724,1,1,True,possible missing: potted plant 0.85; 1 possible spurious annotation(s)
+000000314264_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000314264_wrong.jpg,0.5276,1,1,True,annotated kite: mistakenness 0.53; possible missing: potted plant 0.85; 1 possible spurious annotation(s)
+000000318138.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000318138.jpg,0.0915,2,0,True,possible missing: remote 0.92 (+1 more)
+000000319369.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000319369.jpg,0.3607,2,6,True,possible missing: car 0.97 (+1 more); 6 possible spurious annotation(s)
+000000319721.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000319721.jpg,0.0956,0,0,False,
+000000319935.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000319935.jpg,0.991,4,0,True,annotated bed: mistakenness 0.99; possible missing: chair 0.90 (+3 more)
+000000320706.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000320706.jpg,-1.0,2,0,True,possible missing: cup 0.84 (+1 more)
+000000322163.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322163.jpg,0.3663,2,3,True,possible missing: dining table 0.85 (+1 more); 3 possible spurious annotation(s)
+000000322163_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322163_wrong.jpg,0.9985,2,3,True,annotated refrigerator: mistakenness 1.00; possible missing: dining table 0.85 (+1 more); 3 possible spurious annotation(s)
+000000322724.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322724.jpg,0.0179,0,0,False,
+000000322844.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000322844.jpg,0.1186,2,0,True,possible missing: dining table 0.88 (+1 more)
+000000323151.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323151.jpg,0.089,2,1,True,possible missing: bottle 0.96 (+1 more); 1 possible spurious annotation(s)
+000000323202.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323202.jpg,0.92,1,0,True,annotated book: mistakenness 0.92; possible missing: toilet 0.98
+000000323496.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323496.jpg,0.5629,1,1,True,annotated tennis racket: mistakenness 0.56; possible missing: person 0.89; 1 possible spurious annotation(s)
+000000323799.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000323799.jpg,0.0673,0,1,True,1 possible spurious annotation(s)
+000000325306.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000325306.jpg,0.6785,0,0,True,annotated zebra: mistakenness 0.68
+000000326128.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000326128.jpg,0.1197,1,0,True,possible missing: backpack 0.97
+000000328430.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000328430.jpg,0.4542,0,1,True,1 possible spurious annotation(s)
+000000329041.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000329041.jpg,0.5107,1,1,True,annotated suitcase: mistakenness 0.51; possible missing: suitcase 0.93; 1 possible spurious annotation(s)
+000000332570.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000332570.jpg,0.0105,0,0,False,
+000000334483.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000334483.jpg,0.9561,2,2,True,annotated cake: mistakenness 0.96; possible missing: dining table 0.96 (+1 more); 2 possible spurious annotation(s)
+000000335450.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000335450.jpg,0.095,0,0,False,
+000000336628.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000336628.jpg,0.7129,0,1,True,annotated bus: mistakenness 0.71; 1 possible spurious annotation(s)
+000000338304.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000338304.jpg,0.5475,1,4,True,annotated cell phone: mistakenness 0.55; possible missing: sheep 0.92; 4 possible spurious annotation(s)
+000000338325.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000338325.jpg,0.001,0,0,False,
+000000338718.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000338718.jpg,0.0626,0,0,False,
+000000344816.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000344816.jpg,0.0035,0,0,False,
+000000348216.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000348216.jpg,0.8143,0,1,True,annotated toilet: mistakenness 0.81; 1 possible spurious annotation(s)
+000000348243.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000348243.jpg,0.0002,0,1,True,1 possible spurious annotation(s)
+000000353970.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000353970.jpg,0.0916,0,0,False,
+000000357501.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000357501.jpg,0.1066,1,0,True,possible missing: scissors 0.81
+000000357888.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000357888.jpg,0.9527,1,15,True,annotated kite: mistakenness 0.95; possible missing: vase 0.80; 15 possible spurious annotation(s)
+000000357941.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000357941.jpg,0.0531,1,0,True,possible missing: book 0.91
+000000359833.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000359833.jpg,0.5429,3,1,True,annotated orange: mistakenness 0.54; possible missing: apple 0.92 (+2 more); 1 possible spurious annotation(s)
+000000359855.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000359855.jpg,0.3396,0,0,False,
+000000361919.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000361919.jpg,0.6669,0,5,True,annotated snowboard: mistakenness 0.67; 5 possible spurious annotation(s)
+000000362682.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000362682.jpg,0.3408,0,0,False,
+000000363188.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000363188.jpg,0.425,2,1,True,possible missing: cell phone 0.90 (+1 more); 1 possible spurious annotation(s)
+000000363207.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000363207.jpg,0.4304,1,1,True,possible missing: person 0.88; 1 possible spurious annotation(s)
+000000365521.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000365521.jpg,0.4718,2,0,True,possible missing: person 0.95 (+1 more)
+000000365642.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000365642.jpg,0.1999,1,0,True,possible missing: car 0.95
+000000367228.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000367228.jpg,0.009,1,0,True,possible missing: kite 0.88
+000000368038.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000368038.jpg,0.0037,1,0,True,possible missing: train 0.92
+000000368752.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000368752.jpg,0.7668,2,1,True,annotated bowl: mistakenness 0.77; possible missing: knife 0.86 (+1 more); 1 possible spurious annotation(s)
+000000369812.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000369812.jpg,0.9057,1,3,True,annotated truck: mistakenness 0.91; possible missing: bus 0.81; 3 possible spurious annotation(s)
+000000370375.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000370375.jpg,0.5084,0,0,True,annotated sports ball: mistakenness 0.51
+000000370478.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000370478.jpg,0.5067,0,0,True,annotated book: mistakenness 0.51
+000000370677.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000370677.jpg,0.6235,0,5,True,annotated donut: mistakenness 0.62; 5 possible spurious annotation(s)
+000000371699.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000371699.jpg,0.9214,1,3,True,annotated dog: mistakenness 0.92; possible missing: spoon 0.83; 3 possible spurious annotation(s)
+000000373353.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000373353.jpg,0.7202,1,4,True,annotated handbag: mistakenness 0.72; possible missing: traffic light 0.82; 4 possible spurious annotation(s)
+000000374551.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000374551.jpg,0.0062,1,0,True,possible missing: bird 0.89
+000000374727.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000374727.jpg,-1.0,0,0,False,
+000000375430.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000375430.jpg,0.982,0,0,True,annotated dining table: mistakenness 0.98
+000000377882.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000377882.jpg,0.9461,1,9,True,annotated surfboard: mistakenness 0.95; possible missing: car 0.80; 9 possible spurious annotation(s)
+000000382030.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000382030.jpg,0.7449,2,1,True,annotated umbrella: mistakenness 0.74; possible missing: book 0.89 (+1 more); 1 possible spurious annotation(s)
+000000384350.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384350.jpg,0.3489,1,0,True,possible missing: airplane 1.00
+000000384350_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384350_missing.jpg,0.0575,1,0,True,possible missing: airplane 1.00
+000000384527.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384527.jpg,0.4719,2,4,True,possible missing: dining table 0.94 (+1 more); 4 possible spurious annotation(s)
+000000384651.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384651.jpg,0.9884,0,0,True,annotated cup: mistakenness 0.99
+000000384670.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000384670.jpg,0.4673,0,0,False,
+000000389109.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000389109.jpg,0.7761,2,1,True,annotated dining table: mistakenness 0.78; possible missing: bottle 0.99 (+1 more); 1 possible spurious annotation(s)
+000000393115.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000393115.jpg,0.0575,2,0,True,possible missing: skateboard 0.90 (+1 more)
+000000393282.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000393282.jpg,0.0047,0,0,False,
+000000394275.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000394275.jpg,0.4302,2,1,True,possible missing: person 0.88 (+1 more); 1 possible spurious annotation(s)
+000000396274.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000396274.jpg,0.462,0,0,False,
+000000397279.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000397279.jpg,0.0014,0,1,True,1 possible spurious annotation(s)
+000000400044.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000400044.jpg,0.9637,1,0,True,annotated snowboard: mistakenness 0.96; possible missing: person 0.83
+000000400367.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000400367.jpg,0.6214,0,3,True,annotated car: mistakenness 0.62; 3 possible spurious annotation(s)
+000000402473.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000402473.jpg,0.0667,1,0,True,possible missing: cat 0.82
+000000404191.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000404191.jpg,0.1267,0,0,False,
+000000404839.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000404839.jpg,0.4309,1,1,True,possible missing: potted plant 0.86; 1 possible spurious annotation(s)
+000000404923.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000404923.jpg,0.1099,1,0,True,possible missing: person 0.91
+000000405691.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000405691.jpg,0.6134,5,2,True,annotated bowl: mistakenness 0.61; possible missing: fork 0.98 (+4 more); 2 possible spurious annotation(s)
+000000406129.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000406129.jpg,0.0019,0,0,False,
+000000406417.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000406417.jpg,0.5232,0,1,True,annotated tie: mistakenness 0.52; 1 possible spurious annotation(s)
+000000408112.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000408112.jpg,0.4867,0,3,True,3 possible spurious annotation(s)
+000000409424.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000409424.jpg,0.9682,1,0,True,annotated dining table: mistakenness 0.97; possible missing: chair 0.92
+000000409867.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000409867.jpg,0.0019,0,0,False,
+000000410735.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000410735.jpg,0.9672,2,0,True,annotated bowl: mistakenness 0.97; possible missing: bowl 0.96 (+1 more)
+000000410934.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000410934.jpg,0.009,0,0,False,
+000000411530.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000411530.jpg,0.4348,8,5,True,possible missing: person 0.96 (+7 more); 5 possible spurious annotation(s)
+000000411665.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000411665.jpg,0.0907,0,0,False,
+000000415194.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000415194.jpg,0.6816,4,3,True,annotated bowl: mistakenness 0.68; possible missing: dining table 0.98 (+3 more); 3 possible spurious annotation(s)
+000000417911.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000417911.jpg,0.0068,0,0,False,
+000000419096.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000419096.jpg,0.0022,0,0,False,
+000000421455.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000421455.jpg,0.9908,0,0,True,annotated truck: mistakenness 0.99
+000000423123.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423123.jpg,0.1499,0,0,False,
+000000423944.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423944.jpg,0.1283,2,0,True,possible missing: person 1.00 (+1 more)
+000000423944_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423944_missing.jpg,-1.0,2,0,True,possible missing: person 1.00 (+1 more)
+000000423971.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000423971.jpg,0.0047,3,0,True,possible missing: bottle 0.98 (+2 more)
+000000424521.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000424521.jpg,0.0007,0,0,False,
+000000425226.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425226.jpg,0.5208,3,1,True,annotated microwave: mistakenness 0.52; possible missing: bottle 0.93 (+2 more); 1 possible spurious annotation(s)
+000000425227.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425227.jpg,0.3932,2,0,True,possible missing: kite 0.94 (+1 more)
+000000425390.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425390.jpg,0.0706,0,0,False,
+000000425925.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000425925.jpg,0.589,0,1,True,annotated car: mistakenness 0.59; 1 possible spurious annotation(s)
+000000429623.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000429623.jpg,0.4381,0,0,False,
+000000429761.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000429761.jpg,0.0131,1,0,True,possible missing: tennis racket 0.83
+000000430961.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000430961.jpg,0.4854,1,0,True,possible missing: person 0.87
+000000432468.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000432468.jpg,0.0473,0,0,False,
+000000433774.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000433774.jpg,0.479,1,1,True,possible missing: car 0.95; 1 possible spurious annotation(s)
+000000435003.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000435003.jpg,0.0291,2,0,True,possible missing: chair 0.97 (+1 more)
+000000435081.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000435081.jpg,0.8975,3,25,True,annotated donut: mistakenness 0.90; possible missing: spoon 0.83 (+2 more); 25 possible spurious annotation(s)
+000000437239.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000437239.jpg,0.5254,2,3,True,annotated frisbee: mistakenness 0.53; possible missing: frisbee 0.99 (+1 more); 3 possible spurious annotation(s)
+000000438269.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000438269.jpg,0.0058,0,0,False,
+000000440171.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000440171.jpg,0.0029,0,0,False,
+000000440507.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000440507.jpg,0.0017,0,2,True,2 possible spurious annotation(s)
+000000446574.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000446574.jpg,0.0344,0,0,False,
+000000447522.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000447522.jpg,0.7961,1,1,True,annotated spoon: mistakenness 0.80; possible missing: carrot 0.82; 1 possible spurious annotation(s)
+000000450758.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000450758.jpg,0.0137,1,0,True,possible missing: giraffe 0.92
+000000450758_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000450758_wrong.jpg,0.9979,1,0,True,annotated car: mistakenness 1.00; possible missing: giraffe 0.92
+000000452122.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000452122.jpg,0.0002,0,0,False,
+000000453302.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000453302.jpg,0.4512,6,2,True,possible missing: bottle 0.98 (+5 more); 2 possible spurious annotation(s)
+000000454661.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000454661.jpg,0.4937,1,1,True,possible missing: car 0.98; 1 possible spurious annotation(s)
+000000454978.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000454978.jpg,0.002,0,0,False,
+000000454978_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000454978_missing.jpg,-1.0,1,0,True,possible missing: motorcycle 1.00
+000000456292.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000456292.jpg,0.6071,1,0,True,annotated bottle: mistakenness 0.61; possible missing: kite 0.87
+000000456292_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000456292_missing.jpg,0.0789,1,0,True,possible missing: kite 0.87
+000000458410.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000458410.jpg,0.5579,0,7,True,annotated wine glass: mistakenness 0.56; 7 possible spurious annotation(s)
+000000459272.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000459272.jpg,0.4174,1,1,True,possible missing: person 0.98; 1 possible spurious annotation(s)
+000000459500.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000459500.jpg,0.3625,1,0,True,possible missing: bird 0.97
+000000460841.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000460841.jpg,0.1895,0,1,True,1 possible spurious annotation(s)
+000000460929.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000460929.jpg,0.0268,1,0,True,possible missing: dining table 0.86
+000000461036.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000461036.jpg,0.0052,0,0,False,
+000000462371.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000462371.jpg,0.1005,2,3,True,possible missing: person 0.88 (+1 more); 3 possible spurious annotation(s)
+000000462643.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000462643.jpg,0.755,2,0,True,annotated cell phone: mistakenness 0.75; possible missing: cell phone 0.87 (+1 more)
+000000462728.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000462728.jpg,0.0362,1,0,True,possible missing: surfboard 0.84
+000000463527.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000463527.jpg,0.4926,1,2,True,possible missing: dining table 0.91; 2 possible spurious annotation(s)
+000000463802.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000463802.jpg,0.8353,0,0,True,annotated teddy bear: mistakenness 0.84
+000000464824.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000464824.jpg,0.5542,0,0,True,annotated fire hydrant: mistakenness 0.55
+000000465675.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000465675.jpg,0.5085,0,0,True,annotated boat: mistakenness 0.51
+000000465836.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000465836.jpg,0.1231,0,0,False,
+000000466339.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000466339.jpg,0.0005,0,0,False,
+000000466567.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000466567.jpg,0.9775,0,0,True,annotated donut: mistakenness 0.98
+000000468632.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000468632.jpg,0.401,0,0,False,
+000000468632_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000468632_wrong.jpg,0.9999,0,0,True,annotated keyboard: mistakenness 1.00
+000000468965.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000468965.jpg,0.7635,0,3,True,annotated kite: mistakenness 0.76; 3 possible spurious annotation(s)
+000000472298.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000472298.jpg,0.0122,0,0,False,
+000000472375.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000472375.jpg,0.3785,2,0,True,possible missing: motorcycle 0.96 (+1 more)
+000000473219.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000473219.jpg,0.6024,3,6,True,annotated book: mistakenness 0.60; possible missing: vase 0.95 (+2 more); 6 possible spurious annotation(s)
+000000475064.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000475064.jpg,0.1087,0,0,False,
+000000476491.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000476491.jpg,-1.0,2,0,True,possible missing: person 0.93 (+1 more)
+000000476787.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000476787.jpg,0.2774,3,1,True,possible missing: bottle 0.94 (+2 more); 1 possible spurious annotation(s)
+000000478862.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000478862.jpg,0.3123,0,1,True,1 possible spurious annotation(s)
+000000483050.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000483050.jpg,0.5651,1,0,True,annotated cup: mistakenness 0.57; possible missing: bed 0.89
+000000484978.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000484978.jpg,0.466,0,3,True,3 possible spurious annotation(s)
+000000489842.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000489842.jpg,0.4818,0,1,True,1 possible spurious annotation(s)
+000000491090.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000491090.jpg,0.1525,0,1,True,1 possible spurious annotation(s)
+000000491497.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000491497.jpg,0.9941,4,0,True,annotated couch: mistakenness 0.99; possible missing: person 0.99 (+3 more)
+000000493019.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000493019.jpg,0.4503,0,0,False,
+000000493905.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000493905.jpg,0.8759,0,1,True,annotated tennis racket: mistakenness 0.88; 1 possible spurious annotation(s)
+000000494188.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000494188.jpg,0.5111,0,2,True,annotated chair: mistakenness 0.51; 2 possible spurious annotation(s)
+000000497628.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000497628.jpg,0.4888,2,0,True,possible missing: cat 0.94 (+1 more)
+000000499031.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000499031.jpg,0.0906,0,0,False,
+000000499031_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000499031_wrong.jpg,0.9993,0,0,True,annotated sink: mistakenness 1.00
+000000500270.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000500270.jpg,0.4511,0,6,True,6 possible spurious annotation(s)
+000000500270_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000500270_missing.jpg,0.4511,1,3,True,possible missing: person 1.00; 3 possible spurious annotation(s)
+000000500478.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000500478.jpg,0.2565,4,0,True,possible missing: person 0.90 (+3 more)
+000000502737.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000502737.jpg,0.8933,1,0,True,annotated cake: mistakenness 0.89; possible missing: person 0.82
+000000504000.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000504000.jpg,0.4169,0,3,True,3 possible spurious annotation(s)
+000000505451.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000505451.jpg,0.4824,0,0,False,
+000000506178.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000506178.jpg,0.5122,2,2,True,annotated bed: mistakenness 0.51; possible missing: person 0.98 (+1 more); 2 possible spurious annotation(s)
+000000507667.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000507667.jpg,0.9422,0,1,True,annotated backpack: mistakenness 0.94; 1 possible spurious annotation(s)
+000000507667_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000507667_missing.jpg,0.9422,3,0,True,annotated backpack: mistakenness 0.94; possible missing: person 1.00 (+2 more)
+000000507797.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000507797.jpg,0.3941,1,0,True,possible missing: person 0.90
+000000508370.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000508370.jpg,0.6929,1,0,True,annotated cup: mistakenness 0.69; possible missing: person 0.84
+000000509008.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000509008.jpg,0.0025,1,0,True,possible missing: car 0.94
+000000512330.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000512330.jpg,0.4809,0,0,False,
+000000513688.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000513688.jpg,0.2401,1,0,True,possible missing: chair 0.81
+000000514376.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000514376.jpg,0.2522,3,2,True,possible missing: car 0.95 (+2 more); 2 possible spurious annotation(s)
+000000515266.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000515266.jpg,0.0931,0,0,False,
+000000516677.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000516677.jpg,0.8895,5,4,True,annotated handbag: mistakenness 0.89; possible missing: backpack 0.98 (+4 more); 4 possible spurious annotation(s)
+000000516916.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000516916.jpg,0.2808,3,0,True,possible missing: keyboard 0.91 (+2 more)
+000000518326.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000518326.jpg,0.747,0,0,True,annotated bed: mistakenness 0.75
+000000521231.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000521231.jpg,0.0002,0,0,False,
+000000521717.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000521717.jpg,0.1463,1,2,True,possible missing: umbrella 0.94; 2 possible spurious annotation(s)
+000000522713.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000522713.jpg,0.4919,2,5,True,possible missing: boat 0.84 (+1 more); 5 possible spurious annotation(s)
+000000523241.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000523241.jpg,0.4728,0,1,True,1 possible spurious annotation(s)
+000000524850.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000524850.jpg,0.978,1,7,True,annotated airplane: mistakenness 0.98; possible missing: airplane 0.93; 7 possible spurious annotation(s)
+000000525286.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000525286.jpg,0.0009,0,0,False,
+000000525286_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000525286_missing.jpg,-1.0,1,0,True,possible missing: clock 1.00
+000000528705.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000528705.jpg,0.0094,0,0,False,
+000000528705_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000528705_missing.jpg,0.0046,1,0,True,possible missing: teddy bear 0.98
+000000529122.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000529122.jpg,0.8012,0,6,True,annotated tv: mistakenness 0.80; 6 possible spurious annotation(s)
+000000530061.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530061.jpg,0.8389,0,0,True,annotated couch: mistakenness 0.84
+000000530146.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530146.jpg,0.9886,3,0,True,annotated bottle: mistakenness 0.99; possible missing: bowl 0.99 (+2 more)
+000000530146_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530146_wrong.jpg,0.9886,3,0,True,annotated bottle: mistakenness 0.99; possible missing: bowl 0.99 (+2 more)
+000000530457.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530457.jpg,0.0051,0,0,False,
+000000530836.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530836.jpg,0.6982,1,10,True,annotated banana: mistakenness 0.70; possible missing: bottle 0.81; 10 possible spurious annotation(s)
+000000530854.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000530854.jpg,0.8786,0,0,True,annotated umbrella: mistakenness 0.88
+000000531771.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000531771.jpg,0.0972,1,0,True,possible missing: car 0.84
+000000531771_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000531771_wrong.jpg,0.9028,1,0,True,annotated hot dog: mistakenness 0.90; possible missing: car 0.84
+000000535156.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000535156.jpg,0.4663,0,0,False,
+000000537964.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000537964.jpg,0.001,0,0,False,
+000000537964_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000537964_missing.jpg,-1.0,1,0,True,possible missing: fire hydrant 1.00
+000000539962.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000539962.jpg,0.4482,3,3,True,possible missing: person 0.88 (+2 more); 3 possible spurious annotation(s)
+000000539962_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000539962_missing.jpg,0.4482,5,3,True,possible missing: person 0.92 (+4 more); 3 possible spurious annotation(s)
+000000540932.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000540932.jpg,0.1732,1,2,True,possible missing: surfboard 0.98; 2 possible spurious annotation(s)
+000000541291.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000541291.jpg,0.8546,1,1,True,annotated sink: mistakenness 0.85; possible missing: toilet 0.82; 1 possible spurious annotation(s)
+000000542089.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000542089.jpg,0.0148,1,0,True,possible missing: sink 0.94
+000000545007.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000545007.jpg,0.0471,0,0,False,
+000000549220.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000549220.jpg,0.7775,0,0,True,annotated bench: mistakenness 0.78
+000000549220_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000549220_missing.jpg,0.7775,1,0,True,annotated bench: mistakenness 0.78; possible missing: dog 0.99
+000000549674.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000549674.jpg,0.1734,4,0,True,possible missing: tv 0.99 (+3 more)
+000000550714.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000550714.jpg,0.0116,3,0,True,possible missing: person 0.94 (+2 more)
+000000552883.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000552883.jpg,0.0383,0,0,False,
+000000552883_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000552883_wrong.jpg,0.9617,0,0,True,annotated elephant: mistakenness 0.96
+000000554266.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000554266.jpg,0.887,0,1,True,annotated bed: mistakenness 0.89; 1 possible spurious annotation(s)
+000000554595.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000554595.jpg,0.0162,0,0,False,
+000000554595_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000554595_wrong.jpg,0.9838,0,0,True,annotated traffic light: mistakenness 0.98
+000000555005.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000555005.jpg,0.8435,1,5,True,annotated bed: mistakenness 0.84; possible missing: car 0.81; 5 possible spurious annotation(s)
+000000555412.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000555412.jpg,0.2344,5,0,True,possible missing: carrot 0.97 (+4 more)
+000000558213.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000558213.jpg,0.7046,0,0,True,annotated train: mistakenness 0.70
+000000560011.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000560011.jpg,0.5137,0,0,True,annotated bowl: mistakenness 0.51
+000000562229.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000562229.jpg,0.8452,0,0,True,annotated skateboard: mistakenness 0.85
+000000562561.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000562561.jpg,0.0516,1,1,True,possible missing: horse 0.82; 1 possible spurious annotation(s)
+000000564133.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000564133.jpg,0.5742,0,0,True,annotated elephant: mistakenness 0.57
+000000565012.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000565012.jpg,0.9709,0,2,True,annotated truck: mistakenness 0.97; 2 possible spurious annotation(s)
+000000565962.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000565962.jpg,0.9782,0,0,True,annotated person: mistakenness 0.98
+000000565989.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000565989.jpg,0.8662,0,0,True,annotated elephant: mistakenness 0.87
+000000567011.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000567011.jpg,0.0088,0,0,False,
+000000570448.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000570448.jpg,0.4827,0,4,True,4 possible spurious annotation(s)
+000000571857.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000571857.jpg,0.5145,1,2,True,annotated bicycle: mistakenness 0.51; possible missing: airplane 0.93; 2 possible spurious annotation(s)
+000000573943.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000573943.jpg,0.7502,4,2,True,annotated truck: mistakenness 0.75; possible missing: truck 0.89 (+3 more); 2 possible spurious annotation(s)
+000000574297.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000574297.jpg,0.0005,0,0,False,
+000000575081.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000575081.jpg,0.007,4,1,True,possible missing: potted plant 0.97 (+3 more); 1 possible spurious annotation(s)
+000000576052.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000576052.jpg,0.0009,0,0,False,
+000000577149.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577149.jpg,0.0112,0,0,False,
+000000577932.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577932.jpg,0.9044,5,0,True,annotated handbag: mistakenness 0.90; possible missing: person 0.95 (+4 more)
+000000577932_wrong.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577932_wrong.jpg,0.9972,5,0,True,annotated bicycle: mistakenness 1.00; possible missing: person 0.95 (+4 more)
+000000577976.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000577976.jpg,0.0276,0,0,False,
+000000578792.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000578792.jpg,0.2776,2,0,True,possible missing: person 0.87 (+1 more)
+000000579902.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000579902.jpg,0.5409,1,0,True,annotated skateboard: mistakenness 0.54; possible missing: backpack 0.89
+000000579902_missing.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000579902_missing.jpg,0.5409,2,0,True,annotated skateboard: mistakenness 0.54; possible missing: person 0.99 (+1 more)
+000000581206.jpg,/home/bjieyong/aiverify2/auditing/DATA/coco500_perturbed/000000581206.jpg,0.9604,0,0,True,annotated hot dog: mistakenness 0.96

@@ -39,14 +39,22 @@ ACCEPTS = ("work_dir", "evaluate_planted", "audit_name")  # optional standard ar
 
 
 def find_configs():
-    """{method: blackbox_config.json with defaults filled in and "script" absolute}, from blackboxes/*/blackbox_config.json."""
+    """{method: blackbox_config.json with defaults filled in and "script" absolute}, from blackboxes/*/blackbox_config.json.
+    A box whose config is broken gets "error" (what's wrong) instead of stopping everything: one person's
+    half-written method shouldn't block the others. It only fails a run that asks for it."""
     boxes = {}
     for method in sorted(os.listdir(BOXES_DIR)) if os.path.isdir(BOXES_DIR) else []:
         path = os.path.join(BOXES_DIR, method, "blackbox_config.json")
         if not os.path.isfile(path):
             continue
-        with open(path) as f:
-            box = {"prefix": method, "accepts": [], "weight": 1, "to_run": True, **json.load(f)}
+        box = {"prefix": method, "accepts": [], "weight": 1, "to_run": True, "config": path}
+        try:
+            with open(path) as f:
+                box.update(json.load(f))
+        except (OSError, ValueError) as e:
+            box["error"] = f"{path}: not valid json ({e})"
+            boxes[method] = box
+            continue
         box["script"] = os.path.normpath(os.path.join(BOXES_DIR, method, box.get("script", "")))
         problems = []
         if not os.path.isfile(box["script"]):
@@ -56,8 +64,10 @@ def find_configs():
         unknown = sorted(set(box["accepts"]) - set(ACCEPTS))
         if unknown:
             problems.append(f'unknown "accepts" {", ".join(unknown)} (known: {", ".join(ACCEPTS)})')
+        if not isinstance(box["weight"], (int, float)):
+            problems.append('"weight" must be a number')
         if problems:
-            raise SystemExit(f"{path}: " + "; ".join(problems))
+            box["error"] = f"{path}: " + "; ".join(problems)
         boxes[method] = box
     if not boxes:
         raise SystemExit(f"No black boxes: {BOXES_DIR} has no */blackbox_config.json")
@@ -92,6 +102,7 @@ def main():
     parser.add_argument("--methods", default=None,
                         help="comma-separated, see --list-methods (default: every blackbox_config.json without \"to_run\": false)")
     parser.add_argument("--list-methods", action="store_true", help="list the black boxes in blackboxes/ and exit")
+    parser.add_argument("--json", action="store_true", help="with --list-methods: print them as json (for the web UI)")
     parser.add_argument("--box-args", action="append", default=[], metavar='METHOD="ARGS"',
                         help="extra arguments for one black box's script, e.g. fiftyone=\"--min-score 0.05\" (repeatable)")
     parser.add_argument("--root", default=None, help="output folder (default: audit_<labels name>)")
@@ -110,14 +121,31 @@ def main():
 
     boxes = find_configs()
     if args.list_methods:
+        if args.json:
+            print(json.dumps([{"method": m, "predictions": box.get("predictions"), "weight": box["weight"],
+                               "to_run": box["to_run"], "description": box.get("description", ""),
+                               "accepts": box["accepts"], "config": os.path.relpath(box["config"]),
+                               "error": box.get("error")} for m, box in boxes.items()]))
+            return
         for method, box in boxes.items():
+            if box.get("error"):
+                print(f"{method:<14} BROKEN     {box['error']}")
+                continue
             note = "" if box["to_run"] else "  (only with --methods)"
             print(f"{method:<14} {box['predictions']:<10} weight {box['weight']:<5g}{box.get('description', '')}{note}")
         return
-    methods = args.methods.split(",") if args.methods else [m for m, box in boxes.items() if box["to_run"]]
+    broken = {m: box["error"] for m, box in boxes.items() if box.get("error")}
+    if args.methods:
+        methods = args.methods.split(",")
+    else:
+        methods = [m for m, box in boxes.items() if box["to_run"] and m not in broken]
+        for m in broken:
+            print(f"warning: skipping {m}, its config is broken: {broken[m]}", flush=True)
     unknown = [m for m in methods if m not in boxes]
     if unknown:
         raise SystemExit(f"Unknown method(s) {', '.join(unknown)}; available: {', '.join(boxes)} (see --list-methods)")
+    if any(m in broken for m in methods):
+        raise SystemExit("\n".join(broken[m] for m in methods if m in broken))
     box_args = parse_box_args(args.box_args, boxes)
     predictions = [p for p in args.predictions.split(",") if p]
     if not predictions and any(boxes[m]["predictions"] == "per_model" for m in methods):

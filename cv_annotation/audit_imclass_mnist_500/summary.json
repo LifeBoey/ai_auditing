@@ -1,0 +1,57 @@
+{
+  "labels": "../DATA/mnist_500.csv",
+  "images_dir": "../DATA/mnist_500",
+  "models": {
+    "mnist_mlp": "../DATA/weights/mnist/mnist_mlp.pt",
+    "mnist_cnn": "../DATA/weights/mnist/mnist_cnn.pt",
+    "mnist_lenet": "../DATA/weights/mnist/mnist_lenet.pt"
+  },
+  "methods": [
+    "wrong_prediction",
+    "label_update",
+    "loss",
+    "aum",
+    "fine",
+    "cleanlab",
+    "deep_knn"
+  ],
+  "params": {
+    "passes": 10,
+    "shift": 0.07,
+    "rotate": 10,
+    "k": 10,
+    "thres": null,
+    "vote_threshold": 0.5,
+    "seed": 42
+  },
+  "images": 500,
+  "accuracy_vs_labels": {
+    "mnist_mlp": 0.982,
+    "mnist_cnn": 0.992,
+    "mnist_lenet": 0.994
+  },
+  "flagged_per_model_method": {
+    "mnist_mlp/wrong_prediction": 9,
+    "mnist_mlp/label_update": 14,
+    "mnist_mlp/loss": 13,
+    "mnist_mlp/aum": 24,
+    "mnist_mlp/fine": 16,
+    "mnist_mlp/cleanlab": 0,
+    "mnist_mlp/deep_knn": 17,
+    "mnist_cnn/wrong_prediction": 4,
+    "mnist_cnn/label_update": 6,
+    "mnist_cnn/loss": 3,
+    "mnist_cnn/aum": 7,
+    "mnist_cnn/fine": 6,
+    "mnist_cnn/cleanlab": 0,
+    "mnist_cnn/deep_knn": 4,
+    "mnist_lenet/wrong_prediction": 3,
+    "mnist_lenet/label_update": 3,
+    "mnist_lenet/loss": 2,
+    "mnist_lenet/aum": 3,
+    "mnist_lenet/fine": 12,
+    "mnist_lenet/cleanlab": 0,
+    "mnist_lenet/deep_knn": 2
+  },
+  "flagged": 2
+}

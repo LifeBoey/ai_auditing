@@ -1,0 +1,21 @@
+{
+  "name": "flags_coco500p_frcnn_r50",
+  "method": "flag_annotations",
+  "group": "coco500p_frcnn_r50",
+  "signals": {
+    "s_score": "combined severity of all flags (1 - prod(1 - severity))",
+    "s_max_severity": "severity of the worst single flag (low_confidence excluded)"
+  },
+  "weights": {
+    "s_score": 0.5,
+    "s_max_severity": 1
+  },
+  "params": {
+    "predictions": "../DATA/prediction_jsons/predictions_coco500p_frcnn_r50.json",
+    "labels": "../DATA/coco500_perturbed_ground_truth.json",
+    "flag_annotations_args": [
+      "--evaluate-planted"
+    ],
+    "work_dir": "audit_coco500p/work/flags_coco500p_frcnn_r50"
+  }
+}

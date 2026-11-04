@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review page</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <h1>4. Review page</h1>
+  <p class="lede">Builds one self-contained HTML slideshow of the ranked images, most suspect first. Each image has its
+    annotations and one model's predictions drawn on it, plus every method's score and reason. Runs
+    <code>coco_review_slideshow.py</code>.</p>
+
+  <form id="form" class="card" autocomplete="off">
+    <h2 style="margin-top:0">What to review</h2>
+    <label class="field"><span>Ranked list csv</span>
+      <input type="text" name="csv" data-path="file">
+      <small>Use <button type="button" class="link" data-csv="ensemble/review_list.csv">the short list</button> (review_list.csv, the budget)
+        or <button type="button" class="link" data-csv="ensemble/all_ranked.csv">every image</button> (all_ranked.csv).
+        <span id="rootnote"></span></small></label>
+
+    <div class="grid" style="margin-top:12px">
+      <label class="field"><span>Labels json</span>
+        <input type="text" name="labels" data-path="file" data-carry="labels"></label>
+      <label class="field"><span>Predictions json to draw</span>
+        <input type="text" name="predictions" data-path="file" list="predlist">
+        <datalist id="predlist"></datalist>
+        <small id="predhint">One model's boxes are drawn on each image. Pick your best model.</small></label>
+      <label class="field"><span>Score threshold</span>
+        <input type="number" name="score_threshold" step="any" min="0" max="1" data-carry="score_threshold" data-default="0.5">
+        <small>Only predictions at this score and above are drawn. The files go down to 0.001, so without it every image
+          is buried under weak boxes. This only changes what's drawn.</small></label>
+      <label class="field"><span>Output html</span>
+        <input type="text" name="output" data-path="out"></label>
+    </div>
+
+    <details class="advanced">
+      <summary>Advanced</summary>
+      <div class="grid">
+        <label class="field"><span>Copy images to</span><input type="text" name="copy_images_to" data-path="out">
+          <small>For large lists: save the images in this folder next to the page instead of embedding them in the html.</small></label>
+        <label class="field"><span>Image root</span><input type="text" name="image_root" data-path="dir">
+          <small>Resolve the csv's image paths against this folder.</small></label>
+      </div>
+    </details>
+
+    <div class="actions"><button type="submit" class="primary">Build review page</button></div>
+  </form>
+
+  <section id="job"></section>
+  <section id="outputs"></section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const form = document.getElementById("form");
+const s0 = store.get();
+const root = (s0.root || "").replace(/[\/\\]+$/, "");
+const f = n => form.elements[n];
+
+if (root) {
+  f("csv").value = `${root}/ensemble/review_list.csv`;
+  document.getElementById("rootnote").replaceChildren("From the audit in ", el("code", {}, root), ".");
+}
+document.querySelectorAll("button[data-csv]").forEach(b => b.addEventListener("click", () => {
+  const r = root || f("csv").value.trim().replace(/\/ensemble[^\/]*\/[^\/]+$/, "");
+  if (!r) return alert("Set the csv path first, or run the audit.");
+  f("csv").value = `${r}/${b.dataset.csv}`;
+  f("csv").dispatchEvent(new Event("input"));
+  setOutput(true);
+}));
+
+// predictions: the step-2 files, best mAP first
+const map = Object.fromEntries((s0.map || []).map(r => [r.model, r]));
+const tagOf = p => p.split("/").pop().replace(/^predictions_/, "").replace(/\.json$/, "");
+const nameOf = p => { const t = tagOf(p); return s0.prefix && t.startsWith(s0.prefix + "_") ? t.slice(s0.prefix.length + 1) : t; };
+const preds = [...(s0.predictions || [])].sort((a, b) => (map[nameOf(b)]?.map50_95 ?? -1) - (map[nameOf(a)]?.map50_95 ?? -1));
+document.getElementById("predlist").replaceChildren(...preds.map(p =>
+  el("option", { value: p }, map[nameOf(p)] ? `mAP50-95 ${map[nameOf(p)].map50_95}` : "")));
+if (preds.length) f("predictions").value = preds[0];
+if (preds.length > 1 && map[nameOf(preds[0])])
+  document.getElementById("predhint").append(" Pre-filled with the highest-mAP model from step 2.");
+
+// output: review_<prefix>.html (review_<prefix>_all.html for every image)
+function setOutput(force) {
+  if (f("output").value && !force) return;
+  const name = s0.prefix || (root.split("/").pop() || "").replace(/^audit_/, "");
+  f("output").value = name ? `review_${name}${/all_ranked/.test(f("csv").value) ? "_all" : ""}.html` : "review.html";
+  f("output").dispatchEvent(new Event("input"));
+}
+prefill(form);
+setOutput(false);
+bindPaths(form);
+
+setupJob({
+  step: "review", form,
+  validate() {
+    return ["csv", "labels", "predictions"].filter(k => !f(k).value.trim())
+      .map(k => ({ csv: "Ranked list csv", labels: "Labels json", predictions: "Predictions json" })[k] + " is required");
+  },
+  render(job, box, fresh) {
+    const o = job.outputs, link = o.links?.["review page"];
+    if (fresh) store.set({ review_html: o.review_html });
+    box.append(outputCard("Review page",
+      el("div", { class: "actions", style: "margin-top:0" },
+        link?.url ? el("a", { class: "button primary", href: link.url, target: "_blank", rel: "noopener" }, "Open the review page")
+                  : el("span", { class: "muted" }, "The page is outside the auditing folder, so open it from disk:"),
+        el("code", {}, o.review_html)),
+      el("h3", {}, "On the page"),
+      el("ul", {},
+        el("li", {}, "Ground truth is green and predictions are red."),
+        el("li", {}, el("kbd", {}, "P"), " toggles predictions, ", el("kbd", {}, "G"), " ground truth."),
+        el("li", {}, el("kbd", {}, "←"), " ", el("kbd", {}, "→"), " move between images; ", el("kbd", {}, "+"), " ", el("kbd", {}, "−"), " zoom."),
+        el("li", {}, "The table under each image gives every method's score and reason.")),
+      el("h3", {}, "Reviewing"),
+      el("ul", {},
+        el("li", {}, "Go down the list and keep a tally: real error, no, or unsure. The share of yes in the first 20–50 is the precision to expect."),
+        el("li", {}, "When about 20 in a row turn up nothing, stop, or switch to all_ranked.csv if errors were still frequent."),
+        el("li", {}, "Trust agreement: an image flagged by several methods and several models is much more likely real."),
+        el("li", {}, "wrong_class / swap / mistakenness: the box is right and the class wrong, usually the most reliable flags."),
+        el("li", {}, "missing / overlooked: the model confidently sees an unboxed object. Check your labelling rules."),
+        el("li", {}, "unsupported / spurious: a box where the model sees nothing, either a bad box or a class the model is weak at."),
+        el("li", {}, "Fix from ", el("code", {}, "work/flags_<tag>/flagged_boxes.csv"), ", which says which box and what the model saw.")),
+      s0.perturbation_log ? nextStep("/analyze", "Next: analyze against the planted errors →", "Test sets only.") : null));
+  },
+});
+</script>
+</body>
+</html>

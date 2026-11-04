@@ -5,7 +5,9 @@ Needs a test set with planted errors: *_missing / *_wrong copies of clean images
 perturbation log that make_bccdp.py writes (which boxes were deleted / relabelled). Reads, from
 --audit-dir (the output of run_audit.py + ensemble_audit.py):
 
-  scores/*/scores.csv + meta.json          image-level signals of every black box
+  ensemble/ensemble_run.json               which black boxes, weights and rule the audit's ranking used
+  scores/*/scores.csv + meta.json          image-level signals of those black boxes (every one in scores/
+                                           only for audits older than ensemble_run.json)
   ensemble/all_ranked.csv                  rule scores, grouped
   ensemble_nogroups/all_ranked.csv         rule scores, every method votes
   work/flags_*/flagged_boxes.csv           box-level flags (flag_annotations)
@@ -48,7 +50,7 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ensemble_audit import PLANTED, RULES, combine, evaluate, load_methods, parse_weights  # noqa: E402
+from ensemble_audit import PLANTED, RULES, RUN_FILE, combine, evaluate, load_methods, parse_weights  # noqa: E402
 
 # reference palette (light surface)
 SURFACE, INK, INK2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
@@ -205,9 +207,10 @@ def main():
     parser.add_argument("--perturbation-log", default="../DATA/bccdp_perturbation_log.json")
     parser.add_argument("--splits-dir", default="../DATA/bccd_training_runs/splits",
                         help="folder with the detectors' train.json (COCO); omit the leakage chart if missing")
-    parser.add_argument("--weights", default="cleanlab=0.5", help="as passed to ensemble_audit.py")
-    parser.add_argument("--combine", choices=RULES, default="rrf", help="as passed to ensemble_audit.py")
-    parser.add_argument("--rrf-k", type=float, default=60, help="as passed to ensemble_audit.py")
+    parser.add_argument("--weights", default=None,
+                        help=f"ensemble weights (default: as the audit used them, from ensemble/{RUN_FILE})")
+    parser.add_argument("--combine", choices=RULES, default=None, help=f"default: as in ensemble/{RUN_FILE}")
+    parser.add_argument("--rrf-k", type=float, default=None, help=f"default: as in ensemble/{RUN_FILE}")
     parser.add_argument("--budget", type=int, default=None, help="review budget (default: rows in review_list.csv)")
     parser.add_argument("--iou", type=float, default=0.5, help="IoU for a flagged box to count as the planted box")
     parser.add_argument("--out-dir", default=None)
@@ -238,11 +241,26 @@ def main():
     planted["any"] = planted.any(axis=1)
     n_err = int(planted["any"].sum())
 
-    dirs = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(args.audit_dir, "scores", "*", "meta.json")))
+    # the black boxes and settings of the audit's own ranking: scores/ can also hold folders of methods a
+    # later run left out (run_audit.py never deletes them), which must not come back in here
+    on_disk = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(args.audit_dir, "scores", "*", "meta.json")))
+    run_file = os.path.join(args.audit_dir, "ensemble", RUN_FILE)
+    if os.path.isfile(run_file):
+        with open(run_file, encoding="utf-8") as f:
+            run = json.load(f)
+        dirs = [os.path.normpath(os.path.join(os.path.dirname(run_file), d)) for d in run["scores"]]
+        source = f"as in {RUN_FILE}"
+    else:
+        run, dirs = {}, on_disk
+        source = f"no {RUN_FILE} (audit made before it existed): every folder in scores/, rerun the audit to fix"
+    args.weights = run.get("weights", "cleanlab=0.5") if args.weights is None else args.weights
+    args.combine = args.combine or run.get("combine", "rrf")
+    args.rrf_k = run.get("rrf_k", 60) if args.rrf_k is None else args.rrf_k
     weights = parse_weights(args.weights)
     methods = load_methods(dirs, names, weights)
     label = short_labels(methods)
     mscore = {label[n]: m[0] for n, m in methods.items()}
+    weight_of = {label[n]: m[4] for n, m in methods.items()}
     # recomputed, not read from all_ranked.csv: its 4-decimal rounding erases vote's tie-break
     rules = {mode: combine(methods, mode == "groups", args.rrf_k, weights)[0] for mode in ("groups", "no groups")}
     rscore = {f"{r} ({mode})": df[r] for mode, df in rules.items() for r in RULES}
@@ -252,6 +270,14 @@ def main():
 
     # ---- sanity checks
     checks = []
+    used = {os.path.normpath(d) for d in dirs}
+    ignored = [os.path.basename(d) for d in on_disk if os.path.normpath(d) not in used]
+    left_out = [os.path.basename(d) for d in dirs
+                if json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))["name"] not in methods]
+    checks.append(f"Black boxes ({source}): {', '.join(label[n] for n in methods)}; weights "
+                  f"'{args.weights or 'none'}', combine {args.combine}"
+                  + (f"; weighted 0, left out: {', '.join(left_out)}" if left_out else "")
+                  + (f"; in scores/ but not part of this audit, ignored: {', '.join(ignored)}" if ignored else ""))
     counts = truth.kind.value_counts().to_dict()
     checks.append(f"Images: {len(names)} ({', '.join(f'{v} {k}' for k, v in counts.items())}); "
                   f"every perturbed image has its clean source in the set.")
@@ -391,7 +417,8 @@ def main():
     noise = pd.DataFrame(noise_rows).set_index("method").fillna(0)
     if len(boxes):
         bl = list(bflags)
-        fig, axes = plt.subplots(1, 3, figsize=(12, 0.42 * len(bl) + 1.6), sharey=True)
+        # one panel per row, legends to the right: below the x axis they collided with its label
+        fig, axes = plt.subplots(3, 1, figsize=(10, 3 * (0.42 * len(bl) + 1.3)), sharey=True)
         yy = np.arange(len(bl))
         for ax, kind in zip(axes, KIND_COLOR):
             b = boxes[boxes.kind == kind].set_index("method").loc[bl]
@@ -401,8 +428,10 @@ def main():
             ax.set_title(f"{kind}: {len(pboxes[pboxes.kind == kind])} planted boxes")
             ax.set_xlabel(f"share of planted boxes (IoU ≥ {args.iou:g})")
             ax.grid(axis="y", visible=False)
-            ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.42 - 0.02 * len(bl)), ncol=1, fontsize=8)
-        axes[0].set_yticks(yy, bl)
+            ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8, frameon=False)
+        for ax in axes:
+            ax.set_yticks(yy, bl)
+            ax.tick_params(axis="y", labelleft=True)
         axes[0].invert_yaxis()
         axes[2].barh(yy, noise.loc[bl, "flagged_boxes_per_clean_image"], 0.5, color=SLOT[0])
         per_img = len(pboxes) / max(1, pboxes.file_name.nunique())
@@ -418,7 +447,7 @@ def main():
                        save(fig, out_dir, "4_box_localisation.png"),
                        f"Best at deleted boxes: {rm.idxmax()} ({rm.max():.0%}); best at relabelled boxes: "
                        f"{rw.idxmax()} ({rw.max():.0%}). FiftyOne writes no box-level artifacts, so it is not shown. "
-                       "Clean BCCD labels are themselves incomplete, so some 'noise' is real errors.",
+                       "The clean labels can themselves be incomplete, so some 'noise' may be real errors.",
                        boxes.merge(noise[["flagged_boxes_per_clean_image"]], left_on="method", right_index=True)))
 
     # ---- 5 reason text
@@ -564,7 +593,7 @@ def main():
         auc = ev["any_auc"]
         verdict = ("drop" if auc < 0.6 or (not np.isnan(delta) and delta <= 0)
                    else "keep" if auc >= 0.75 and (np.isnan(delta) or delta > 0) else "down-weight")
-        vrows.append({"what": lbl, "AUC missing": ev["missing_auc"], "AUC wrong": ev["wrong_auc"],
+        vrows.append({"what": lbl, "weight": weight_of.get(lbl, np.nan), "AUC missing": ev["missing_auc"], "AUC wrong": ev["wrong_auc"],
                       f"found in top {budget}": f"{int(ev[f'any_top{budget}'])} / {n_err}",
                       "box hit (right type)": b.hit_right_type.mean() if len(b) else np.nan,
                       "median paired Δ": delta,
@@ -626,7 +655,10 @@ same set. Review budget = {budget} images (the length of review_list.csv).</p>
 <div class="card"><h2>Sanity checks</h2><ul>{''.join(f'<li>{html.escape(c)}</li>' for c in checks)}</ul></div>
 <div class="card"><h2>Verdict per method</h2>
 <p class="q">Suggestion: <b>keep</b> if AUC (any error) ≥ 0.75 and the paired Δ is positive; <b>drop</b> if AUC &lt; 0.6
-or the paired Δ ≤ 0; otherwise <b>down-weight</b>. These thresholds are rough rules of thumb, not tuned.</p>
+or the paired Δ ≤ 0; otherwise <b>down-weight</b>. These thresholds are rough rules of thumb, not tuned.
+A method's suggestion judges it on its own scores, so it stays the same after you change its weight; the
+<b>weight</b> column shows the weight it had in this audit, and the final rows show what the weights did.
+Only the black boxes the audit's ensemble used are here (see the sanity checks).</p>
 <div class="wrap">{table_html(verdict)}</div></div>
 {''.join(sections)}
 </main></body></html>"""

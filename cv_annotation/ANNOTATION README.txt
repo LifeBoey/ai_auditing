@@ -1,3 +1,7 @@
+Web UI for all of the steps below (from cv_annotation/, then open http://127.0.0.1:8765):
+
+python audit_ui/app.py
+
 If you want to plant errors, run in DATA:
 
 python3 _make_perturbed_subset.py --gt <clean gt json> --images <clean image dir> -n <N> \
@@ -39,7 +43,7 @@ The analysis/report.html in the audit-dir is where you can see stats about how e
 
 Worked example:
 
-python3 _make_perturbed_subset.py --gt labels_coco5000.json --images ../DATA/data_sub500_v2 -n 500 -n-missing 25 -n-missing 25 \
+python3 _make_perturbed_subset.py --gt labels_coco5000.json --images ../DATA/data_sub500_v2 -n 500 --n-missing 25 --n-wrong 25 \
     --keep-originals --out-dir data_coco500_perturbed
 
 python predict.py --images ../DATA/data_sub500_v2 --labels ../DATA/labels_sub500_v2.json \

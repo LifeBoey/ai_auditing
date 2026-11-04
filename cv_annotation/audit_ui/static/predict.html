@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictions</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <h1>2. Predictions</h1>
+  <p class="lede">Runs each detector over every image in the labels file and writes one predictions file per model:
+    <code>&lt;out folder&gt;/predictions_&lt;prefix&gt;_&lt;name&gt;.json</code>. Image ids and class names come from the
+    labels, so the predictions line up with them. YOLO classes are matched to your categories by name. Runs
+    <code>predict.py</code>.</p>
+
+  <form id="form" class="card" autocomplete="off">
+    <h2 style="margin-top:0">Data</h2>
+    <div class="grid">
+      <label class="field"><span>Image folder</span>
+        <input type="text" name="images" data-path="dir" data-carry="images" placeholder="../DATA/bccd_images"></label>
+      <label class="field"><span>Labels json</span>
+        <input type="text" name="labels" data-path="file" data-carry="labels" placeholder="../DATA/bccd_ground_truth.json">
+        <small>The labels being audited. The mAP printed for each model is measured against them.</small></label>
+    </div>
+
+    <h2>Models</h2>
+    <div class="inline" style="margin-bottom:10px">
+      <div class="seg" role="radiogroup" aria-label="How many models">
+        <label><input type="radio" name="mode" value="single" data-skip> Single model</label>
+        <label><input type="radio" name="mode" value="multi" data-skip> Multiple models</label>
+      </div>
+      <span class="hint">Each model is one independent vote in the audit. Two or three with different architectures is a good start.</span>
+    </div>
+    <div id="models" class="rows"></div>
+    <div class="actions" id="add-wrap" style="margin-top:10px"><button type="button" id="add">+ Add model</button></div>
+
+    <h2>Output</h2>
+    <div class="grid">
+      <label class="field"><span>Output folder</span>
+        <input type="text" name="out_dir" data-path="out" data-carry="pred_dir" data-default="../DATA/prediction_jsons"></label>
+      <label class="field"><span>Prefix</span>
+        <input type="text" name="prefix" data-carry="prefix" placeholder="e.g. bccd">
+        <small>Names the files, and later the audit folder (<code>audit_&lt;prefix&gt;</code>). Blank: the image folder's name.</small></label>
+    </div>
+    <p id="files" class="summary" style="margin-top:12px"></p>
+
+    <details class="advanced">
+      <summary>Advanced</summary>
+      <div class="grid three">
+        <label class="field"><span>Confidence threshold</span>
+          <input type="number" name="conf" step="any" min="0" max="1" placeholder="0.001">
+          <small>Keep the default. The audit needs the low-score boxes.</small></label>
+        <label class="field"><span>Max detections per image</span><input type="number" name="max_det" min="1" placeholder="100"></label>
+        <label class="field"><span>Batch size</span><input type="number" name="batch" min="1" placeholder="16"></label>
+        <label class="field"><span>Data loader workers</span><input type="number" name="workers" min="0" placeholder="4"></label>
+        <label class="field"><span>Device</span><input type="text" name="device" placeholder="cuda:0 if available, else cpu"></label>
+        <label class="field"><span>Format</span>
+          <select name="format"><option value="">per_image (default)</option><option value="coco">coco</option></select>
+          <small>The audit reads per_image.</small></label>
+      </div>
+      <label class="check" style="margin-top:12px"><input type="checkbox" name="amp"><span><b>AMP</b>: mixed precision on GPU.</span></label>
+      <label class="check"><input type="checkbox" name="no_eval"><span><b>No eval</b>: skip the mAP printout.</span></label>
+    </details>
+
+    <div class="actions"><button type="submit" class="primary">Run predictions</button></div>
+  </form>
+
+  <section id="job"></section>
+  <section id="outputs"></section>
+</main>
+
+<template id="model-row">
+  <div class="row">
+    <div class="head"><span class="title">Model</span><button type="button" class="small remove">Remove</button></div>
+    <div class="model-grid">
+      <label class="field"><span>Architecture</span><select class="arch"></select></label>
+      <label class="field"><span>Weights</span>
+        <input type="text" class="weights" data-path="file" data-allow-coco placeholder="path/to/best.pt, or coco for stock torchvision weights"></label>
+      <div class="opts">
+        <label class="field"><span>name</span><input type="text" class="name" placeholder="run folder, else architecture">
+          <small>In the file name and the audit's tags.</small></label>
+        <label class="field"><span>size</span><input type="text" class="size" placeholder="model default">
+          <small>Input size in px, if trained at a non-default size.</small></label>
+        <label class="field"><span>num_classes</span><input type="text" class="num_classes" placeholder="max category id + 1">
+          <small>If the checkpoint's class count differs.</small></label>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+// predict.py's ARCH values: ultralytics, its two aliases, and TV_ARCHS
+const ARCHS = [
+  ["ultralytics", "ultralytics (any YOLO / RT-DETR .pt)"],
+  ["frcnn_mbv3", "frcnn_mbv3 (fasterrcnn_mobilenet_v3_large_fpn)"],
+  ["ssdlite", "ssdlite (ssdlite320_mobilenet_v3_large)"],
+  ["fasterrcnn_resnet50_fpn"], ["fasterrcnn_resnet50_fpn_v2"], ["fasterrcnn_mobilenet_v3_large_fpn"],
+  ["fasterrcnn_mobilenet_v3_large_320_fpn"], ["maskrcnn_resnet50_fpn"], ["maskrcnn_resnet50_fpn_v2"],
+  ["retinanet_resnet50_fpn"], ["retinanet_resnet50_fpn_v2"], ["fcos_resnet50_fpn"], ["ssd300_vgg16"],
+  ["ssdlite320_mobilenet_v3_large"],
+];
+const form = document.getElementById("form");
+const rowsBox = document.getElementById("models");
+const tpl = document.getElementById("model-row");
+
+function addRow(m = {}) {
+  const row = tpl.content.firstElementChild.cloneNode(true);
+  const arch = row.querySelector(".arch");
+  for (const [v, label] of ARCHS) arch.append(el("option", { value: v }, label || v));
+  arch.value = m.arch || "ultralytics";
+  for (const k of ["weights", "name", "size", "num_classes"]) row.querySelector("." + k).value = m[k] || "";
+  row.querySelector(".remove").addEventListener("click", () => { row.remove(); refresh(); });
+  rowsBox.append(row);
+  bindPaths(row);
+  refresh();
+}
+
+const mode = () => form.querySelector("input[name=mode]:checked")?.value || "single";
+const activeRows = () => [...rowsBox.children].slice(0, mode() === "single" ? 1 : undefined);
+const readRow = r => Object.fromEntries(["arch", "weights", "name", "size", "num_classes"]
+  .map(k => [k, r.querySelector("." + k).value.trim()]));
+
+// the name predict.py gives a model, so the file names can be shown before running
+function modelName(m) {
+  if (m.name) return m.name;
+  const parts = m.weights.replace(/\\/g, "/").split("/");
+  parts.pop();
+  let run = parts.pop() || "";
+  if (run === "weights") run = parts.pop() || "";
+  return m.weights !== "coco" && run && run !== "." && run !== ".." ? run : m.arch;
+}
+function prefix() {
+  const p = form.elements.prefix.value.trim();
+  if (p) return p;
+  const img = form.elements.images.value.trim().replace(/[\/\\]+$/, "");
+  return (img.split(/[\/\\]/).pop() || "").replace(/_images$/, "");
+}
+
+function refresh() {
+  const single = mode() === "single";
+  [...rowsBox.children].forEach((r, i) => {
+    r.hidden = single && i > 0;
+    r.querySelector(".title").textContent = single ? "Model" : `Model ${i + 1}`;
+    r.querySelector(".remove").hidden = single || rowsBox.children.length < 2;
+  });
+  document.getElementById("add-wrap").hidden = single;
+  const dir = (form.elements.out_dir.value.trim() || "predictions").replace(/[\/\\]+$/, "");
+  const names = activeRows().map(r => readRow(r)).filter(m => m.weights).map(modelName);
+  const dupes = names.filter((n, i) => names.indexOf(n) !== i);
+  const box = document.getElementById("files");
+  box.replaceChildren(el("span", {}, names.length ? "Will write: " : "Add a model's weights to see the output files.",
+    names.map(n => el("div", {}, el("code", {}, `${dir}/predictions_${prefix()}_${n}.json`))),
+    dupes.length ? el("div", { style: "color:var(--bad)" }, `Two models are named ${dupes[0]}. Give one a name.`) : null));
+}
+
+form.addEventListener("input", refresh);
+form.addEventListener("change", refresh);
+document.getElementById("add").addEventListener("click", () => addRow());
+
+const saved = store.get();
+const savedModels = Array.isArray(saved.models) && saved.models.length ? saved.models : [{}];
+form.querySelector(`input[name=mode][value=${saved.predict_mode === "multi" || savedModels.length > 1 ? "multi" : "single"}]`).checked = true;
+savedModels.forEach(m => addRow(m));
+prefill(form);
+bindPaths(form);
+refresh();
+
+function collect() {
+  const models = activeRows().map(readRow);
+  store.set({ models: [...rowsBox.children].map(readRow), predict_mode: mode() });
+  return { ...formValues(form), models };
+}
+
+setupJob({
+  step: "predict", form, collect,
+  validate() {
+    const out = [];
+    if (!form.elements.images.value.trim()) out.push("Image folder is required");
+    if (!form.elements.labels.value.trim()) out.push("Labels json is required (it lines the predictions up with the labels)");
+    activeRows().map(readRow).forEach((m, i) => { if (!m.weights) out.push(`Model ${i + 1}: weights are required`); });
+    return out;
+  },
+  render(job, box, fresh) {
+    const o = job.outputs;
+    if (fresh) store.set({ predictions: o.written, prefix: o.prefix, images: o.images_dir, labels: o.labels, map: o.map || [] });
+    const missing = o.predictions.filter(p => !o.written.includes(p));
+    box.append(outputCard("Outputs",
+      fileList(o.written.map(p => ({ label: p.split("/").pop(), path: p, url: o.links?.[p.split("/").pop()]?.url }))),
+      missing.length ? el("div", { class: "errors" }, "Not written: " + missing.join(", ")) : null,
+      (o.map || []).length ? [
+        el("h3", {}, "mAP against the labels"),
+        table(["model", "map50_95", "map50"], o.map, { numeric: ["map50_95", "map50"], labels: { map50_95: "mAP50-95", map50: "mAP50" } }),
+        el("p", { class: "hint" }, "Compare the models with each other rather than reading a number on its own. A much weaker model mostly adds noise to the audit. Low mAP for every model can also mean badly labelled data."),
+      ] : null,
+      nextStep("/audit", "Next: run the audit →")));
+  },
+});
+</script>
+</body>
+</html>

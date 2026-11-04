@@ -1,0 +1,1669 @@
+{
+  "seed": 42,
+  "missing_fraction": 0.3,
+  "wrong_fraction": 0.3,
+  "source_ground_truth": "coco500_ground_truth.json",
+  "n_images": 450,
+  "keep_originals": true,
+  "perturbations": [
+    {
+      "image": "000000175438_missing.jpg",
+      "source": "000000175438.jpg",
+      "type": "missing",
+      "n_original": 19,
+      "n_removed": 6,
+      "removed": [
+        {
+          "class": "traffic light",
+          "bbox_xyxy": [
+            15.85,
+            91.65,
+            45.43,
+            159.26
+          ]
+        },
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            325.18,
+            230.66,
+            368.17,
+            252.48
+          ]
+        },
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            291.96,
+            227.69,
+            312.52,
+            247.62
+          ]
+        },
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            201.96,
+            232.28,
+            233.56,
+            256.74
+          ]
+        },
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            223.55,
+            239.36,
+            257.27,
+            262.76
+          ]
+        },
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            359.28,
+            236.75,
+            399.2,
+            261.55
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000454978_missing.jpg",
+      "source": "000000454978.jpg",
+      "type": "missing",
+      "n_original": 1,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "motorcycle",
+          "bbox_xyxy": [
+            124.6,
+            212.87,
+            237.47,
+            374.49
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000073118_missing.jpg",
+      "source": "000000073118.jpg",
+      "type": "missing",
+      "n_original": 2,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "teddy bear",
+          "bbox_xyxy": [
+            107.27,
+            44.01,
+            612.0,
+            609.25
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000249219_missing.jpg",
+      "source": "000000249219.jpg",
+      "type": "missing",
+      "n_original": 1,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "bus",
+          "bbox_xyxy": [
+            92.57,
+            184.07,
+            518.8299999999999,
+            456.4
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000525286_missing.jpg",
+      "source": "000000525286.jpg",
+      "type": "missing",
+      "n_original": 1,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "clock",
+          "bbox_xyxy": [
+            25.89,
+            174.02,
+            289.08,
+            448.72
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000384350_missing.jpg",
+      "source": "000000384350.jpg",
+      "type": "missing",
+      "n_original": 2,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "airplane",
+          "bbox_xyxy": [
+            144.44,
+            132.22,
+            639.77,
+            253.88
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000286523_missing.jpg",
+      "source": "000000286523.jpg",
+      "type": "missing",
+      "n_original": 2,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            1.16,
+            157.16,
+            523.24,
+            504.84000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000423944_missing.jpg",
+      "source": "000000423944.jpg",
+      "type": "missing",
+      "n_original": 1,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "tie",
+          "bbox_xyxy": [
+            92.27,
+            208.55,
+            107.55,
+            299.83000000000004
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000507667_missing.jpg",
+      "source": "000000507667.jpg",
+      "type": "missing",
+      "n_original": 15,
+      "n_removed": 4,
+      "removed": [
+        {
+          "class": "motorcycle",
+          "bbox_xyxy": [
+            372.93,
+            18.95,
+            500.0,
+            140.94
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            201.06,
+            13.42,
+            210.07,
+            28.630000000000003
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            424.03,
+            0.16,
+            485.42999999999995,
+            99.24
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            173.78,
+            22.24,
+            193.84,
+            52.56
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000110884_missing.jpg",
+      "source": "000000110884.jpg",
+      "type": "missing",
+      "n_original": 3,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "sink",
+          "bbox_xyxy": [
+            28.44,
+            351.29,
+            313.28,
+            481.5
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000163117_missing.jpg",
+      "source": "000000163117.jpg",
+      "type": "missing",
+      "n_original": 27,
+      "n_removed": 8,
+      "removed": [
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            16.32,
+            259.61,
+            28.490000000000002,
+            301.78000000000003
+          ]
+        },
+        {
+          "class": "handbag",
+          "bbox_xyxy": [
+            156.56,
+            302.07,
+            236.07,
+            363.77
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            129.54,
+            258.34,
+            175.92,
+            496.40999999999997
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            91.99,
+            261.47,
+            102.21,
+            275.95000000000005
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            37.94,
+            265.79,
+            49.809999999999995,
+            302.61
+          ]
+        },
+        {
+          "class": "kite",
+          "bbox_xyxy": [
+            180.86,
+            178.29,
+            195.49,
+            196.20999999999998
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            149.44,
+            230.34,
+            233.70999999999998,
+            494.38
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            114.99,
+            275.38,
+            141.18,
+            319.45
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000579902_missing.jpg",
+      "source": "000000579902.jpg",
+      "type": "missing",
+      "n_original": 8,
+      "n_removed": 2,
+      "removed": [
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            0.0,
+            238.05,
+            195.14,
+            325.35
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            200.03,
+            232.57,
+            382.56,
+            503.37
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000122046_missing.jpg",
+      "source": "000000122046.jpg",
+      "type": "missing",
+      "n_original": 3,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "umbrella",
+          "bbox_xyxy": [
+            123.13,
+            77.45,
+            362.24,
+            287.92
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000537964_missing.jpg",
+      "source": "000000537964.jpg",
+      "type": "missing",
+      "n_original": 1,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "fire hydrant",
+          "bbox_xyxy": [
+            48.67,
+            16.65,
+            216.56,
+            400.45
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000549220_missing.jpg",
+      "source": "000000549220.jpg",
+      "type": "missing",
+      "n_original": 8,
+      "n_removed": 2,
+      "removed": [
+        {
+          "class": "dog",
+          "bbox_xyxy": [
+            0.0,
+            86.63,
+            451.23,
+            480.96999999999997
+          ]
+        },
+        {
+          "class": "book",
+          "bbox_xyxy": [
+            350.1,
+            56.87,
+            407.11,
+            98.14
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000127987_missing.jpg",
+      "source": "000000127987.jpg",
+      "type": "missing",
+      "n_original": 3,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "keyboard",
+          "bbox_xyxy": [
+            346.01,
+            261.28,
+            640.0,
+            384.16999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000288685_missing.jpg",
+      "source": "000000288685.jpg",
+      "type": "missing",
+      "n_original": 23,
+      "n_removed": 7,
+      "removed": [
+        {
+          "class": "sheep",
+          "bbox_xyxy": [
+            253.63,
+            239.02,
+            280.53,
+            261.43
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            1,
+            71,
+            639,
+            316
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            224.5,
+            115.21,
+            261.5,
+            179.77999999999997
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            320.22,
+            89.27,
+            377.51000000000005,
+            184.24
+          ]
+        },
+        {
+          "class": "handbag",
+          "bbox_xyxy": [
+            174.92,
+            116.42,
+            199.39999999999998,
+            169.03
+          ]
+        },
+        {
+          "class": "sheep",
+          "bbox_xyxy": [
+            47.27,
+            235.55,
+            152.51,
+            366.47
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            272.08,
+            102.7,
+            324.72999999999996,
+            164.74
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000017436_missing.jpg",
+      "source": "000000017436.jpg",
+      "type": "missing",
+      "n_original": 3,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "bench",
+          "bbox_xyxy": [
+            229.7,
+            480.88,
+            258.63,
+            506.71999999999997
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000130386_missing.jpg",
+      "source": "000000130386.jpg",
+      "type": "missing",
+      "n_original": 12,
+      "n_removed": 4,
+      "removed": [
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            46.51,
+            462.22,
+            82.64,
+            500.0
+          ]
+        },
+        {
+          "class": "bench",
+          "bbox_xyxy": [
+            113.52,
+            473.08,
+            158.93,
+            500.0
+          ]
+        },
+        {
+          "class": "car",
+          "bbox_xyxy": [
+            171.7,
+            436.86,
+            226.37,
+            468.41
+          ]
+        },
+        {
+          "class": "bench",
+          "bbox_xyxy": [
+            52.92,
+            457.88,
+            70.12,
+            477.07
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000500270_missing.jpg",
+      "source": "000000500270.jpg",
+      "type": "missing",
+      "n_original": 12,
+      "n_removed": 4,
+      "removed": [
+        {
+          "class": "skateboard",
+          "bbox_xyxy": [
+            242.47,
+            224.98,
+            247.92,
+            227.66
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            546.48,
+            220.55,
+            559.95,
+            232.57000000000002
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            212.75,
+            209.66,
+            217.29,
+            219.37
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            37.3,
+            181.54,
+            57.17999999999999,
+            233.04
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000236599_missing.jpg",
+      "source": "000000236599.jpg",
+      "type": "missing",
+      "n_original": 15,
+      "n_removed": 4,
+      "removed": [
+        {
+          "class": "kite",
+          "bbox_xyxy": [
+            209.53,
+            62.8,
+            284.88,
+            113.07
+          ]
+        },
+        {
+          "class": "kite",
+          "bbox_xyxy": [
+            72.66,
+            36.9,
+            190.19,
+            131.9
+          ]
+        },
+        {
+          "class": "kite",
+          "bbox_xyxy": [
+            164.07,
+            45.26,
+            196.32,
+            72.55
+          ]
+        },
+        {
+          "class": "kite",
+          "bbox_xyxy": [
+            369.64,
+            95.85,
+            400.46999999999997,
+            114.99
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000528705_missing.jpg",
+      "source": "000000528705.jpg",
+      "type": "missing",
+      "n_original": 2,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "teddy bear",
+          "bbox_xyxy": [
+            51.66,
+            209.51,
+            287.0,
+            513.72
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000287545_missing.jpg",
+      "source": "000000287545.jpg",
+      "type": "missing",
+      "n_original": 2,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "giraffe",
+          "bbox_xyxy": [
+            239.46,
+            243.52,
+            306.64,
+            348.62
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000539962_missing.jpg",
+      "source": "000000539962.jpg",
+      "type": "missing",
+      "n_original": 18,
+      "n_removed": 5,
+      "removed": [
+        {
+          "class": "chair",
+          "bbox_xyxy": [
+            102.04,
+            276.86,
+            115.16000000000001,
+            297.19
+          ]
+        },
+        {
+          "class": "chair",
+          "bbox_xyxy": [
+            88.3,
+            278.64,
+            102.95,
+            296.37
+          ]
+        },
+        {
+          "class": "person",
+          "bbox_xyxy": [
+            75.66,
+            256.32,
+            87.75999999999999,
+            293.1
+          ]
+        },
+        {
+          "class": "chair",
+          "bbox_xyxy": [
+            6.44,
+            283.43,
+            22.35,
+            311.34000000000003
+          ]
+        },
+        {
+          "class": "chair",
+          "bbox_xyxy": [
+            112.49,
+            276.18,
+            123.86,
+            294.13
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000456292_missing.jpg",
+      "source": "000000456292.jpg",
+      "type": "missing",
+      "n_original": 2,
+      "n_removed": 1,
+      "removed": [
+        {
+          "class": "bottle",
+          "bbox_xyxy": [
+            382.44,
+            502.45,
+            428.65999999999997,
+            610.24
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000499031_wrong.jpg",
+      "source": "000000499031.jpg",
+      "type": "wrong",
+      "n_original": 4,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "person",
+          "to": "sink",
+          "bbox_xyxy": [
+            287.93,
+            146.44,
+            425.57,
+            574.78
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000182021_wrong.jpg",
+      "source": "000000182021.jpg",
+      "type": "wrong",
+      "n_original": 5,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "baseball bat",
+          "to": "surfboard",
+          "bbox_xyxy": [
+            119.73,
+            18.36,
+            189.3,
+            141.32999999999998
+          ]
+        },
+        {
+          "from": "person",
+          "to": "tie",
+          "bbox_xyxy": [
+            50.16,
+            211.96,
+            165.84,
+            351.1
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000117525_wrong.jpg",
+      "source": "000000117525.jpg",
+      "type": "wrong",
+      "n_original": 2,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "person",
+          "to": "vase",
+          "bbox_xyxy": [
+            150.56,
+            80.71,
+            500.0,
+            494.19
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000530146_wrong.jpg",
+      "source": "000000530146.jpg",
+      "type": "wrong",
+      "n_original": 6,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "dining table",
+          "to": "bed",
+          "bbox_xyxy": [
+            0.0,
+            0.0,
+            640.0,
+            630.82
+          ]
+        },
+        {
+          "from": "cup",
+          "to": "couch",
+          "bbox_xyxy": [
+            397.32,
+            0.0,
+            497.0,
+            53.23
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000468632_wrong.jpg",
+      "source": "000000468632.jpg",
+      "type": "wrong",
+      "n_original": 5,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "person",
+          "to": "keyboard",
+          "bbox_xyxy": [
+            476.85,
+            189.45,
+            582.33,
+            423.03
+          ]
+        },
+        {
+          "from": "person",
+          "to": "toilet",
+          "bbox_xyxy": [
+            64.99,
+            179.22,
+            146.95999999999998,
+            390.0
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000078748_wrong.jpg",
+      "source": "000000078748.jpg",
+      "type": "wrong",
+      "n_original": 20,
+      "n_changed": 6,
+      "changed": [
+        {
+          "from": "person",
+          "to": "snowboard",
+          "bbox_xyxy": [
+            95.57,
+            17.28,
+            204.02999999999997,
+            116.08
+          ]
+        },
+        {
+          "from": "motorcycle",
+          "to": "wine glass",
+          "bbox_xyxy": [
+            0.0,
+            185.95,
+            175.14,
+            473.51
+          ]
+        },
+        {
+          "from": "person",
+          "to": "frisbee",
+          "bbox_xyxy": [
+            490.48,
+            52.43,
+            527.65,
+            159.7
+          ]
+        },
+        {
+          "from": "backpack",
+          "to": "handbag",
+          "bbox_xyxy": [
+            428.47,
+            82.18,
+            460.38000000000005,
+            119.35000000000001
+          ]
+        },
+        {
+          "from": "person",
+          "to": "cow",
+          "bbox_xyxy": [
+            580.75,
+            53.46,
+            630.53,
+            123.56
+          ]
+        },
+        {
+          "from": "motorcycle",
+          "to": "airplane",
+          "bbox_xyxy": [
+            443.41,
+            111.5,
+            639.28,
+            333.2
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000267191_wrong.jpg",
+      "source": "000000267191.jpg",
+      "type": "wrong",
+      "n_original": 5,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "person",
+          "to": "toilet",
+          "bbox_xyxy": [
+            25.12,
+            232.32,
+            138.9,
+            354.8
+          ]
+        },
+        {
+          "from": "person",
+          "to": "toothbrush",
+          "bbox_xyxy": [
+            524.91,
+            55.11,
+            639.68,
+            246.22000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000023126_wrong.jpg",
+      "source": "000000023126.jpg",
+      "type": "wrong",
+      "n_original": 3,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "horse",
+          "to": "bed",
+          "bbox_xyxy": [
+            0.0,
+            278.7,
+            489.4,
+            428.0
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000577932_wrong.jpg",
+      "source": "000000577932.jpg",
+      "type": "wrong",
+      "n_original": 21,
+      "n_changed": 6,
+      "changed": [
+        {
+          "from": "umbrella",
+          "to": "sports ball",
+          "bbox_xyxy": [
+            308.95,
+            168.1,
+            400.07,
+            248.82999999999998
+          ]
+        },
+        {
+          "from": "person",
+          "to": "cow",
+          "bbox_xyxy": [
+            298.35,
+            215.4,
+            320.68,
+            240.26
+          ]
+        },
+        {
+          "from": "person",
+          "to": "bicycle",
+          "bbox_xyxy": [
+            435.63,
+            233.41,
+            460.68,
+            329.90999999999997
+          ]
+        },
+        {
+          "from": "backpack",
+          "to": "bench",
+          "bbox_xyxy": [
+            207.64,
+            289.4,
+            251.70999999999998,
+            430.16999999999996
+          ]
+        },
+        {
+          "from": "person",
+          "to": "cake",
+          "bbox_xyxy": [
+            135.23,
+            194.72,
+            149.53,
+            212.23
+          ]
+        },
+        {
+          "from": "person",
+          "to": "frisbee",
+          "bbox_xyxy": [
+            151.96,
+            206.71,
+            170.54000000000002,
+            260.34000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000322163_wrong.jpg",
+      "source": "000000322163.jpg",
+      "type": "wrong",
+      "n_original": 19,
+      "n_changed": 6,
+      "changed": [
+        {
+          "from": "person",
+          "to": "dog",
+          "bbox_xyxy": [
+            480.0,
+            185.53,
+            601.89,
+            307.42
+          ]
+        },
+        {
+          "from": "pizza",
+          "to": "bed",
+          "bbox_xyxy": [
+            510.31,
+            221.69,
+            529.84,
+            227.64
+          ]
+        },
+        {
+          "from": "oven",
+          "to": "horse",
+          "bbox_xyxy": [
+            85.02,
+            107.57,
+            277.67,
+            207.66
+          ]
+        },
+        {
+          "from": "bottle",
+          "to": "dining table",
+          "bbox_xyxy": [
+            413.08,
+            305.1,
+            473.93,
+            437.04
+          ]
+        },
+        {
+          "from": "person",
+          "to": "microwave",
+          "bbox_xyxy": [
+            601.2,
+            181.7,
+            639.1800000000001,
+            269.98
+          ]
+        },
+        {
+          "from": "person",
+          "to": "refrigerator",
+          "bbox_xyxy": [
+            267.03,
+            60.0,
+            407.56999999999994,
+            320.54
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000153299_wrong.jpg",
+      "source": "000000153299.jpg",
+      "type": "wrong",
+      "n_original": 2,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "giraffe",
+          "to": "couch",
+          "bbox_xyxy": [
+            30.34,
+            32.58,
+            401.11999999999995,
+            479.78
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000139260_wrong.jpg",
+      "source": "000000139260.jpg",
+      "type": "wrong",
+      "n_original": 6,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "bowl",
+          "to": "cake",
+          "bbox_xyxy": [
+            0.87,
+            167.14,
+            640.0,
+            363.32
+          ]
+        },
+        {
+          "from": "dining table",
+          "to": "sink",
+          "bbox_xyxy": [
+            0.0,
+            3.02,
+            640.0,
+            380.95
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000552883_wrong.jpg",
+      "source": "000000552883.jpg",
+      "type": "wrong",
+      "n_original": 1,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "sink",
+          "to": "elephant",
+          "bbox_xyxy": [
+            243.69,
+            236.6,
+            319.84000000000003,
+            250.89
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000314264_wrong.jpg",
+      "source": "000000314264.jpg",
+      "type": "wrong",
+      "n_original": 5,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "vase",
+          "to": "kite",
+          "bbox_xyxy": [
+            334.6,
+            158.76,
+            393.11,
+            281.89
+          ]
+        },
+        {
+          "from": "vase",
+          "to": "snowboard",
+          "bbox_xyxy": [
+            93.16,
+            197.18,
+            105.42999999999999,
+            241.98000000000002
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000246968_wrong.jpg",
+      "source": "000000246968.jpg",
+      "type": "wrong",
+      "n_original": 22,
+      "n_changed": 7,
+      "changed": [
+        {
+          "from": "remote",
+          "to": "traffic light",
+          "bbox_xyxy": [
+            89.2,
+            341.39,
+            130.38,
+            355.01
+          ]
+        },
+        {
+          "from": "bottle",
+          "to": "skateboard",
+          "bbox_xyxy": [
+            90.61,
+            238.43,
+            100.58,
+            266.16
+          ]
+        },
+        {
+          "from": "sink",
+          "to": "skis",
+          "bbox_xyxy": [
+            122.32,
+            273.03,
+            167.07,
+            303.40999999999997
+          ]
+        },
+        {
+          "from": "oven",
+          "to": "baseball bat",
+          "bbox_xyxy": [
+            299.06,
+            157.5,
+            384.6,
+            301.27
+          ]
+        },
+        {
+          "from": "person",
+          "to": "knife",
+          "bbox_xyxy": [
+            183.3,
+            135.16,
+            303.66,
+            315.96000000000004
+          ]
+        },
+        {
+          "from": "sink",
+          "to": "wine glass",
+          "bbox_xyxy": [
+            145.02,
+            293.36,
+            160.64000000000001,
+            304.18
+          ]
+        },
+        {
+          "from": "banana",
+          "to": "toaster",
+          "bbox_xyxy": [
+            350.07,
+            235.12,
+            377.28999999999996,
+            252.88
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000221708_wrong.jpg",
+      "source": "000000221708.jpg",
+      "type": "wrong",
+      "n_original": 9,
+      "n_changed": 3,
+      "changed": [
+        {
+          "from": "chair",
+          "to": "frisbee",
+          "bbox_xyxy": [
+            270.75,
+            265.14,
+            384.03,
+            472.17999999999995
+          ]
+        },
+        {
+          "from": "chair",
+          "to": "orange",
+          "bbox_xyxy": [
+            210.25,
+            255.88,
+            285.67,
+            424.44
+          ]
+        },
+        {
+          "from": "tv",
+          "to": "cow",
+          "bbox_xyxy": [
+            426.97,
+            228.75,
+            455.92,
+            262.49
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000554595_wrong.jpg",
+      "source": "000000554595.jpg",
+      "type": "wrong",
+      "n_original": 2,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "person",
+          "to": "traffic light",
+          "bbox_xyxy": [
+            322.01,
+            244.74,
+            453.64,
+            352.49
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000531771_wrong.jpg",
+      "source": "000000531771.jpg",
+      "type": "wrong",
+      "n_original": 1,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "oven",
+          "to": "hot dog",
+          "bbox_xyxy": [
+            27.33,
+            31.64,
+            372.49,
+            598.29
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000157601_wrong.jpg",
+      "source": "000000157601.jpg",
+      "type": "wrong",
+      "n_original": 5,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "cup",
+          "to": "donut",
+          "bbox_xyxy": [
+            192.54,
+            305.31,
+            397.46,
+            584.49
+          ]
+        },
+        {
+          "from": "person",
+          "to": "boat",
+          "bbox_xyxy": [
+            0.0,
+            84.77,
+            330.81,
+            418.34
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000153568_wrong.jpg",
+      "source": "000000153568.jpg",
+      "type": "wrong",
+      "n_original": 1,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "stop sign",
+          "to": "donut",
+          "bbox_xyxy": [
+            0.0,
+            2.7,
+            499.78,
+            371.24
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000450758_wrong.jpg",
+      "source": "000000450758.jpg",
+      "type": "wrong",
+      "n_original": 7,
+      "n_changed": 2,
+      "changed": [
+        {
+          "from": "giraffe",
+          "to": "car",
+          "bbox_xyxy": [
+            220.02,
+            141.42,
+            245.01000000000002,
+            221.7
+          ]
+        },
+        {
+          "from": "giraffe",
+          "to": "clock",
+          "bbox_xyxy": [
+            263.71,
+            144.28,
+            297.0,
+            223.87
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000135410_wrong.jpg",
+      "source": "000000135410.jpg",
+      "type": "wrong",
+      "n_original": 10,
+      "n_changed": 3,
+      "changed": [
+        {
+          "from": "bicycle",
+          "to": "banana",
+          "bbox_xyxy": [
+            0.0,
+            492.31,
+            101.62,
+            640.0
+          ]
+        },
+        {
+          "from": "car",
+          "to": "bottle",
+          "bbox_xyxy": [
+            1.02,
+            214.75,
+            70.89999999999999,
+            260.7
+          ]
+        },
+        {
+          "from": "car",
+          "to": "broccoli",
+          "bbox_xyxy": [
+            0.0,
+            221.35,
+            53.74,
+            313.18
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000280710_wrong.jpg",
+      "source": "000000280710.jpg",
+      "type": "wrong",
+      "n_original": 22,
+      "n_changed": 7,
+      "changed": [
+        {
+          "from": "handbag",
+          "to": "chair",
+          "bbox_xyxy": [
+            602.22,
+            307.05,
+            613.99,
+            324.6
+          ]
+        },
+        {
+          "from": "handbag",
+          "to": "laptop",
+          "bbox_xyxy": [
+            334.11,
+            317.01,
+            342.74,
+            324.64
+          ]
+        },
+        {
+          "from": "handbag",
+          "to": "motorcycle",
+          "bbox_xyxy": [
+            302.64,
+            419.18,
+            359.15999999999997,
+            480.0
+          ]
+        },
+        {
+          "from": "person",
+          "to": "broccoli",
+          "bbox_xyxy": [
+            601.21,
+            289.56,
+            634.5400000000001,
+            367.84000000000003
+          ]
+        },
+        {
+          "from": "bus",
+          "to": "spoon",
+          "bbox_xyxy": [
+            24.24,
+            269.85,
+            46.93,
+            292.78000000000003
+          ]
+        },
+        {
+          "from": "suitcase",
+          "to": "hot dog",
+          "bbox_xyxy": [
+            409.48,
+            330.88,
+            443.28000000000003,
+            359.98
+          ]
+        },
+        {
+          "from": "person",
+          "to": "zebra",
+          "bbox_xyxy": [
+            27.65,
+            289.9,
+            35.55,
+            312.84999999999997
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000234526_wrong.jpg",
+      "source": "000000234526.jpg",
+      "type": "wrong",
+      "n_original": 11,
+      "n_changed": 3,
+      "changed": [
+        {
+          "from": "person",
+          "to": "airplane",
+          "bbox_xyxy": [
+            468.94,
+            134.72,
+            472.73,
+            148.0
+          ]
+        },
+        {
+          "from": "person",
+          "to": "carrot",
+          "bbox_xyxy": [
+            423.57,
+            127.6,
+            429.81,
+            144.62
+          ]
+        },
+        {
+          "from": "person",
+          "to": "scissors",
+          "bbox_xyxy": [
+            459.61,
+            131.38,
+            465.09000000000003,
+            145.65
+          ]
+        }
+      ]
+    },
+    {
+      "image": "000000188439_wrong.jpg",
+      "source": "000000188439.jpg",
+      "type": "wrong",
+      "n_original": 2,
+      "n_changed": 1,
+      "changed": [
+        {
+          "from": "truck",
+          "to": "stop sign",
+          "bbox_xyxy": [
+            76.27,
+            209.05,
+            405.24,
+            380.89
+          ]
+        }
+      ]
+    }
+  ]
+}

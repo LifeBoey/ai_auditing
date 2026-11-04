@@ -8,16 +8,17 @@ Inputs:
 For every utterance the model transcripts are combined with ROVER (majority vote
 over aligned words), and the annotation is scored against the ensemble:
 
-    confident_errors        (default) max(unsupported_words, missing_words):
+    confident_error_rate    (default) confident_errors / annotation words, where
+                            confident_errors = max(unsupported_words, missing_words):
       unsupported_words       annotation words that NO model produced
                               (catches insertions and substitutions)
       missing_words           words EVERY model produced that the annotation
                               changed, or where the annotation has no word but
                               MOST models heard one, even if they disagree on
                               which (catches deletions and substitutions)
-                            A count, not a rate, so a 2-word error in a long
-                            sentence is not diluted, and a word that only some
-                            models stumble on is not blamed on the annotation.
+                            Only words the models agree on count, so a word that
+                            only some models stumble on is not blamed on the
+                            annotation. The count itself is written too.
     rover_wer / rover_cer   WER/CER of the annotation vs the ROVER transcript
     weighted_wer            like rover_wer, but each disagreement is weighted by
                             how strongly the models agreed on that word (a word
@@ -31,7 +32,7 @@ over aligned words), and the annotation is scored against the ensemble:
                             hard the audio is; context for the scores above)
 
 Rows are written worst-first by the chosen metric, with flagged = metric >= threshold
-(default 2 for confident_errors, 0.25 for the rate metrics). The suspect_words
+(see DEFAULT_THRESHOLDS; 0.25 for the other metrics). The suspect_words
 column lists the evidence: "+word" for unsupported, "-word" for missing.
 If a planted-error key is given (from make_planted_errors.py), every metric is
 evaluated against it so the best metric/threshold can be chosen from data.
@@ -51,9 +52,9 @@ from pathlib import Path
 
 from jiwer import cer
 
-METRICS = ["confident_errors", "rover_wer", "rover_cer", "weighted_wer",
+METRICS = ["confident_error_rate", "rover_wer", "rover_cer", "weighted_wer",
            "min_model_wer", "median_model_wer"]
-DEFAULT_THRESHOLDS = {"confident_errors": 2}  # counts; every other metric is a rate
+DEFAULT_THRESHOLDS = {"confident_error_rate": 0.15}
 DEFAULT_RATE_THRESHOLD = 0.25
 # A word the annotation omits counts as missing when more than this fraction of
 # models heard some word there (a strict majority), whether or not they agree
@@ -346,10 +347,12 @@ def score_utterance(annotation, model_texts):
         word_presence(list(hyps.values()))
     )
 
+    confident = max(len(unsupported), len(missing))
     row = {
         "rover_transcript": rover_text,
         "suspect_words": " ".join([f"+{w}" for w in unsupported] + [f"-{w}" for w in missing]),
-        "confident_errors": max(len(unsupported), len(missing)),
+        "confident_error_rate": confident / max(len(ann_words), 1),
+        "confident_errors": confident,
         "unsupported_words": len(unsupported),
         "missing_words": len(missing),
         "rover_wer": wer_words(ann_words, rover_words),
@@ -370,7 +373,7 @@ def read_annotations(csv_path):
 
 
 def detect_label_errors(ground_truth_csv, transcript_csvs, output_csv,
-                        metric="confident_errors", threshold=None, normalizer="whisper"):
+                        metric="confident_error_rate", threshold=None, normalizer="whisper"):
     """
     Score every annotation in ground_truth_csv against the ensemble of
     transcript_csvs and write output_csv sorted worst-first by `metric`.
@@ -383,7 +386,7 @@ def detect_label_errors(ground_truth_csv, transcript_csvs, output_csv,
         output_csv: Where the scored, sorted results are written.
         metric: One of METRICS; used for sorting and flagging.
         threshold: flagged = metric >= threshold; None uses the metric's
-            default (2 for confident_errors, 0.25 for rates).
+            default (DEFAULT_THRESHOLDS, else DEFAULT_RATE_THRESHOLD).
         normalizer: Text normalization applied to annotations and transcripts:
             "whisper" (Whisper EnglishTextNormalizer), "basic" (lowercase and
             strip punctuation), or any callable str -> str.
@@ -427,7 +430,8 @@ def detect_label_errors(ground_truth_csv, transcript_csvs, output_csv,
     fieldnames = (
         ["file_name", "annotation", "rover_transcript", "suspect_words", "flagged",
          "num_models"]
-        + METRICS + ["unsupported_words", "missing_words", "model_disagreement"]
+        + METRICS + ["confident_errors", "unsupported_words", "missing_words",
+                     "model_disagreement"]
         + [f"wer_{name}" for name in models]
     )
     os.makedirs(os.path.dirname(str(output_csv)) or ".", exist_ok=True)
@@ -463,7 +467,7 @@ def evaluate_against_key(rows, key_csv, thresholds=None):
     error_types = sorted(set(key.values()))
 
     print(f"\nDetection of {k} planted errors:")
-    header = f"{'metric':<18}{'P@K':>7}{'thr':>7}{'flagged':>9}{'prec':>7}{'recall':>8}"
+    header = f"{'metric':<21}{'P@K':>7}{'thr':>7}{'flagged':>9}{'prec':>7}{'recall':>8}"
     header += "".join(f"{t[:10]:>12}" for t in error_types)
     print(header)
 
@@ -477,7 +481,7 @@ def evaluate_against_key(rows, key_csv, thresholds=None):
         precision = tp / len(flagged) if flagged else 0.0
         recall = tp / max(k, 1)
 
-        line = (f"{metric:<18}{p_at_k:>7.2f}{threshold:>7g}{len(flagged):>9}"
+        line = (f"{metric:<21}{p_at_k:>7.2f}{threshold:>7g}{len(flagged):>9}"
                 f"{precision:>7.2f}{recall:>8.2f}")
         for t in error_types:
             of_type = {f for f in planted if key[f] == t}
@@ -494,10 +498,11 @@ def parse_args():
     parser.add_argument("--transcripts", nargs="+", required=True,
                         help="One transcript CSV per model (from transcribe.py).")
     parser.add_argument("--output-csv", default="label_error_scores.csv")
-    parser.add_argument("--metric", default="confident_errors", choices=METRICS)
+    parser.add_argument("--metric", default="confident_error_rate", choices=METRICS)
     parser.add_argument("--threshold", type=float, default=None,
-                        help="flagged = metric >= threshold (default: 2 for "
-                             "confident_errors, 0.25 for rate metrics).")
+                        help="flagged = metric >= threshold (default: "
+                             f"{DEFAULT_THRESHOLDS['confident_error_rate']} for "
+                             "confident_error_rate, 0.25 for the others).")
     parser.add_argument("--normalizer", default="whisper", choices=sorted(NORMALIZERS),
                         help="Text normalization before scoring (default: whisper).")
     parser.add_argument("--planted-key", default=None,

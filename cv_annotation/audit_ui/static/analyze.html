@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyze audit</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <h1>5. Analyze</h1>
+  <p class="lede">Measures how well each method, and the ensemble, picked up the errors planted in step 1. It covers
+    how many are caught near the top, how much review effort that takes, which boxes were found and which signals
+    help. It writes one chart and one summary csv per question, plus <code>report.html</code> with everything. Runs
+    <code>analyze_audit_artifacts.py</code>.</p>
+  <div class="note warn">For test sets only. It needs the perturbation log from step 1 and an audit of that perturbed set.</div>
+
+  <form id="form" class="card" autocomplete="off">
+    <div class="grid">
+      <label class="field"><span>Audit folder</span>
+        <input type="text" name="audit_dir" data-path="dir" data-carry="root">
+        <small>The audit's root, holding <code>ensemble/all_ranked.csv</code>.</small></label>
+      <label class="field"><span>Perturbation log json</span>
+        <input type="text" name="perturbation_log" data-path="file" data-carry="perturbation_log"></label>
+    </div>
+
+    <details class="advanced">
+      <summary>Advanced</summary>
+      <div class="grid three">
+        <label class="field span-2"><span>Splits folder</span><input type="text" name="splits_dir" data-path="dir">
+          <small>The detectors' training splits, holding <code>train.json</code>. With it, the report adds a chart of how
+            the audit does on images the models were trained on. Blank: no such chart.</small></label>
+        <label class="field"><span>Output folder</span><input type="text" name="out_dir" data-path="out">
+          <small>Blank: <code>&lt;audit folder&gt;/analysis</code></small></label>
+        <label class="field"><span>Weights</span><input type="text" name="weights" placeholder="as the audit used">
+          <small>Blank: the methods and weights step 3 used (<code>ensemble/ensemble_run.json</code>). Fill in only to try
+            other weights without rerunning the audit.</small></label>
+        <label class="field"><span>Combine</span>
+          <select name="combine"><option value="">as the audit used</option><option>rrf</option><option>mean</option><option>max</option><option>vote</option></select></label>
+        <label class="field"><span>RRF k</span><input type="number" name="rrf_k" step="any" min="0" placeholder="as the audit used"></label>
+        <label class="field"><span>Budget</span><input type="number" name="budget" min="1" step="1" placeholder="rows in review_list.csv">
+          <small>Review budget the stats are measured at.</small></label>
+        <label class="field"><span>IoU</span><input type="number" name="iou" step="any" min="0" max="1" placeholder="0.5">
+          <small>For a flagged box to count as the planted box.</small></label>
+      </div>
+    </details>
+
+    <div class="actions"><button type="submit" class="primary">Analyze</button></div>
+  </form>
+
+  <section id="job"></section>
+  <section id="outputs"></section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const form = document.getElementById("form");
+prefill(form);
+bindPaths(form);
+const outDefault = () => {
+  const d = form.elements.audit_dir.value.trim().replace(/[\/\\]+$/, "");
+  form.elements.out_dir.placeholder = d ? `${d}/analysis` : "<audit folder>/analysis";
+};
+form.addEventListener("input", outDefault);
+outDefault();
+
+setupJob({
+  step: "analyze", form,
+  validate() {
+    const out = [];
+    if (!form.elements.audit_dir.value.trim()) out.push("Audit folder is required");
+    if (!form.elements.perturbation_log.value.trim()) out.push("Perturbation log json is required");
+    return out;
+  },
+  render(job, box) {
+    const o = job.outputs, report = o.links?.report;
+    box.append(outputCard("Report",
+      el("div", { class: "actions", style: "margin-top:0" },
+        report?.url ? el("a", { class: "button primary", href: report.url, target: "_blank", rel: "noopener" }, "Open report.html")
+                    : el("span", { class: "muted" }, "Outside the auditing folder; open it from disk:"),
+        el("code", {}, o.report)),
+      el("p", { class: "hint" }, "The summary_*.csv behind each chart is in ", el("code", {}, o.analysis_dir), "."),
+      (o.charts || []).length ? el("div", { class: "thumbs" }, o.charts.map(c =>
+        el("a", { href: c.url, target: "_blank", rel: "noopener" }, el("img", { src: c.url, alt: c.name, loading: "lazy" }), el("span", {}, c.name)))) : null));
+  },
+});
+</script>
+</body>
+</html>

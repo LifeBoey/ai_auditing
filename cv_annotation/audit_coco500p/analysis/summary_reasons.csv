@@ -1,0 +1,7 @@
+method,kind,missing box,wrong class,bad location,spurious box,low confidence,none,mentions_right_problem
+flags · frcnn_r50,missing,0.96,0.0,0.0,0.0,0.0,0.04,0.96
+flags · frcnn_r50,wrong,0.08,0.84,0.04,0.0,0.04,0.0,0.84
+fiftyone · yolo11x,missing,0.64,0.12,0.0,0.04,0.0,0.2,0.72
+fiftyone · yolo11x,wrong,0.0,1.0,0.0,0.0,0.0,0.0,1.0
+flags · yolo11x,missing,0.76,0.0,0.08,0.0,0.0,0.16,0.76
+flags · yolo11x,wrong,0.04,0.96,0.0,0.0,0.0,0.0,0.96

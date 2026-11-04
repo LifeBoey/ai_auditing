@@ -1,0 +1,6 @@
+what,weight,AUC missing,AUC wrong,found in top 100,box hit (right type),median paired Δ,reason names problem,suggestion
+flags · frcnn_r50,1.0,0.8564,0.887,39 / 50,0.6523845007451565,0.37050000000000005,0.8999999999999999,keep
+fiftyone · yolo11x,1.0,0.6535,0.8989,30 / 50,,0.18244444444444444,0.86,keep
+flags · yolo11x,1.0,0.794,0.9432,39 / 50,0.5710382513661202,0.3131666666666666,0.86,keep
+final (groups),,0.8609,0.945,40 / 50,,0.387,,—
+final (no groups),,0.8503,0.9476,41 / 50,,0.372,,—

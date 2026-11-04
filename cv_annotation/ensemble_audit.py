@@ -27,6 +27,7 @@ Writes to --out-dir:
   review_list.csv  the top --budget images: rank, file_path, final score, every rule's score,
                    which methods flagged it, each method's score and reason
   all_ranked.csv   the same for every image
+  ensemble_run.json        the black-box folders, weights and rule this ranking used
   method_correlation.csv   Spearman correlation between the methods' scores
   evaluation.csv   only with --evaluate-planted (test sets with planted _wrong / _missing images):
                    per method / rule and per kind (wrong, missing, any), how many land in the top
@@ -40,6 +41,7 @@ Usage:
 
 import argparse
 import glob
+import json
 import os
 
 import numpy as np
@@ -49,6 +51,7 @@ from blackbox_common import SCORES_ROOT, image_paths, read_blackbox
 
 RULES = ["rrf", "mean", "max", "vote"]
 PLANTED = {"wrong": "_wrong", "missing": "_missing"}  # kind: file-name marker of planted test errors
+RUN_FILE = "ensemble_run.json"  # in --out-dir: the black boxes and settings the ranking was made from
 
 
 def parse_weights(text):
@@ -196,7 +199,13 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     out.to_csv(os.path.join(args.out_dir, "all_ranked.csv"), index=False)
     out.head(args.budget).to_csv(os.path.join(args.out_dir, "review_list.csv"), index=False)
-    print(f"Wrote {args.out_dir}/review_list.csv (top {args.budget}) and all_ranked.csv")
+    # what this ranking was made from, so analyze_audit_artifacts.py can use exactly the same black boxes and
+    # weights instead of everything in scores/ (folders of methods left out of this run stay on disk)
+    with open(os.path.join(args.out_dir, RUN_FILE), "w") as f:
+        json.dump({"scores": [os.path.relpath(d, args.out_dir) for d in dirs], "weights": args.weights,
+                   "combine": args.combine, "rrf_k": args.rrf_k, "no_groups": args.no_groups,
+                   "budget": args.budget}, f, indent=2)
+    print(f"Wrote {args.out_dir}/review_list.csv (top {args.budget}), all_ranked.csv and {RUN_FILE}")
 
     pd.set_option("display.width", 200, "display.max_colwidth", 90)
     print("\nTop 10:")

@@ -1,0 +1,8 @@
+signal,missing,wrong,any
+flags · frcnn_r50 · score (w 0.5),0.808,0.8367,0.8224
+flags · frcnn_r50 · max_severity (w 1),0.8646,0.8908,0.8777
+fiftyone · yolo11x · mistakenness (w 1),0.392,0.9795,0.6858
+fiftyone · yolo11x · possible_missing (w 1),0.8289,0.4821,0.6555
+fiftyone · yolo11x · possible_spurious (w 0.25),0.4484,0.5272,0.4878
+flags · yolo11x · score (w 0.5),0.7703,0.9112,0.8408
+flags · yolo11x · max_severity (w 1),0.8009,0.9427,0.8718

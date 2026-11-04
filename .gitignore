@@ -4,3 +4,5 @@ cv_explainability/artifacts_rcnn_planted/
 cv_explainability/artifacts_rcnn/
 cv_explainability/artifacts_bccd_frcnn/
 cv_explainability/artifacts_bccd_frcnn_planted/
+cv_annotation/audit_ui/jobs/
+asr_annotation/webapp/runs/

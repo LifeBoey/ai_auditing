@@ -1,0 +1,3 @@
+file_name,label,suggested_label,suggested_prob,votes,vote_share,v_wrong_prediction,v_label_update,v_loss,v_aum,v_fine,v_cleanlab,v_deep_knn,flagged
+mnist_test_03558.png,5,0,0.8695,16,0.7619,3,2,3,3,2,0,3,True
+mnist_test_04289.png,2,7,0.4998,11,0.5238,2,2,2,2,2,0,1,True

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation audit</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <h1>Annotation audit</h1>
+  <p class="lede">Finds the images in a COCO labels file whose <b>annotations</b> are most likely wrong (wrong classes,
+    missing, extra or misplaced boxes) and builds a page to review them one by one. Each image's annotations are
+    compared with what your detectors predict. Where they disagree confidently, the image is suspicious. The result
+    is a ranked list of images to check by hand, not a verdict.</p>
+
+  <div class="flow">
+    <a class="step optional" href="/plant">
+      <span class="n">Step 1 · test sets only</span>
+      <span class="t">Plant errors</span>
+      <span class="d">Make a copy of a clean set with known missing boxes and wrong classes, so you can measure the audit.</span>
+      <span class="io">→ perturbed images, ground truth, perturbation log</span>
+    </a>
+    <a class="step" href="/predict">
+      <span class="n">Step 2</span>
+      <span class="t">Predictions</span>
+      <span class="d">Run one or more detectors over every image in the labels file.</span>
+      <span class="io">→ predictions_&lt;prefix&gt;_&lt;model&gt;.json</span>
+    </a>
+    <a class="step" href="/audit">
+      <span class="n">Step 3</span>
+      <span class="t">Audit</span>
+      <span class="d">Three methods per model (flags, cleanlab, FiftyOne), then an ensemble that ranks the images.</span>
+      <span class="io">→ audit_&lt;prefix&gt;/ensemble/review_list.csv</span>
+    </a>
+    <a class="step" href="/review">
+      <span class="n">Step 4</span>
+      <span class="t">Review page</span>
+      <span class="d">A slideshow of the most suspect images with labels and predictions drawn, and why each was flagged.</span>
+      <span class="io">→ review_&lt;prefix&gt;.html</span>
+    </a>
+    <a class="step optional" href="/analyze">
+      <span class="n">Step 5 · test sets only</span>
+      <span class="t">Analyze</span>
+      <span class="d">How well each method caught the planted errors from step 1.</span>
+      <span class="io">→ audit_&lt;prefix&gt;/analysis/report.html</span>
+    </a>
+  </div>
+  <p class="hint">On real data, skip steps 1 and 5 and start at Predictions. Values carry over: what one step writes
+    fills in the next step's form. Paths are on the machine running this server, relative to <code>cv_annotation/</code>
+    or absolute.</p>
+
+  <h2>Recent runs</h2>
+  <div id="jobs" class="card"><span class="muted">Loading…</span></div>
+
+  <h2>Before you start</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Labels</h3>
+    <p>A COCO detection json with:</p>
+    <ul>
+      <li><code>images</code>: each has <code>id</code>, <code>file_name</code>, <code>width</code> and <code>height</code></li>
+      <li><code>annotations</code>: each has <code>image_id</code>, <code>category_id</code> and <code>bbox</code> as <code>[x, y, w, h]</code> in pixels</li>
+      <li><code>categories</code>: each has <code>id</code> and <code>name</code></li>
+    </ul>
+    <h3>Images</h3>
+    <p>One folder, with file names exactly as in the labels file.</p>
+    <h3>Models</h3>
+    <p>Detectors that predict <b>the same classes as your labels</b>. A box of a class the models don't know can't be
+      checked, and only produces "unsupported" flags.</p>
+    <p><b>Use models that were not trained on these exact labels, if you can.</b> A detector trained on an image learns
+      that image's annotations, mistakes included, and then agrees with them. In order of preference:</p>
+    <ol>
+      <li>Models trained on <b>other</b> data with the same classes.</li>
+      <li><b>Cross-validation:</b> train on K−1 folds, predict the remaining one, and merge the K prediction files.</li>
+      <li>Models trained on these labels, as they are. Treat a quiet result as "nothing obvious", not "clean".</li>
+    </ol>
+    <p><b>More than one model helps.</b> Each model is one independent opinion. Two or three with different
+      architectures (e.g. a YOLO and a Faster R-CNN) are a good start. A much weaker model mostly adds noise, so check
+      each one's mAP after step 2.</p>
+    <div class="note warn">Planted errors (steps 1 and 5, and the audit's "evaluate planted" option) are for test sets
+      only. They measure the audit on deliberately corrupted copies, named <code>&lt;name&gt;_wrong.jpg</code> /
+      <code>&lt;name&gt;_missing.jpg</code>. On real data, file names carry no meaning and there is nothing to measure against.</div>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const titles = Object.fromEntries(STEPS.map(s => [s.id, s.title]));
+api("/api/jobs?limit=15").then(jobs => {
+  const box = document.getElementById("jobs");
+  if (!jobs.length) { box.replaceChildren(el("span", { class: "muted" }, "No runs yet. Start with step 1 or 2.")); return; }
+  const open = j => { store.set({ ["job_" + j.step]: j.id }); location.href = "/" + j.step; };
+  box.replaceChildren(el("div", { class: "tablewrap", style: "margin:0;border:none" }, el("table", {},
+    el("thead", {}, el("tr", {}, ["Step", "Status", "Started", "Took", "Command"].map(h => el("th", {}, h)))),
+    el("tbody", {}, jobs.map(j => el("tr", { class: "clickable", onclick: () => open(j), title: "Open on its page" },
+      el("td", {}, titles[j.step] || j.step),
+      el("td", {}, el("span", { class: "status " + j.status }, STATUS_TEXT[j.status] || j.status)),
+      el("td", { class: "num" }, fmtTime(j.started)),
+      el("td", { class: "num" }, fmtDuration((j.ended || Date.now() / 1000) - j.started)),
+      el("td", {}, el("code", {}, j.command.length > 140 ? j.command.slice(0, 140) + "…" : j.command))))))));
+}).catch(e => { document.getElementById("jobs").textContent = e.message; });
+</script>
+</body>
+</html>

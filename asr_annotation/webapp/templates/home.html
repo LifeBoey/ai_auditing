@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block page %}home{% endblock %}
+{% block content %}
+<main class="home">
+  <section class="intro">
+    <h1>ASR annotation pipelines</h1>
+    <p>Both jobs start the same way: transcribe the audio with several models, then combine their
+      outputs with <b>ROVER</b>, a word-by-word majority vote. Every step below runs the same
+      command as <code>ANNOTATION_PIPELINE.md</code>, from <code>asr_annotation/</code>, and shows
+      what it wrote.</p>
+  </section>
+
+  <div class="jobs">
+    <a class="job" href="/job-a">
+      <div class="job-kicker">Job A</div>
+      <h2>Annotation audit</h2>
+      <p>You have transcripts and want to find the wrong ones.</p>
+      <ul class="modes">
+        <li><b>A1</b> audit your real annotations</li>
+        <li><b>A2</b> test the audit: plant known errors and measure how many get caught</li>
+      </ul>
+<pre class="diagram">audio ─► transcribe ×3 ─► ROVER vote ─┐
+                                      ├─► compare ─► flagged rows
+annotations CSV ──────────────────────┘</pre>
+      <ol class="steps">
+        {% for s in pipelines[0].steps %}
+        <li>{{ s.title }}{% if s.optional %} <span class="tag">optional</span>{% endif %}
+          {% if s.modes %}<span class="tag">{{ s.modes|join(", ") }}</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      <span class="go">Open Job A →</span>
+    </a>
+
+    <a class="job" href="/job-b">
+      <div class="job-kicker">Job B</div>
+      <h2>Annotation generation</h2>
+      <p>You have audio but no transcripts, and want to create them with as little human work as
+        possible.</p>
+<pre class="diagram">audio ─► transcribe ×3 ─► ROVER ─► contested words?
+           0 ─► auto        1–2 ─► review
+           3+ ─► transcribe ─► annotation page ─► merge</pre>
+      <ol class="steps">
+        {% for s in pipelines[1].steps %}
+        <li>{{ s.title }}{% if s.optional %} <span class="tag">optional</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      <span class="go">Open Job B →</span>
+    </a>
+  </div>
+
+  <section class="history">
+    <h2>Recent runs</h2>
+    <div id="history"><p class="muted">Loading…</p></div>
+  </section>
+</main>
+{% endblock %}

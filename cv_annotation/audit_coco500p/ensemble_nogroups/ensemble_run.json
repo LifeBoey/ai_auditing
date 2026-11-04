@@ -1,0 +1,13 @@
+{
+  "scores": [
+    "../scores/fiftyone_coco500p_frcnn_r50",
+    "../scores/flags_coco500p_frcnn_r50",
+    "../scores/fiftyone_coco500p_yolo11x",
+    "../scores/flags_coco500p_yolo11x"
+  ],
+  "weights": "fiftyone_coco500p_frcnn_r50=0",
+  "combine": "rrf",
+  "rrf_k": 60,
+  "no_groups": true,
+  "budget": 100
+}

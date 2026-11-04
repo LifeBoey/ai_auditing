@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant errors</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <h1>1. Plant errors</h1>
+  <p class="lede">Makes a test set with known annotation errors. It samples <b>N</b> images from a clean set and
+    corrupts copies of some of them. <code>&lt;name&gt;_missing</code> images have boxes deleted and
+    <code>&lt;name&gt;_wrong</code> images have boxes relabelled. The clean original of every corrupted image is kept
+    too, so the audit can be compared on both. Runs <code>DATA/_make_perturbed_subset.py</code>.</p>
+  <div class="note warn">For test sets only. On real data, skip to <a href="/predict">Predictions</a>.</div>
+
+  <form id="form" class="card" autocomplete="off">
+    <h2 style="margin-top:0">Clean source</h2>
+    <div class="grid">
+      <label class="field"><span>Clean ground truth json</span>
+        <input type="text" name="gt" data-path="file" data-carry="clean_gt" placeholder="../DATA/bccd_ground_truth.json">
+        <small>COCO labels you trust.</small></label>
+      <label class="field"><span>Clean image folder</span>
+        <input type="text" name="images" data-path="dir" data-carry="clean_images" placeholder="../DATA/bccd_images">
+        <small>File names as in the json.</small></label>
+    </div>
+
+    <h2>How many</h2>
+    <div class="grid three">
+      <label class="field"><span>N (images sampled)</span>
+        <input type="number" name="n" min="1" step="1" data-carry="plant_n" data-default="100">
+        <small>Must be smaller than the images on disk.</small></label>
+      <label class="field"><span>n missing</span>
+        <input type="number" name="n_missing" min="0" step="1" data-carry="plant_n_missing">
+        <small>Images given deleted boxes. Blank: 25% of N.</small></label>
+      <label class="field"><span>n wrong</span>
+        <input type="number" name="n_wrong" min="0" step="1" data-carry="plant_n_wrong">
+        <small>Images given relabelled boxes. Blank: 25% of N.</small></label>
+    </div>
+    <p id="summary" class="summary" style="margin-top:12px"></p>
+
+    <h2>Outputs</h2>
+    <div class="grid">
+      <label class="field span-2"><span>Perturbed image folder</span>
+        <input type="text" name="out_dir" data-path="out" data-carry="plant_out_dir">
+        <small>Blank: <code>&lt;clean folder&gt;_perturbed</code> next to the clean folder. Must be empty unless you tick Overwrite.</small></label>
+      <label class="field"><span>Perturbed ground truth json</span>
+        <input type="text" name="out_gt" data-path="out">
+        <small>Blank: <code>&lt;out folder&gt;_ground_truth.json</code></small></label>
+      <label class="field"><span>Perturbation log json</span>
+        <input type="text" name="out_log" data-path="out">
+        <small>Blank: <code>&lt;out folder&gt;_perturbation_log.json</code>. The answer key for step 5.</small></label>
+    </div>
+
+    <details class="advanced">
+      <summary>Advanced</summary>
+      <div class="grid three">
+        <label class="field"><span>Seed</span><input type="number" name="seed" step="1" placeholder="42"></label>
+        <label class="field"><span>Missing fraction</span>
+          <input type="number" name="missing_fraction" step="any" min="0" max="1" placeholder="0.3">
+          <small>Share of boxes deleted in each _missing image, in (0, 1].</small></label>
+        <label class="field"><span>Wrong fraction</span>
+          <input type="number" name="wrong_fraction" step="any" min="0" max="1" placeholder="0.3">
+          <small>Share of boxes relabelled in each _wrong image, in (0, 1].</small></label>
+      </div>
+      <label class="check" style="margin-top:12px"><input type="checkbox" name="overwrite">
+        <span><b>Overwrite</b>: delete a non-empty perturbed image folder first.</span></label>
+      <p class="hint">Keep originals is always on.</p>
+    </details>
+
+    <div class="actions"><button type="submit" class="primary">Plant errors</button></div>
+  </form>
+
+  <section id="job"></section>
+  <section id="outputs"></section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const form = document.getElementById("form");
+const f = name => form.elements[name];
+prefill(form);
+
+// the script's defaults, shown as placeholders
+const stripSlash = p => p.replace(/[\/\\]+$/, "");
+function defaults() {
+  const images = stripSlash(f("images").value.trim());
+  const outDir = stripSlash(f("out_dir").value.trim()) || (images ? images + "_perturbed" : "");
+  f("out_dir").placeholder = images ? images + "_perturbed" : "<clean folder>_perturbed";
+  f("out_gt").placeholder = outDir ? outDir + "_ground_truth.json" : "";
+  f("out_log").placeholder = outDir ? outDir + "_perturbation_log.json" : "";
+  const n = parseInt(f("n").value, 10);
+  const share = Number.isFinite(n) ? Math.round(n * 0.25) : null;
+  f("n_missing").placeholder = share ?? "";
+  f("n_wrong").placeholder = share ?? "";
+}
+
+let onDisk = null;
+function counts() {
+  const n = parseInt(f("n").value, 10);
+  const share = Number.isFinite(n) ? Math.round(n * 0.25) : 0;
+  const nm = f("n_missing").value === "" ? share : parseInt(f("n_missing").value, 10);
+  const nw = f("n_wrong").value === "" ? share : parseInt(f("n_wrong").value, 10);
+  return { n, nm, nw };
+}
+function problems() {
+  const { n, nm, nw } = counts(), out = [];
+  if (!f("gt").value.trim()) out.push("Clean ground truth json is required");
+  if (!f("images").value.trim()) out.push("Clean image folder is required");
+  if (!Number.isFinite(n) || n < 1) out.push("N must be a whole number of at least 1");
+  else {
+    if (nm < 0 || nw < 0) out.push("n missing and n wrong can't be negative");
+    if (nm + nw > n) out.push(`n missing + n wrong (${nm + nw}) exceeds N (${n})`);
+    if (onDisk !== null && n >= onDisk) out.push(`N (${n}) must be smaller than the ${onDisk} images in the clean folder`);
+  }
+  return out;
+}
+function summary() {
+  defaults();
+  const { n, nm, nw } = counts();
+  const box = document.getElementById("summary");
+  if (!Number.isFinite(n)) { box.textContent = "Set N."; return; }
+  const issues = problems().filter(p => !p.endsWith("is required"));
+  box.replaceChildren(...[
+    `${n - nm - nw} clean, ${nm} _missing and ${nw} _wrong images, plus the ${nm + nw} clean originals of the corrupted ones. `,
+    el("b", {}, `The folder will hold N + n missing + n wrong = ${n + nm + nw} images.`),
+    issues.length ? el("div", { style: "color:var(--bad);margin-top:4px" }, issues.join(" · ")) : null].filter(Boolean));
+}
+async function countImages() {
+  const v = f("images").value.trim();
+  onDisk = null;
+  if (v) try { const r = await api(`/api/check-path?p=${encodeURIComponent(v)}`); if (r.kind === "dir") onDisk = r.n_images; } catch {}
+  summary();
+}
+form.addEventListener("input", e => { if (e.target.name === "images") countImages(); else summary(); });
+bindPaths(form);
+countImages();
+
+setupJob({
+  step: "plant", form, validate: problems,
+  render(job, box, fresh) {
+    const o = job.outputs;
+    if (fresh) store.set({ images: o.images_dir, labels: o.labels, perturbation_log: o.perturbation_log, planted_labels: o.labels });
+    const links = o.links || {};
+    box.append(outputCard("Outputs",
+      fileList([
+        { label: "perturbed images", path: o.images_dir,
+          note: o.n_images !== undefined ? `${o.n_images} images (expected ${o.expected_images})` : "" },
+        { label: "ground truth", path: o.labels, url: links["ground truth"]?.url },
+        { label: "perturbation log", path: o.perturbation_log, url: links["perturbation log"]?.url },
+      ]),
+      el("p", { class: "muted" }, "Predictions and the audit will use the perturbed images and ground truth. The analysis will use the log."),
+      nextStep("/predict", "Next: run predictions →")));
+  },
+});
+</script>
+</body>
+</html>

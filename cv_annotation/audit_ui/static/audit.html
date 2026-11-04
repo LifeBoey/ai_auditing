@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <h1>3. Audit</h1>
+  <p class="lede">Runs every method ("black box") on every predictions file. Each method scores every image (higher =
+    more suspicious), says yes/no and gives a one-line reason. An <b>ensemble</b> then combines them into one ranking.
+    Methods built on the same model's predictions share one vote, because they share its blind spots. Runs
+    <code>run_audit.py</code>.</p>
+
+  <form id="form" class="card" autocomplete="off">
+    <h2 style="margin-top:0">Data</h2>
+    <div class="grid">
+      <label class="field"><span>Labels json</span>
+        <input type="text" name="labels" data-path="file" data-carry="labels"></label>
+      <label class="field"><span>Image folder</span>
+        <input type="text" name="images_dir" data-path="dir" data-carry="images"></label>
+    </div>
+
+    <h2>Predictions</h2>
+    <p class="hint" style="margin-top:0">Each file is one model, and one group in the ensemble.</p>
+    <div id="preds" class="checklist"></div>
+    <div class="grid" style="margin-top:8px">
+      <div class="field"><span>Find files</span>
+        <div class="inline"><input type="text" id="pattern" style="flex:1;font-family:var(--mono);font-size:13px">
+          <button type="button" id="find" class="small">Find</button></div>
+        <small>A pattern relative to <code>cv_annotation/</code>.</small></div>
+      <div class="field"><span>Add a file</span>
+        <div class="inline"><input type="text" id="addpath" style="flex:1;font-family:var(--mono);font-size:13px" placeholder="path/to/predictions_x.json">
+          <button type="button" id="add" class="small">Add</button></div></div>
+    </div>
+
+    <h2>Output</h2>
+    <div class="grid three">
+      <label class="field"><span>Prefix</span><input type="text" name="prefix" data-carry="prefix">
+        <small>Names the output folder.</small></label>
+      <label class="field"><span>Output folder (root)</span><input type="text" name="root" data-path="out">
+        <small>Also names the FiftyOne dataset. A copy of the log is written to <code>&lt;root&gt;.log</code>.</small></label>
+      <label class="field"><span>Budget</span><input type="number" name="budget" min="1" step="1" placeholder="10% of images, at least 10">
+        <small>How many images go into <code>review_list.csv</code>.</small></label>
+    </div>
+    <div class="note">Running time: cleanlab and FiftyOne are the slow steps. Expect minutes for a few hundred images and
+      much longer for thousands. You can leave this page; the run keeps going and the page reattaches when you come back.</div>
+
+    <details class="advanced" id="adv">
+      <summary>Advanced</summary>
+      <label class="check"><input type="checkbox" name="evaluate_planted" id="evaluate_planted">
+        <span><b>Evaluate planted errors</b>: test sets only. Treats <code>*_wrong</code> / <code>*_missing</code> images as
+          planted errors, reports how many are caught and writes <code>ensemble/evaluation.csv</code>. Leave off on real data.</span></label>
+      <label class="check"><input type="checkbox" name="reuse">
+        <span><b>Reuse</b>: skip methods whose output already exists, e.g. after adding a model or after a crash. Don't use it
+          after changing the labels, predictions or a method.</span></label>
+
+      <h3 class="inline" style="justify-content:space-between">Methods
+        <button type="button" id="reload-methods" class="small">Reload methods</button></h3>
+      <p class="hint" style="margin-top:0">Every <code>blackboxes/&lt;method&gt;/blackbox_config.json</code> is a method. To add
+        your own, copy <code>blackbox_template/</code> to <code>blackboxes/&lt;method&gt;/</code> and fill it in (see
+        <code>blackboxes/README.md</code>), then press Reload. No restart needed.</p>
+      <div id="methods" class="checklist"><span class="muted">Loading…</span></div>
+
+      <div class="grid" style="margin-top:12px">
+        <label class="field"><span>Weights</span><input type="text" name="weights" placeholder="cleanlab=0.5">
+          <small>e.g. <code>cleanlab=0.5,bccd_ssdlite=0</code>. 0 removes a method, a model's group (by tag) or one signal
+            (<code>fiftyone.s_possible_spurious=0</code>).</small></label>
+        <label class="field"><span>Combine</span>
+          <select name="combine"><option value="">rrf (default)</option><option>mean</option><option>max</option><option>vote</option></select>
+          <small><code>max</code> puts anything any model finds alarming at the top, for a high-recall pass.</small></label>
+        <label class="field"><span>FiftyOne dataset</span><input type="text" name="fiftyone_dataset" placeholder="the root folder's name">
+          <small>Don't share one between image collections whose file names overlap.</small></label>
+      </div>
+
+      <h3>Method arguments</h3>
+      <p class="hint" style="margin-top:0">Extra options for one method's script, e.g. fiftyone <code>--min-score 0.05</code>.
+        See that script's <code>--help</code>.</p>
+      <div id="boxargs" class="rows"></div>
+      <div class="actions" style="margin-top:8px"><button type="button" id="addbox" class="small">+ Add method arguments</button></div>
+    </details>
+
+    <div class="actions"><button type="submit" class="primary">Run audit</button></div>
+  </form>
+
+  <section id="job"></section>
+  <section id="outputs"></section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const form = document.getElementById("form");
+const s0 = store.get();
+let methodList = [];
+
+// ---- predictions checklist
+const predsBox = document.getElementById("preds");
+function addPred(path, checked = true) {
+  path = path.trim();
+  if (!path || [...predsBox.querySelectorAll("input")].some(i => i.value === path)) return;
+  predsBox.querySelector(".empty")?.remove();
+  predsBox.append(el("label", {}, el("input", { type: "checkbox", value: path, checked }), path));
+}
+function emptyPreds() {
+  if (!predsBox.children.length) predsBox.append(el("span", { class: "muted empty" }, "No predictions yet. Run step 2, or find or add files below."));
+}
+(s0.predictions || []).forEach(p => addPred(p));
+emptyPreds();
+const pattern = document.getElementById("pattern");
+pattern.value = `${(s0.pred_dir || "../DATA/prediction_jsons").replace(/[\/\\]+$/, "")}/predictions_${s0.prefix || ""}*.json`;
+document.getElementById("find").addEventListener("click", async () => {
+  try {
+    const found = await api(`/api/glob?pattern=${encodeURIComponent(pattern.value.trim())}`);
+    if (!found.length) alert("No files match " + pattern.value);
+    found.forEach(p => addPred(p, false));
+  } catch (e) { alert(e.message); }
+});
+document.getElementById("add").addEventListener("click", () => {
+  const i = document.getElementById("addpath"); addPred(i.value); i.value = "";
+});
+
+// ---- methods, from run_audit.py --list-methods --json, read fresh on every load / Reload
+const runnable = m => !m.error;
+const defaultMethods = () => methodList.filter(m => m.to_run && runnable(m)).map(m => m.method);
+async function loadMethods() {
+  const box = document.getElementById("methods");
+  // keep the user's ticks across a reload; methods that are new get their default
+  const seen = new Set(methodList.map(m => m.method));
+  const ticked = new Set([...box.querySelectorAll("input:checked")].map(i => i.value));
+  try {
+    methodList = await api("/api/methods");
+  } catch (e) { box.replaceChildren(el("div", { class: "errors" }, e.message)); return; }
+  box.replaceChildren(...methodList.map(m => el("label", { style: "font-family:inherit;font-size:14px;align-items:flex-start" },
+    el("input", { type: "checkbox", value: m.method, style: "margin-top:4px", disabled: !runnable(m),
+                  checked: runnable(m) && (seen.has(m.method) ? ticked.has(m.method) : m.to_run) }),
+    el("span", {}, el("b", {}, m.method), " ",
+      m.error ? el("span", { class: "badge bad" }, "broken config") : [
+        el("span", { class: "badge" }, m.predictions === "per_model" ? "per model" : "no model"),
+        m.weight !== 1 ? el("span", { class: "badge" }, "weight " + m.weight) : null,
+        !m.to_run ? el("span", { class: "badge warn" }, "experimental, off by default") : null,
+        seen.size && !seen.has(m.method) ? el("span", { class: "badge ok" }, "new") : null],
+      el("div", { class: "hint" }, m.error || m.description || el("code", {}, m.config))))));
+  if (!methodList.length) box.replaceChildren(el("span", { class: "muted" }, "No methods in blackboxes/."));
+  document.querySelectorAll("#boxargs select").forEach(fillMethods);
+}
+loadMethods();
+document.getElementById("reload-methods").addEventListener("click", loadMethods);
+
+function fillMethods(sel) {
+  const v = sel.value || sel.dataset.value;
+  sel.replaceChildren(...methodList.filter(runnable).map(m => el("option", { value: m.method }, m.method)));
+  if (v) sel.value = v;
+}
+function addBox(b = {}) {
+  const sel = el("select", { "data-value": b.method || "" });
+  fillMethods(sel);
+  const args = el("input", { type: "text", value: b.args || "", placeholder: "--min-score 0.05", style: "font-family:var(--mono);font-size:13px" });
+  const row = el("div", { class: "row" }, el("div", { class: "grid", style: "grid-template-columns:180px 1fr auto;align-items:center" },
+    sel, args, el("button", { type: "button", class: "small", onclick: () => row.remove() }, "Remove")));
+  document.getElementById("boxargs").append(row);
+}
+document.getElementById("addbox").addEventListener("click", () => addBox());
+
+// ---- defaults
+prefill(form);
+const evalBox = document.getElementById("evaluate_planted");
+// on by default only when auditing the labels step 1 wrote
+evalBox.checked = !!s0.perturbation_log && s0.planted_labels === form.elements.labels.value.trim();
+if (evalBox.checked) document.getElementById("adv").open = true;
+function rootDefault() {
+  const p = form.elements.prefix.value.trim();
+  const labels = form.elements.labels.value.trim().split(/[\/\\]/).pop().replace(/\.json$/i, "");
+  form.elements.root.placeholder = p ? `audit_${p}` : labels ? `audit_${labels}` : "audit_<prefix>";
+}
+form.addEventListener("input", rootDefault);
+rootDefault();
+bindPaths(form);
+
+function collect() {
+  const v = formValues(form);
+  v.predictions = [...predsBox.querySelectorAll("input:checked")].map(i => i.value);
+  const picked = [...document.querySelectorAll("#methods input:checked")].map(i => i.value);
+  const dflt = defaultMethods();
+  // only pass --methods when the choice differs from run_audit.py's own default
+  v.methods = picked.length === dflt.length && picked.every(m => dflt.includes(m)) ? [] : picked;
+  v.box_args = [...document.querySelectorAll("#boxargs .row")].map(r => ({
+    method: r.querySelector("select").value, args: r.querySelector("input").value }));
+  return v;
+}
+
+const REASON = /_reason$/;
+setupJob({
+  step: "audit", form, collect,
+  validate() {
+    const out = [];
+    if (!form.elements.labels.value.trim()) out.push("Labels json is required");
+    if (!form.elements.images_dir.value.trim()) out.push("Image folder is required");
+    const v = collect();
+    const perModel = methodList.filter(m => m.predictions === "per_model").map(m => m.method);
+    const picked = v.methods.length ? v.methods : defaultMethods();
+    if (!picked.length) out.push("Pick at least one method");
+    if (!v.predictions.length && picked.some(m => perModel.includes(m)))
+      out.push("Tick at least one predictions file (the per-model methods need one)");
+    return out;
+  },
+  async render(job, box, fresh) {
+    const o = job.outputs, links = o.links || {};
+    if (fresh) store.set({ root: o.root, labels: o.labels, images: o.images_dir, predictions: o.predictions, prefix: o.prefix || s0.prefix });
+    const card = outputCard("Outputs",
+      fileList(["review_list.csv", "all_ranked.csv", "method_correlation.csv", "evaluation.csv", "audit log"]
+        .filter(k => links[k]).map(k => ({ label: k, ...links[k] }))),
+      el("p", { class: "hint" }, "Per-box detail, for fixing: ", el("code", {}, `${o.root}/work/flags_<tag>/flagged_boxes.csv`),
+        " and ", el("code", {}, `${o.root}/work/cleanlab_<tag>_ann/box_issues.csv`), "."));
+    box.append(card);
+    if (links["review_list.csv"]) {
+      try {
+        const t = await api(`/api/csv?p=${encodeURIComponent(links["review_list.csv"].path)}&n=20`);
+        const methods = t.columns.filter(c => REASON.test(c)).map(c => c.replace(REASON, ""));
+        card.append(el("h3", {}, "Top of the review list"),
+          table(["rank", "file_name", "final", "n_flagged", "reasons"], t.rows, {
+            numeric: ["rank", "final", "n_flagged"], cls: { reasons: "reasons" },
+            labels: { file_name: "image", final: "score", n_flagged: "flagged by" },
+            cell: (c, r) => c === "reasons"
+              ? methods.filter(m => r[m + "_reason"]).map(m => el("div", {}, el("b", {}, m + ": "), r[m + "_reason"]))
+              : c === "file_name" ? (r.file_name || r.file_path) : r[c],
+          }));
+      } catch { /* the links are enough */ }
+    }
+    if (links["evaluation.csv"]) {
+      try {
+        const t = await api(`/api/csv?p=${encodeURIComponent(links["evaluation.csv"].path)}&n=50`);
+        card.append(el("h3", {}, "Planted errors caught (evaluation.csv)"),
+          table(t.columns, t.rows, { numeric: t.columns.slice(1) }),
+          el("p", { class: "hint" }, "topK: planted images in the top K of the ranking. auc: 0.5 is chance, 1 is perfect. The \"without <group>\" rows show what each model adds."));
+      } catch { /* ignore */ }
+    }
+    card.append(nextStep("/review", "Next: build the review page →"));
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "source_csv": "nsc_noisy.csv",
+  "output_csv": "nscp_noisy2.csv",
+  "key_csv": "planted_errors_key_nscp_noisy2.csv",
+  "num_errors": 20,
+  "num_edits": 2,
+  "seed": 20,
+  "error_types": ["swap", "random_words", "substitute", "delete", "insert"]
+}
