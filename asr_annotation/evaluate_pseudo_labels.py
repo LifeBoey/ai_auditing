@@ -36,8 +36,8 @@ import csv
 import argparse
 from pathlib import Path
 
-from detect_label_errors import NORMALIZERS, read_annotations, word_errors
-from pseudo_label import write_csv
+from detect_label_errors import NORMALIZER_CHOICES, make_normalizer, read_annotations, word_errors
+from pseudo_label import build_settings, write_csv
 
 GROUPS = ["auto", "auto, corrected", "human: review", "human: transcribe",
           "autocompleted: review", "autocompleted: transcribe",
@@ -91,10 +91,16 @@ def fmt_wer(rows, key):
     return f"{wer(rows, key):.2%}" if rows else "–"
 
 
-def evaluate(output_dir, true_labels, normalizer="whisper", output_csv=None, show=10):
-    """Print the report; optionally write one row per utterance to output_csv."""
-    norm = NORMALIZERS[normalizer]()
+def evaluate(output_dir, true_labels, normalizer="auto", output_csv=None, show=10,
+             language=None):
+    """
+    Print the report; optionally write one row per utterance to output_csv.
+    language: the audio's language (default: the one the build was made for).
+    """
     out = Path(output_dir)
+    if language is None:
+        language = build_settings(out).get("language", "en")
+    norm = make_normalizer(normalizer, language)
     build = load_build(out)
     final = read_annotations(out / "final_labels.csv")
     truth = read_annotations(true_labels)
@@ -160,8 +166,11 @@ def parse_args():
                         help="The --output-dir of `pseudo_label.py build` and `merge`.")
     parser.add_argument("--true-labels", required=True,
                         help="CSV of true labels (file_name,annotation).")
-    parser.add_argument("--normalizer", default="whisper", choices=sorted(NORMALIZERS),
-                        help="Text normalization before scoring (default: whisper).")
+    parser.add_argument("--normalizer", default="auto", choices=NORMALIZER_CHOICES,
+                        help="Text normalization before scoring (default: auto = whisper for "
+                             "English, unicode for other languages).")
+    parser.add_argument("--language", default=None,
+                        help="Language of the audio (default: the one given to build).")
     parser.add_argument("--output-csv", default=None,
                         help="Optional CSV with one row per utterance (group, errors, labels).")
     parser.add_argument("--show", type=int, default=10,
@@ -171,4 +180,5 @@ def parse_args():
 
 if __name__ == "__main__":
     args = parse_args()
-    evaluate(args.output_dir, args.true_labels, args.normalizer, args.output_csv, args.show)
+    evaluate(args.output_dir, args.true_labels, args.normalizer, args.output_csv, args.show,
+             args.language)

@@ -32,7 +32,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 from detect_label_errors import (
-    METRICS, NORMALIZERS, default_threshold, read_annotations, score_utterance,
+    METRICS, NORMALIZER_CHOICES, default_threshold, make_normalizer, read_annotations, score_utterance,
 )
 
 THRESHOLDS = [round(0.05 * i, 2) for i in range(21)]
@@ -51,10 +51,9 @@ SERIES = [  # (key, label, color, marker)
 ]
 
 
-def score_all(ground_truth_csv, transcript_csvs, normalizer="whisper"):
+def score_all(ground_truth_csv, transcript_csvs, normalizer="auto", language="en"):
     """Score every annotation like detect_label_errors, without writing or flagging."""
-    if isinstance(normalizer, str):
-        normalizer = NORMALIZERS[normalizer]()
+    normalizer = make_normalizer(normalizer, language)
 
     ground_truth = read_annotations(ground_truth_csv)
     models = {Path(p).stem: read_annotations(p) for p in transcript_csvs}
@@ -154,7 +153,8 @@ def draw(curves, title, output_png):
 
 
 def draw_precision_recall_curves(ground_truth_csv, transcript_csvs, planted_key_csv,
-                                 output_png, output_csv, normalizer="whisper", title=None):
+                                 output_png, output_csv, normalizer="auto", title=None,
+                                 language="en"):
     """
     Score the annotations, sweep every metric over its threshold range against
     the planted key, and write the curves to output_png and output_csv. `title`
@@ -163,7 +163,7 @@ def draw_precision_recall_curves(ground_truth_csv, transcript_csvs, planted_key_
     Returns:
         dict: metric -> {"points", "best", "default", "default_threshold"}
     """
-    rows = score_all(ground_truth_csv, transcript_csvs, normalizer)
+    rows = score_all(ground_truth_csv, transcript_csvs, normalizer, language)
     with open(planted_key_csv, newline="", encoding="utf-8") as fh:
         key = {r["file_name"] for r in csv.DictReader(fh)}
     planted = key & {r["file_name"] for r in rows}
@@ -220,8 +220,11 @@ def parse_args():
                         help="planted_errors_key.csv from make_planted_errors.py.")
     parser.add_argument("--output-png", default="precision_recall_curves.png")
     parser.add_argument("--output-csv", default="precision_recall_points.csv")
-    parser.add_argument("--normalizer", default="whisper", choices=sorted(NORMALIZERS),
-                        help="Text normalization before scoring (default: whisper).")
+    parser.add_argument("--normalizer", default="auto", choices=NORMALIZER_CHOICES,
+                        help="Text normalization before scoring (default: auto = whisper for "
+                             "English, unicode for other languages).")
+    parser.add_argument("--language", default="en",
+                        help="Language of the audio, e.g. en or zh; empty if unknown.")
     parser.add_argument("--title", default=None,
                         help="Name of the run shown on the chart (default: the "
                              "ground-truth file name).")
@@ -237,5 +240,6 @@ if __name__ == "__main__":
         output_png=args.output_png,
         output_csv=args.output_csv,
         normalizer=args.normalizer,
+        language=args.language,
         title=args.title,
     )

@@ -6,9 +6,11 @@ Input:
     <output-dir>/utterances.csv   from `pseudo_label.py build` (every row, its
                                   tier and each model's transcript)
     audio dir                     folder containing the audio (searched recursively)
+                                  or an s3://bucket/prefix/ (audio_source.py)
 
-The page lists the review and transcribe rows (the queue), then, optionally, the
-auto rows for spot-checking. Each card has an audio player and the ROVER draft,
+The page lists the review and transcribe rows (the queue), with the auto rows build
+picked for a spot check (--spot-check) spread through it, then, optionally, the other
+auto rows. Each card has an audio player and the ROVER draft,
 where every run of words the models did not all agree on is one clickable
 phrase: its options are each model's reading of that stretch, with the ROVER
 vote preselected. Phrases with less agreement than build's --min-agreement are
@@ -27,6 +29,8 @@ Usage:
 
 By default the page links to the audio files by relative path, so keep the HTML
 where it was written (or pass --embed-audio for one large but portable file).
+For S3 audio it links to presigned URLs (valid 7 days), or with --s3-links proxy
+to the web app's /s3/ route (only plays when opened through the web app).
 """
 
 import csv
@@ -34,9 +38,9 @@ import json
 import argparse
 from pathlib import Path
 
-from detect_label_errors import rover_slots, vote, word_errors
-from pseudo_label import librispeech_style, is_contested
-from review_label_errors import find_audio, audio_src
+from detect_label_errors import join_tokens, rover_slots, vote, word_errors
+from pseudo_label import build_settings, is_contested, label_style
+from review_label_errors import S3_LINK_MODES, audio_src, find_audio, s3_links_note
 
 
 def vote_order(hyps):
@@ -61,10 +65,10 @@ def draft_parts(hyps, names, min_agreement):
     def flush():
         if not run:
             return
-        winner = " ".join(w for w in (vote(s)[0] for s in run) if w)
+        winner = join_tokens([w for w in (vote(s)[0] for s in run) if w])
         readings = {}
         for i, name in enumerate(voters):
-            readings.setdefault(" ".join(s[i] for s in run if s[i]), []).append(name)
+            readings.setdefault(join_tokens([s[i] for s in run if s[i]]), []).append(name)
         options = [{"text": winner, "models": readings.pop(winner, [])}]
         options += [{"text": t, "models": m} for t, m in readings.items()]
         parts.append({"options": options,
@@ -78,35 +82,37 @@ def draft_parts(hyps, names, min_agreement):
             continue
         flush()
         if parts and isinstance(parts[-1], str):
-            parts[-1] += " " + word
+            parts[-1] = join_tokens([parts[-1], word])
         else:
             parts.append(word)
     flush()
     return parts
 
 
-def build_items(rows, audio_files, html_dir, embed):
+def build_items(rows, audio_files, html_dir, embed, s3_links="presigned", language="en"):
     model_cols = [c for c in rows[0] if c.startswith("model_")]
     names = [c[len("model_"):] for c in model_cols]
     items, missing_audio = [], 0
     for row in rows:
-        hyps = [librispeech_style(row[c]).split() for c in model_cols]
+        hyps = [label_style(row[c], language).split() for c in model_cols]
         path = audio_files.get(row["file_name"])
         if path is None:
             missing_audio += 1
         items.append({
             "file": row["file_name"],
             "tier": row["tier"],
+            "spot": row.get("spot_check") == "1",
             "contested": int(row["num_contested"]),
             "label": row["label"],
-            "audio": audio_src(path, html_dir, embed) if path else None,
+            "audio": audio_src(path, html_dir, embed, s3_links) if path else None,
             "parts": draft_parts(hyps, names, float(row.get("min_agreement") or 1.0)),
             "models": [{"name": n, "text": row[c]} for n, c in zip(names, model_cols)],
         })
     return items, missing_audio
 
 
-def build_annotation_page(output_dir, audio_dir, output_html=None, embed_audio=False):
+def build_annotation_page(output_dir, audio_dir, output_html=None, embed_audio=False,
+                          s3_links="presigned"):
     """Write the annotation page for <output_dir>/utterances.csv."""
     out = Path(output_dir)
     with open(out / "utterances.csv", newline="", encoding="utf-8") as fh:
@@ -117,7 +123,8 @@ def build_annotation_page(output_dir, audio_dir, output_html=None, embed_audio=F
     output_html = Path(output_html) if output_html else out / "annotation.html"
     output_html.parent.mkdir(parents=True, exist_ok=True)
     items, missing_audio = build_items(rows, find_audio(audio_dir),
-                                       output_html.parent.resolve(), embed_audio)
+                                       output_html.parent.resolve(), embed_audio, s3_links,
+                                       build_settings(out).get("language", "en"))
 
     data = {
         "title": out.resolve().name,
@@ -129,10 +136,14 @@ def build_annotation_page(output_dir, audio_dir, output_html=None, embed_audio=F
     output_html.write_text(HTML_TEMPLATE.replace("__DATA__", payload), encoding="utf-8")
 
     queue = sum(i["tier"] != "auto" for i in items)
-    print(f"Wrote {output_html} ({queue} queue rows, {len(items) - queue} auto rows "
-          f"to spot-check)")
+    spot = sum(i["spot"] for i in items)
+    print(f"Wrote {output_html} ({queue} queue rows, {spot} spot checks, "
+          f"{len(items) - queue - spot} other auto rows)")
     if missing_audio:
         print(f"Warning: no audio found under {audio_dir} for {missing_audio} files")
+    note = s3_links_note(audio_dir, embed_audio, s3_links)
+    if note:
+        print(note)
 
 
 HTML_TEMPLATE = r"""<!doctype html>
@@ -185,6 +196,7 @@ main { max-width: 1000px; margin: 16px auto; padding: 0 16px 80px; }
 .badge.review { background: var(--accent-bg); color: var(--accent); }
 .badge.transcribe { background: var(--bad-bg); color: var(--bad); }
 .badge.auto { background: var(--good-bg); color: var(--good); }
+.badge.spot { background: var(--soft); color: var(--text); border: 1px dashed var(--muted); }
 .contested { color: var(--muted); font-size: 13px; }
 audio { width: 100%; max-width: 440px; height: 36px; margin-left: auto; }
 .noaudio { margin-left: auto; color: var(--bad); font-size: 13px; }
@@ -219,10 +231,11 @@ details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-
   <div class="bar">
     <h1>Annotation queue</h1>
     <label>Show <select id="filter">
-      <option value="queue">queue (review + transcribe)</option>
+      <option value="queue">queue (review + transcribe + spot checks)</option>
       <option value="review">review only</option>
       <option value="transcribe">transcribe only</option>
-      <option value="auto">auto labels (spot-check)</option>
+      <option value="spot">spot checks only</option>
+      <option value="auto">auto labels (all)</option>
       <option value="all">everything</option>
     </select></label>
     <label><input type="checkbox" id="todo"> not yet submitted</label>
@@ -250,7 +263,11 @@ function save() { try { localStorage.setItem(DATA.storageKey, JSON.stringify(sta
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9' ]/g, " ").split(/\s+/).filter(Boolean).join(" ");
+// Scripts written without spaces (Chinese, Japanese, Thai, ...): no space between their characters
+const NS_GAP = /([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]) (?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}])/gu;
+const tidy = s => s.replace(NS_GAP, "$1");
+const norm = s => tidy(String(s || "").toUpperCase().replace(/[^\p{L}\p{M}\p{N}' ]/gu, " ").split(/\s+/).filter(Boolean).join(" "));
+const inQueue = it => it.tier !== "auto" || it.spot;
 
 function st(file) {
   const it = BY_FILE[file];
@@ -258,8 +275,8 @@ function st(file) {
   return state[file];
 }
 function assembled(it, choices) {
-  return it.parts.map((p, i) => typeof p === "string" ? p : p.options[choices[i] || 0].text)
-    .filter(Boolean).join(" ");
+  return tidy(it.parts.map((p, i) => typeof p === "string" ? p : p.options[choices[i] || 0].text)
+    .filter(Boolean).join(" "));
 }
 function currentText(it) {
   const s = st(it.file);
@@ -278,7 +295,7 @@ function card(it, rank) {
   return `<section class="card ${s.submitted ? "done" : ""}" data-file="${esc(it.file)}">
   <div class="top">
     <span class="rank">#${rank}</span><span class="fname">${esc(it.file)}</span>
-    <span class="badge ${it.tier}">${it.tier}</span>
+    <span class="badge ${it.tier}">${it.tier}</span>${it.spot ? '<span class="badge spot" title="The models agreed on this clip. It is checked by a person to measure how accurate the automatic labels are.">spot check</span>' : ""}
     <span class="contested">${it.contested} contested word${it.contested === 1 ? "" : "s"}</span>
     ${it.audio ? `<audio controls preload="none" src="${esc(it.audio)}"></audio>` : '<span class="noaudio">audio not found</span>'}
   </div>
@@ -294,7 +311,8 @@ function card(it, rank) {
 }
 function status(it) {
   const s = state[it.file];
-  if (!s || !s.submitted) return it.tier === "auto" ? "accepted automatically; submit only to confirm or correct" : "";
+  if (!s || !s.submitted) return it.spot ? "spot check: the models agreed; correct it if it is wrong, then submit"
+    : it.tier === "auto" ? "accepted automatically; submit only to confirm or correct" : "";
   if (it.tier === "auto") return norm(s.text) === norm(it.label) ? "checked, unchanged" : "corrected";
   return s.edited ? "submitted (typed)" : "submitted";
 }
@@ -303,23 +321,26 @@ let visible = [], current = -1;
 function render() {
   const filter = $("#filter").value, todo = $("#todo").checked;
   visible = ITEMS.filter(it => {
-    if (filter === "queue" && it.tier === "auto") return false;
+    if (filter === "queue" && !inQueue(it)) return false;
+    if (filter === "spot" && !it.spot) return false;
     if (["review", "transcribe", "auto"].includes(filter) && it.tier !== filter) return false;
     return !(todo && state[it.file] && state[it.file].submitted);
   });
-  const nAuto = ITEMS.filter(it => it.tier === "auto").length;
+  const nAuto = ITEMS.filter(it => it.tier === "auto" && !it.spot).length;
   $("#list").innerHTML = (visible.length ? visible.map((it, i) => card(it, i + 1)).join("")
     : '<div class="empty">Nothing to show.</div>')
-    + (filter === "queue" && nAuto ? `<div class="more"><button id="toAuto">Optional: spot-check the ${nAuto} auto labels</button></div>` : "");
+    + (filter === "queue" && nAuto ? `<div class="more"><button id="toAuto">Optional: look through the ${nAuto} other auto labels</button></div>` : "");
   current = -1;
   stats();
 }
 function stats() {
-  const queue = ITEMS.filter(it => it.tier !== "auto"), auto = ITEMS.filter(it => it.tier === "auto");
+  const queue = ITEMS.filter(inQueue), auto = ITEMS.filter(it => it.tier === "auto");
   const done = queue.filter(it => state[it.file] && state[it.file].submitted).length;
   const checked = auto.filter(it => state[it.file] && state[it.file].submitted);
   const corrected = checked.filter(it => norm(state[it.file].text) !== norm(it.label)).length;
-  $("#stats").textContent = `${done} / ${queue.length} queue rows submitted · ${checked.length} auto rows checked (${corrected} corrected)`;
+  const nSpot = auto.filter(it => it.spot).length;
+  $("#stats").textContent = `${done} / ${queue.length} queue rows submitted`
+    + (nSpot ? ` (${nSpot} are spot checks)` : "") + ` · ${checked.length} auto rows checked (${corrected} corrected)`;
   $("#progress").style.width = `${queue.length ? 100 * done / queue.length : 100}%`;
 }
 function refresh(cardEl) {
@@ -427,9 +448,11 @@ async function saveToServer() {
 window.annotationQueue = {
   saveToServer,
   counts: () => {
-    const queue = ITEMS.filter(it => it.tier !== "auto");
+    const queue = ITEMS.filter(it => it.tier !== "auto"), spot = ITEMS.filter(it => it.spot);
+    const sub = it => state[it.file] && state[it.file].submitted;
     return {queue: queue.length,
-            submitted: queue.filter(it => state[it.file] && state[it.file].submitted).length,
+            submitted: queue.filter(sub).length,
+            spot: spot.length, spot_done: spot.filter(sub).length,
             exported: ITEMS.filter(it => state[it.file] && state[it.file].submitted).length};
   },
 };
@@ -498,13 +521,18 @@ def main():
     parser.add_argument("--output-dir", default="pseudo_labels",
                         help="The --output-dir given to `pseudo_label.py build`.")
     parser.add_argument("--audio-dir", required=True,
-                        help="Folder with the audio files (searched recursively).")
+                        help="Folder with the audio files (searched recursively), or "
+                             "s3://bucket/prefix/, or clearml://<dataset id>[/folder].")
     parser.add_argument("--output-html", default=None,
                         help="Where to write the page (default: <output-dir>/annotation.html).")
     parser.add_argument("--embed-audio", action="store_true",
                         help="Embed the audio in the HTML (large, but portable).")
+    parser.add_argument("--s3-links", choices=S3_LINK_MODES, default="presigned",
+                        help="S3 audio only: presigned URLs (valid 7 days, play anywhere that "
+                             "reaches the endpoint) or proxy (/s3/... through the web app).")
     args = parser.parse_args()
-    build_annotation_page(args.output_dir, args.audio_dir, args.output_html, args.embed_audio)
+    build_annotation_page(args.output_dir, args.audio_dir, args.output_html, args.embed_audio,
+                          args.s3_links)
 
 
 if __name__ == "__main__":

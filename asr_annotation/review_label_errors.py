@@ -4,7 +4,8 @@ Build an HTML page for a human to review the output of detect_label_errors.py.
 Inputs:
     scores CSV             label_error_scores.csv from detect_label_errors.py
     ground-truth CSV       file_name,annotation   (the annotations under audit)
-    audio dir              folder containing the audio (searched recursively)
+    audio dir              folder containing the audio (searched recursively), or
+                           an s3://bucket/prefix/ on MinIO (see audio_source.py)
     transcript CSVs        optional, file_name,annotation per model, to show
                            every model's own transcript next to the ROVER one
 
@@ -23,20 +24,23 @@ Usage:
 
 By default the page links to the audio files by relative path, so keep the HTML
 where it was written (or pass --embed-audio to put the audio inside the HTML,
-which makes one large but portable file).
+which makes one large but portable file). For S3 audio the page links to
+presigned URLs (valid 7 days), or with --s3-links proxy to the web app's /s3/
+route, which only plays when the page is opened through the web app.
 """
 
-import os
 import re
+import unicodedata
 import csv
 import json
-import base64
 import argparse
 import difflib
-import mimetypes
 from pathlib import Path
 
-AUDIO_EXTS = {".flac", ".wav", ".mp3", ".ogg", ".m4a", ".opus"}
+# find_audio / audio_src live in audio_source.py (local folders and s3:// prefixes);
+# re-exported here for annotate_queue.py and review_translation_errors.py.
+from audio_source import S3_LINK_MODES, audio_src, find_audio, s3_links_note  # noqa: F401
+
 # Score columns shown on every card, in this order, with a short description.
 METRIC_COLUMNS = [
     ("confident_error_rate", "confident_errors / annotation words"),
@@ -67,27 +71,10 @@ def to_number(value):
     return int(number) if number.is_integer() and "." not in str(value) else number
 
 
-def find_audio(audio_dir):
-    """Map file name -> path for every audio file under audio_dir."""
-    found = {}
-    for path in Path(audio_dir).rglob("*"):
-        if path.suffix.lower() in AUDIO_EXTS:
-            found.setdefault(path.name, path)
-    return found
-
-
-def audio_src(path, html_dir, embed):
-    if embed:
-        mime = mimetypes.guess_type(path.name)[0] or "audio/flac"
-        return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode()}"
-    try:
-        return Path(os.path.relpath(path.resolve(), html_dir)).as_posix()
-    except ValueError:  # different drive on Windows
-        return path.resolve().as_uri()
-
-
 def word_key(word):
-    return re.sub(r"[^a-z0-9']", "", word.lower())
+    """A word for matching: lowercase letters (any script), marks, digits and apostrophes."""
+    return "".join(ch for ch in word.casefold()
+                   if ch == "'" or unicodedata.category(ch)[0] in "LMN")
 
 
 def word_diff(reference, hypothesis):
@@ -106,7 +93,8 @@ def word_diff(reference, hypothesis):
     return ref_out, hyp_out
 
 
-def build_items(scores, ground_truth, model_transcripts, audio_files, html_dir, embed):
+def build_items(scores, ground_truth, model_transcripts, audio_files, html_dir, embed,
+                s3_links="presigned"):
     items, missing_audio, gt_mismatch = [], 0, 0
     model_names = sorted({c[len("wer_"):] for c in scores[0] if c.startswith("wer_")}
                          | set(model_transcripts))
@@ -134,7 +122,7 @@ def build_items(scores, ground_truth, model_transcripts, audio_files, html_dir, 
             missing_audio += 1
         items.append({
             "file": name,
-            "audio": audio_src(path, html_dir, embed) if path else None,
+            "audio": audio_src(path, html_dir, embed, s3_links) if path else None,
             "gt": gt_tokens,
             "pred": pred_tokens,
             "suspect": row.get("suspect_words", "").split(),
@@ -148,17 +136,18 @@ def build_items(scores, ground_truth, model_transcripts, audio_files, html_dir, 
 
 
 def build_review_page(scores_csv, ground_truth_csv, audio_dir, output_html,
-                      transcript_csvs=(), embed_audio=False):
+                      transcript_csvs=(), embed_audio=False, s3_links="presigned"):
     """
     Write a self-contained HTML review page for every row of scores_csv.
 
     Args:
         scores_csv: label_error_scores.csv from detect_label_errors.py.
         ground_truth_csv: CSV (file_name,annotation) of the annotations under audit.
-        audio_dir: Folder searched recursively for the audio files.
+        audio_dir: Folder (or s3:// prefix) searched recursively for the audio files.
         output_html: Where the page is written.
         transcript_csvs: Optional per-model transcript CSVs (named by file stem).
         embed_audio: Embed the audio as base64 instead of linking to it.
+        s3_links: For S3 audio, "presigned" URLs or "proxy" (/s3/... via the web app).
     """
     scores = read_csv(scores_csv)
     if not scores:
@@ -171,7 +160,7 @@ def build_review_page(scores_csv, ground_truth_csv, audio_dir, output_html,
     output_html.parent.mkdir(parents=True, exist_ok=True)
     items, missing_audio, gt_mismatch = build_items(
         scores, ground_truth, model_transcripts, find_audio(audio_dir),
-        output_html.parent.resolve(), embed_audio)
+        output_html.parent.resolve(), embed_audio, s3_links)
 
     data = {
         "title": Path(scores_csv).name,
@@ -187,6 +176,9 @@ def build_review_page(scores_csv, ground_truth_csv, audio_dir, output_html,
           f"{sum(i['flagged'] for i in items)} flagged)")
     if missing_audio:
         print(f"Warning: no audio found under {audio_dir} for {missing_audio} files")
+    note = s3_links_note(audio_dir, embed_audio, s3_links)
+    if note:
+        print(note)
     if gt_mismatch:
         print(f"Warning: {gt_mismatch} annotations in {ground_truth_csv} differ from "
               f"those in {scores_csv}; showing the ground-truth CSV's version")
@@ -446,12 +438,16 @@ def main():
     parser.add_argument("--scores-csv", default="label_error_scores.csv")
     parser.add_argument("--ground-truth-csv", required=True)
     parser.add_argument("--audio-dir", required=True,
-                        help="Folder with the audio files (searched recursively).")
+                        help="Folder with the audio files (searched recursively), or "
+                             "s3://bucket/prefix/, or clearml://<dataset id>[/folder].")
     parser.add_argument("--transcripts", nargs="*", default=[],
                         help="Optional per-model transcript CSVs to show each model's output.")
     parser.add_argument("--output-html", default="label_error_review.html")
     parser.add_argument("--embed-audio", action="store_true",
                         help="Embed audio in the HTML (portable, but large).")
+    parser.add_argument("--s3-links", choices=S3_LINK_MODES, default="presigned",
+                        help="S3 audio only: presigned URLs (valid 7 days, play anywhere that "
+                             "reaches the endpoint) or proxy (/s3/... through the web app).")
     args = parser.parse_args()
     build_review_page(
         scores_csv=args.scores_csv,
@@ -460,6 +456,7 @@ def main():
         output_html=args.output_html,
         transcript_csvs=args.transcripts,
         embed_audio=args.embed_audio,
+        s3_links=args.s3_links,
     )
 
 

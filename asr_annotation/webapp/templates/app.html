@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASR annotation</title>
+<link rel="stylesheet" href="/static/app.css?v={{ v }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" data-link>ASR annotation</a>
+  <nav>
+    <a href="/" data-link data-nav="home">Home</a>
+    <a href="/transcripts" data-link data-nav="transcripts">Transcripts</a>
+    <a href="/datasets" data-link data-nav="datasets">Datasets</a>
+    <a href="/connections" data-link data-nav="connections">Connections</a>
+  </nav>
+  <span class="grow"></span>
+  <a class="running" id="running" hidden data-link></a>
+  <label class="devswitch" title="Show commands, logs, file paths and the calibration job">
+    <input type="checkbox" id="devToggle"><span class="track"><span class="thumb"></span></span>
+    <span>Developer</span>
+  </label>
+</header>
+<main id="view"><p class="muted pad">Loading…</p></main>
+<div id="toast" class="toast" hidden></div>
+<dialog id="modal"></dialog>
+<script src="/static/app.js?v={{ v }}"></script>
+</body>
+</html>

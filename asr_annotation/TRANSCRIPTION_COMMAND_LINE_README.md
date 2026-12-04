@@ -34,8 +34,52 @@ $PY transcribe.py --model openai/whisper-large-v3-turbo \
     --language en --chunk-length-s 30
 ```
 
-- **The model name decides where it runs:** any Hugging Face model id or local model folder runs on your GPU. A URL (`http://...`) sends the audio to a model server instead.
+- **The model name decides where it runs:** any Hugging Face model id or local model folder runs on your GPU. A URL (`http://...`) sends the audio to a model server instead (see [Model servers](#model-servers)).
 - **Use at least 3 models,** so that votes can break ties.
+- **`<AUDIO_DIR>` can be local or on MinIO:** a folder such as `../DATA/nsc_test`, or an S3 prefix such as `s3://audio-datasets/nsc_test/` (see [Audio on MinIO](#audio-on-minio)).
+
+### Audio on MinIO
+
+Every `--audio-dir` (`transcribe.py`, `translate.py`, `review_label_errors.py`, `annotate_queue.py`, `review_translation_errors.py`) also takes `s3://<bucket>/<prefix>/`. The audio is streamed into memory, and nothing is downloaded to disk. The MinIO server and its `audio-datasets` bucket (`nsc_test/`, `nsc_noisy/`, `nscp_noisy/`) are in `../DATA/hosting` (`docker compose up -d` there).
+
+Set the credentials once per shell (the MinIO root user from `../DATA/hosting/docker-compose.yml`). The endpoint defaults to `http://localhost:9000`:
+```bash
+export AWS_ACCESS_KEY_ID=minioadmin AWS_SECRET_ACCESS_KEY=change-this-password
+export AWS_ENDPOINT_URL_S3=http://localhost:9000   # only if MinIO is elsewhere
+```
+
+```bash
+$PY transcribe.py --model http://localhost:7001 \
+    --audio-dir s3://audio-datasets/nsc_test/ --output-csv transcripts/nsc_test_wav2vec2_large.csv
+```
+
+- **Only the audio comes from MinIO.** The CSVs (annotations, transcripts, scores, labels) stay local files.
+- **The same audio gives the same transcripts:** on NSC clean, every transcript from MinIO matched the local-folder run exactly.
+- **Review and annotation pages** need a link the browser can play. With S3 audio they choose one with `--s3-links`:
+  - `presigned` (default): signed links straight to MinIO, valid for **7 days** (the S3 maximum). The page works anywhere the browser can reach MinIO, so rebuild it after a week.
+  - `proxy`: links to the web app's `/s3/...` route, which fetches the audio from MinIO. They never expire, but only play when the page is opened through the web app.
+  - `--embed-audio` still works, and puts the audio inside the page (NSC: about 70 MB).
+
+### Model servers
+
+`./start_model_servers.sh` serves the three models above, one per port, with `model_server.py`. Each takes about a minute to load, and all three together use about 6 GB of GPU memory:
+
+| Port | Model | Settings |
+|---|---|---|
+| 7001 | `facebook/wav2vec2-large-960h-lv60-self` | fp16 |
+| 7002 | `facebook/hubert-large-ls960-ft` | fp16 |
+| 7003 | `openai/whisper-large-v3-turbo` | fp16, `--language en`, `--chunk-length-s 30` |
+
+```bash
+HF_HUB_OFFLINE=1 PY=$PY ./start_model_servers.sh   # start (logs in model_servers/)
+./start_model_servers.sh status                    # up / loading / down per port
+./start_model_servers.sh stop
+```
+
+- **Use one with `--model http://localhost:<port>`.** The server applies its own settings, so `--device`, `--fp16`, `--language` and `--chunk-length-s` are ignored for it. The transcripts are identical to running the model locally with the settings above.
+- **They listen on `127.0.0.1` only** and have no authentication. Set `HOST=0.0.0.0` to reach them from other machines.
+- **To serve another model,** set `ASR_MODEL` (and optionally `ASR_LANGUAGE`, `ASR_CHUNK_LENGTH_S`, `ASR_FP16`, `ASR_BATCH_SIZE`) and run `$PY -m uvicorn model_server:app --port <port>`.
+- **API** (the one `transcribe.py` sends): `GET /health`; `POST /predict` with an `.npz` of `audio_0, audio_1, …` (16 kHz float32) and `sampling_rate`, returning `{"predictions": [...]}`.
 
 ## Job A1: annotation audit
 
@@ -225,7 +269,7 @@ $PY evaluate_pseudo_labels.py --output-dir pseudo_labels --true-labels <TRUE_LAB
 
 ## Web app
 
-The same two jobs as a local website: each step is a form over the script's flags, shows the terminal command above, runs it, streams its log, and embeds what it wrote (review and annotation pages, PR charts, CSV previews). Start it from `asr_annotation`, with the same `$PY`:
+The same jobs as a local website for people who don't use the terminal: pick a job and a dataset, and it walks you through the steps. Start it from `asr_annotation`, with the same `$PY`:
 
 ```bash
 $PY -m pip install fastapi uvicorn jinja2   # once, if missing
@@ -234,28 +278,42 @@ $PY -m uvicorn webapp.app:app --host 127.0.0.1 --port 8000
 
 Then open `http://localhost:8000` (also from the Windows browser).
 
-- **Home:** links to Job A and Job B, plus the recent runs; click one to see its command and log.
-- **Job A:** choose A1 or A2 at the top. A2 adds Plant errors (optional) and the PR curves, plus the `--planted-key` fields.
-- **Job B:** transcribe, build, annotation page, annotate (the page embedded), merge, then evaluate (optional).
-- **Presets** fill every path for the datasets above (LibriSpeech, NSC clean / noisy, planted or real); every field stays editable and is remembered in the browser. Steps share fields, so e.g. detect's `--output-csv` is review's `--scores-csv`.
-- **Paths** are typed exactly as in the terminal, relative to `asr_annotation` (or `DATA` for planted errors). The app only reads and writes inside `auditing/`, and serves it read-only at `/files/`, so the pages find their audio.
-- **One job at a time.** It keeps running if you close the tab; reopening the step reconnects to its log. Logs and the run history are in `webapp/runs/`.
-- **Transcribe** lists one row per transcript CSV, with its model (from the name ending, editable) and whether it exists already. Run only the missing ones, or one at a time.
-- **Save to server:** opened through the web app, the annotation page has a "Save to server" button that writes `human_labels.csv` into its output folder (the previous one is kept as `human_labels.prev.csv`), so `merge` finds it without `--human-labels`.
-- **Autocomplete (Annotate step):** a panel above the page shows how many queue rows you have submitted. "Autocomplete the rest and merge" saves your work, then runs `merge --autocomplete`, so the rows you did not submit get the ROVER vote. It works whether you annotated all, part or none of the queue.
+**Jobs** (Home):
+
+| Job | Steps | Command-line equivalent |
+|---|---|---|
+| **Check transcripts** | Choose dataset → Transcribe → Find errors → Review | Job A1 |
+| **Create transcripts** | Choose dataset → Transcribe → Prepare the annotation queue → Annotate → Finish → Check accuracy (only if the dataset has transcripts) | Job B |
+| **Calibrate the checker** (Developer mode) | Choose dataset → Plant errors → Transcribe → Find errors → Precision and recall → Review | Job A2 |
+
+- **A run** is one job on one dataset. Home lists your runs; open one to carry on where you left off. Each step shows its result in plain words (e.g. "14 of 353 transcripts flagged", with the most suspicious ones), and the Review and Annotate steps show their page full width.
+- **Transcripts** (page): every set of final transcripts a Create transcripts run has made, saved each time its Finish step succeeds and **kept even if the run is deleted**. Open one to search it, filter by where each transcript came from (accepted from the models, by a person, or the models' vote), play any clip, or download the CSV. **Add to <dataset>** makes them the dataset's transcripts when it has none; **Make a dataset from these** makes a new dataset with the same audio and these transcripts when it already has some. Either way you can then run Check transcripts on them; existing transcripts are never replaced.
+- **Datasets** (page): named datasets, each with exactly one audio source, shown with a badge everywhere: **Local** (a folder inside `auditing/`, chosen from a folder browser) or **MinIO** (a bucket folder, chosen by browsing the bucket). A dataset can also have its existing transcripts (a CSV, local or in the bucket) and, for calibration, an answer key. Moving a dataset's audio discards its cached transcripts.
+- **Connections** (page): MinIO connections (endpoint, access key, secret, with "Test connection"; the secret stays on the server) and model servers (with a live up / not answering dot).
+- **Models** (Transcribe step): add as many as you like, each a **model server** or a **local model** (wav2vec2-large, HuBERT-large, Whisper-turbo, or any Hugging Face id). At least 2; 3 or more is better, so a vote can settle disagreements. A new run starts with the models last used on that dataset (or the three servers if they are all up, else the three local models).
+- **Transcripts are reused:** a model's transcript of a dataset is kept, so another run on the same dataset with the same model skips it.
+- **Advanced settings** (collapsed, on Find errors, Prepare and Plant): the score and threshold, how many models must agree, how many errors to plant, in plain words.
+- **Out of date:** changing a setting or the models marks the steps made from them "Out of date"; run them again to update.
+- **Annotate:** your work is saved to the server when you click Save progress, Save and finish, or leave the step. Finish then combines it with the accepted clips; clips nobody annotated get the models' vote, are left out, or stop the run, as you choose.
+- **Developer mode** (switch in the header): shows each step's commands, files and logs, the run's folder, the Calibrate job, answer keys, local model settings (device, fp16, language), and "transcribe again" buttons.
+- **One step runs at a time** (across all runs). It keeps running if you close the tab.
+- **Where things are kept:** `asr_annotation/workspace/` (git-ignored): `datasets.json`, `connections.json`, and per dataset `transcripts/` (each model's cached transcripts), `transcript_sets/` (created transcripts, `<run>.csv` + `.json`) plus one folder per run (`<job>-<date>-<time>/`, with `run.json` and everything the scripts wrote). Task logs are in `webapp/runs/`. The first start seeds the NSC and LibriSpeech datasets, a "Local MinIO" connection (keys from `AWS_*` or `../DATA/hosting/docker-compose.yml`) and the three model servers.
+- **No login:** bind it to `127.0.0.1` only. It reads local data only inside `auditing/`, served read-only at `/files/`; MinIO audio for the pages goes through `/s3/c/<connection>/...` with that connection's keys.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `transcribe.py` | Transcribes an audio folder with one model and writes a CSV |
+| `transcribe.py` | Transcribes an audio folder (local or `s3://`) with one model (local or a server URL) and writes a CSV |
+| `audio_source.py` | Lists and reads audio from a local folder or an `s3://` prefix, and makes the pages' audio links |
+| `model_server.py`, `start_model_servers.sh` | Serve one model over HTTP for `transcribe.py --model http://...`; the script runs the three pipeline models on ports 7001–7003 |
 | `detect_label_errors.py` | Jobs A1 and A2: ROVER plus scoring of existing annotations; with `--planted-key`, also measures detection (A2) |
 | `review_label_errors.py` | Jobs A1 and A2: HTML page to listen to each utterance and check its annotation, worst first |
 | `draw_precision_recall_curves.py` | Job A2: precision, recall and F1 of every metric across a range of thresholds |
 | `pseudo_label.py` | Job B: `build` (auto labels + review queue) and `merge` (final labels) |
 | `annotate_queue.py` | Job B: HTML page to annotate the queue by clicking the right words, with export for `merge` |
 | `evaluate_pseudo_labels.py` | Job B: scores `final_labels.csv` (complete or not) against true labels, by label source |
-| `webapp/` | The web app (FastAPI): `app.py` routes, `steps.py` the steps, fields and presets, `runner.py` the job runner |
+| `webapp/` | The web app (FastAPI): `app.py` routes, `jobs.py` the jobs and steps, `store.py` datasets, connections and runs, `external.py` MinIO and model servers, `transcripts.py` created transcripts, `runner.py` the task runner, `static/` the page |
 | `../DATA/make_planted_errors.py` | Job A2: plants known errors into a correct label set and writes the answer key, with settings from a parameters JSON |
 | `../DATA/nsc_planted_parameters.json` | Job A2: example parameters for `make_planted_errors.py` (noisy NSC) |
 | `ground_truth_transcribe_test.csv`, `planted_errors_key.csv` | Job A2 test set: 250 LibriSpeech labels with 25 planted errors, and their answer key |

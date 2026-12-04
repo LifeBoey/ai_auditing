@@ -1,7 +1,11 @@
 """
-Runs one job at a time in a background thread. A job is a list of commands run
-one after another (stopping at the first failure); their output goes to
-runs/<id>.log, and every job is recorded in runs/history.json.
+Runs one task at a time in a background thread. A task is a list of commands
+run one after another (stopping at the first failure); their output goes to
+runs/<id>.log, and every task is recorded in runs/history.json.
+
+A task belongs to one step of one workspace run (its "run" and "step" fields),
+can carry extra environment variables (e.g. a MinIO connection's credentials,
+never written to the history), and calls on_finish(task) when it ends.
 """
 
 import os
@@ -62,26 +66,31 @@ class Runner:
             runs = [dict(r) for r in reversed(self.runs)]
         return runs[:limit] if limit else runs
 
-    def start(self, pipeline, step, title, commands):
-        """commands: list of {"argv", "cwd", "display"}. Raises Busy if a job is running."""
+    def start(self, run, step, title, commands, env=None, on_finish=None):
+        """
+        commands: list of {"argv", "cwd", "display"}. run / step: the workspace run
+        and step this task belongs to. env: extra environment variables. Raises
+        Busy if a task is running.
+        """
         with self.lock:
             running = next((r for r in self.runs if r["status"] == "running"), None)
             if running:
-                raise Busy(f"Busy: {running['title']} is running (started {running['start']}).")
-            run_id = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-            run = {"id": run_id, "pipeline": pipeline, "step": step, "title": title,
-                   "commands": [c["display"] for c in commands], "cwd": commands[0]["cwd"],
-                   "start": now(), "end": None, "status": "running", "exit_code": None}
-            self.runs.append(run)
+                raise Busy(f"{running['title']} is still running (started {running['start']}).")
+            task_id = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+            task = {"id": task_id, "run": run, "step": step, "title": title,
+                    "commands": [c["display"] for c in commands], "cwd": commands[0]["cwd"],
+                    "start": now(), "end": None, "status": "running", "exit_code": None}
+            self.runs.append(task)
             self.stopping = False
             self._save()
-        self.log_path(run_id).write_text("", encoding="utf-8")
-        threading.Thread(target=self._run, args=(run_id, commands), daemon=True).start()
-        return dict(run)
+        self.log_path(task_id).write_text("", encoding="utf-8")
+        threading.Thread(target=self._run, args=(task_id, commands, env or {}, on_finish),
+                         daemon=True).start()
+        return dict(task)
 
-    def _run(self, run_id, commands):
+    def _run(self, run_id, commands, extra_env, on_finish):
         code, status = 0, "ok"
-        env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+        env = {**os.environ, **extra_env, "PYTHONUNBUFFERED": "1"}
         with open(self.log_path(run_id), "ab", buffering=0) as log:
             for c in commands:
                 with self.lock:
@@ -120,6 +129,13 @@ class Runner:
             run = next(r for r in self.runs if r["id"] == run_id)
             run.update(end=now(), status=status, exit_code=code)
             self._save()
+            finished = dict(run)
+        if on_finish:
+            try:
+                on_finish(finished)
+            except Exception as e:  # noqa: BLE001 - never kill the runner thread
+                with open(self.log_path(run_id), "ab") as log:
+                    log.write(f"\n(after the task: {e})\n".encode())
 
     def stop(self, run_id):
         with self.lock:

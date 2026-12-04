@@ -37,9 +37,12 @@ column lists the evidence: "+word" for unsupported, "-word" for missing.
 If a planted-error key is given (from make_planted_errors.py), every metric is
 evaluated against it so the best metric/threshold can be chosen from data.
 
-All text is normalized before comparison, by default with Whisper's
-EnglishTextNormalizer (see whisper_normalizer) so that "Mr." / "MISTER" or
-"1990" / "NINETEEN NINETY" are not counted as errors.
+All text is normalized before comparison. For English (the default --language) that
+is Whisper's EnglishTextNormalizer (see whisper_normalizer), so that "Mr." / "MISTER"
+or "1990" / "NINETEEN NINETY" are not counted as errors; for other languages it is a
+language-neutral one (unicode_normalize). Chinese, Japanese, Thai, Lao, Khmer and
+Myanmar text is compared character by character (see segment), so for them every
+"word" below is a character and WER is in effect CER.
 """
 
 import os
@@ -47,6 +50,7 @@ import re
 import csv
 import argparse
 import statistics
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -97,7 +101,109 @@ def whisper_normalizer(tokenizer_id=WHISPER_TOKENIZER):
     return lambda text: re.sub(r"\s+", " ", english(text)).strip()
 
 
-NORMALIZERS = {"whisper": whisper_normalizer, "basic": lambda: basic_normalize}
+# Scripts written without spaces between words: their text is compared character by
+# character (see segment). Hangul is written with spaces, so it isn't here.
+NO_SPACE_RANGES = [
+    (0x0E00, 0x0EFF),    # Thai, Lao
+    (0x1000, 0x109F),    # Myanmar
+    (0x1780, 0x17FF),    # Khmer
+    (0x3040, 0x30FF),    # Hiragana, Katakana
+    (0x31F0, 0x31FF),    # Katakana extensions
+    (0x3400, 0x4DBF),    # CJK extension A
+    (0x4E00, 0x9FFF),    # CJK unified ideographs
+    (0xF900, 0xFAFF),    # CJK compatibility ideographs
+    (0x20000, 0x3134F),  # CJK extensions B-G
+]
+_NO_SPACE_RE = re.compile("[" + "".join(f"{chr(a)}-{chr(b)}" for a, b in NO_SPACE_RANGES) + "]")
+
+
+def is_no_space(ch):
+    return bool(_NO_SPACE_RE.match(ch))
+
+
+def segment(text):
+    """
+    Put a space around every character of a script written without spaces (Chinese,
+    Japanese, Thai, Lao, Khmer, Myanmar), keeping combining marks with their base
+    character, so that .split() gives characters for those scripts and words for the
+    rest. Text without such characters comes back unchanged.
+    """
+    if not _NO_SPACE_RE.search(text):
+        return text
+    out, word = [], ""
+    for ch in text:
+        mark = unicodedata.category(ch).startswith("M")
+        if mark and not word and out and is_no_space(out[-1][0]):
+            out[-1] += ch
+        elif is_no_space(ch) and not mark:
+            if word:
+                out.append(word)
+                word = ""
+            out.append(ch)
+        elif ch.isspace():
+            if word:
+                out.append(word)
+                word = ""
+        else:
+            word += ch
+    if word:
+        out.append(word)
+    return " ".join(out)
+
+
+def join_tokens(tokens):
+    """Tokens back into text: no space between two characters of a no-space script."""
+    out = ""
+    for t in tokens:
+        if out and not (is_no_space(out[-1]) and is_no_space(t[0])):
+            out += " "
+        out += t
+    return out
+
+
+def unicode_normalize(text):
+    """
+    A language-neutral normaliser for any script: Unicode NFKC, lowercase (casefold),
+    dashes to spaces, other punctuation and symbols removed, combining marks kept
+    (Tamil, Hindi and Thai vowel signs are marks), whitespace collapsed.
+    """
+    text = unicodedata.normalize("NFKC", text).casefold()
+    out = []
+    for ch in text:
+        cat = unicodedata.category(ch)
+        if cat == "Pd" or ch.isspace():
+            out.append(" ")
+        elif cat[0] in "LMN":
+            out.append(ch)
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def is_english(language):
+    """True for en, en-GB, english, ... (False for "" / None: an unknown language)."""
+    lang = str(language or "").strip().lower()
+    return lang in ("en", "english") or lang.startswith(("en-", "en_"))
+
+
+NORMALIZERS = {"whisper": whisper_normalizer, "basic": lambda: basic_normalize,
+               "unicode": lambda: unicode_normalize}
+NORMALIZER_CHOICES = ["auto"] + sorted(NORMALIZERS)
+
+
+def make_normalizer(name="auto", language="en"):
+    """
+    The compare-view normaliser (str -> str) for a language:
+        auto       whisper (Whisper's English normaliser) for English, else unicode
+        whisper / basic / unicode, or any callable str -> str
+    language: a code such as en or zh; "" means unknown (auto-detected), which gets the
+    language-neutral one. Scripts written without spaces are always split into
+    characters afterwards (see segment).
+    """
+    if callable(name):
+        return name
+    if name in (None, "", "auto"):
+        name = "whisper" if is_english(language) else "unicode"
+    base = NORMALIZERS[name]()
+    return lambda text: segment(base(text))
 
 
 # ---------------------------------------------------------------------------
@@ -373,7 +479,8 @@ def read_annotations(csv_path):
 
 
 def detect_label_errors(ground_truth_csv, transcript_csvs, output_csv,
-                        metric="confident_error_rate", threshold=None, normalizer="whisper"):
+                        metric="confident_error_rate", threshold=None, normalizer="auto",
+                        language="en"):
     """
     Score every annotation in ground_truth_csv against the ensemble of
     transcript_csvs and write output_csv sorted worst-first by `metric`.
@@ -388,8 +495,10 @@ def detect_label_errors(ground_truth_csv, transcript_csvs, output_csv,
         threshold: flagged = metric >= threshold; None uses the metric's
             default (DEFAULT_THRESHOLDS, else DEFAULT_RATE_THRESHOLD).
         normalizer: Text normalization applied to annotations and transcripts:
-            "whisper" (Whisper EnglishTextNormalizer), "basic" (lowercase and
-            strip punctuation), or any callable str -> str.
+            "auto" (by language, see make_normalizer), "whisper" (Whisper
+            EnglishTextNormalizer), "basic" (lowercase and strip punctuation),
+            "unicode" (language-neutral), or any callable str -> str.
+        language: The audio's language code ("" if unknown), for "auto".
 
     Returns:
         list[dict]: the scored rows, worst-first.
@@ -398,8 +507,7 @@ def detect_label_errors(ground_truth_csv, transcript_csvs, output_csv,
         raise ValueError(f"metric must be one of {METRICS}, got {metric!r}")
     if threshold is None:
         threshold = default_threshold(metric)
-    if isinstance(normalizer, str):
-        normalizer = NORMALIZERS[normalizer]()
+    normalizer = make_normalizer(normalizer, language)
 
     ground_truth = read_annotations(ground_truth_csv)
     models = {Path(p).stem: read_annotations(p) for p in transcript_csvs}
@@ -503,8 +611,12 @@ def parse_args():
                         help="flagged = metric >= threshold (default: "
                              f"{DEFAULT_THRESHOLDS['confident_error_rate']} for "
                              "confident_error_rate, 0.25 for the others).")
-    parser.add_argument("--normalizer", default="whisper", choices=sorted(NORMALIZERS),
-                        help="Text normalization before scoring (default: whisper).")
+    parser.add_argument("--normalizer", default="auto", choices=NORMALIZER_CHOICES,
+                        help="Text normalization before scoring (default: auto = whisper for "
+                             "English, unicode for other languages).")
+    parser.add_argument("--language", default="en",
+                        help="Language of the audio, e.g. en or zh; empty if unknown "
+                             "(default: en).")
     parser.add_argument("--planted-key", default=None,
                         help="Optional planted_errors_key.csv to evaluate detection.")
     return parser.parse_args()
@@ -519,6 +631,7 @@ if __name__ == "__main__":
         metric=args.metric,
         threshold=args.threshold,
         normalizer=args.normalizer,
+        language=args.language,
     )
     if args.planted_key:
         overrides = {args.metric: args.threshold} if args.threshold is not None else None
